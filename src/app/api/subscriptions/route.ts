@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import {
   CreateSubscriptionSchema,
   UnsubscribeSchema,
@@ -11,6 +11,7 @@ import {
   upsertAlertSubscription,
   verifyCommunityToken,
 } from "@/lib/community/storage";
+import { notifyAdminOnSubscription } from "@/lib/community/notifications";
 
 export const runtime = "nodejs";
 
@@ -70,6 +71,10 @@ export async function POST(request: Request) {
       regions: parsed.data.regions,
       userRole: parsed.data.userRole ?? null,
       sourceDate: parsed.data.sourceDate,
+    });
+
+    after(async () => {
+      await notifyAdminOnSubscription(record);
     });
 
     return NextResponse.json({

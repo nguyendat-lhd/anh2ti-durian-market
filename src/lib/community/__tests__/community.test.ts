@@ -12,6 +12,10 @@ import {
   signCommunityToken,
   verifyCommunityToken,
 } from "../storage";
+import {
+  createAdminSessionCookieValue,
+  verifyAdminSessionCookieValue,
+} from "../admin-auth";
 
 describe("Community feedback & subscription validation", () => {
   it("normalizes Vietnamese Zalo phone numbers accurately", () => {
@@ -82,6 +86,13 @@ describe("Community feedback & subscription validation", () => {
     expect(id1).toBe(id2);
     expect(id1).not.toBe(idEmail);
     expect(id1).toHaveLength(24);
+  });
+
+  it("signs and validates 30-day admin session cookies", () => {
+    const cookieVal = createAdminSessionCookieValue();
+    expect(verifyAdminSessionCookieValue(cookieVal)).toBe(true);
+    expect(verifyAdminSessionCookieValue("tampered.value")).toBe(false);
+    expect(verifyAdminSessionCookieValue(null)).toBe(false);
   });
 });
 

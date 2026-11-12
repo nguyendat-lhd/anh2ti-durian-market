@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { after, NextResponse } from "next/server";
 import {
   CreateFeedbackSchema,
   UpdateFeedbackSchema,
@@ -8,6 +8,7 @@ import {
   updateReportFeedback,
   verifyCommunityToken,
 } from "@/lib/community/storage";
+import { notifyAdminOnFeedback } from "@/lib/community/notifications";
 
 export const runtime = "nodejs";
 
@@ -43,6 +44,10 @@ export async function POST(request: Request) {
       userRole: parsed.data.userRole ?? null,
       tags: parsed.data.tags,
       note: parsed.data.note,
+    });
+
+    after(async () => {
+      await notifyAdminOnFeedback(record, false);
     });
 
     return NextResponse.json({
@@ -106,6 +111,13 @@ export async function PATCH(request: Request) {
       tags: parsed.data.tags,
       note: parsed.data.note,
     });
+
+    // Chỉ bắn thông báo cập nhật khi khách thực sự gửi ghi chú chữ để tránh dội nhiều tin khi đang chọn chip
+    if (parsed.data.note && parsed.data.note.trim().length > 0) {
+      after(async () => {
+        await notifyAdminOnFeedback(updated, true);
+      });
+    }
 
     return NextResponse.json({
       ok: true,

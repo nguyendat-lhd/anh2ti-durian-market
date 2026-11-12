@@ -463,23 +463,87 @@ export async function unsubscribeAlertSubscription(input: {
  */
 export async function listAllBlobRecords<T>(prefix: string): Promise<T[]> {
   if (!hasBlobStorageConfigured()) return [];
-  const items: T[] = [];
+  const pathnames: string[] = [];
   let cursor: string | undefined;
 
   do {
     const page = await list({
       prefix,
       cursor,
-      limit: 250,
+      limit: 500,
     });
     for (const blob of page.blobs) {
-      const parsed = await readPrivateJsonBlob<T>(blob.pathname);
-      if (parsed) {
-        items.push(parsed);
-      }
+      pathnames.push(blob.pathname);
     }
     cursor = page.hasMore ? page.cursor : undefined;
   } while (cursor);
 
+  const items: T[] = [];
+  const batchSize = 20;
+  for (let i = 0; i < pathnames.length; i += batchSize) {
+    const chunk = pathnames.slice(i, i + batchSize);
+    const loaded = await Promise.all(
+      chunk.map((p) => readPrivateJsonBlob<T>(p))
+    );
+    for (const entry of loaded) {
+      if (entry) items.push(entry);
+    }
+  }
+
   return items;
+}
+
+export async function loadAdminCommunitySnapshot(): Promise<{
+  feedback: ReportFeedbackRecord[];
+  subscriptions: AlertSubscriptionRecord[];
+}> {
+  if (hasBlobStorageConfigured()) {
+    const [feedback, subscriptions] = await Promise.all([
+      listAllBlobRecords<ReportFeedbackRecord>("feedback/"),
+      listAllBlobRecords<AlertSubscriptionRecord>("subscriptions/"),
+    ]);
+    feedback.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    subscriptions.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+    return { feedback, subscriptions };
+  }
+
+  if (canWriteLocalCommunitySql()) {
+    const db = await getCommunityDb();
+    const [fbRows, subRows] = await Promise.all([
+      db.select().from(reportFeedback),
+      db.select().from(alertSubscriptions),
+    ]);
+
+    const feedback: ReportFeedbackRecord[] = fbRows
+      .map((r) => ({
+        id: r.id,
+        reportDate: r.reportDate,
+        rating: r.rating as FeedbackRating,
+        region: (r.region as CommunityRegion | null) ?? null,
+        userRole: (r.userRole as CommunityRole | null) ?? null,
+        tags: JSON.parse(r.tagsJson || "[]") as FeedbackTagCode[],
+        note: r.note,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }))
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+
+    const subscriptions: AlertSubscriptionRecord[] = subRows
+      .map((s) => ({
+        id: s.id,
+        channel: s.channel as SubscriptionChannel,
+        contactValue: s.contactValue,
+        regions: JSON.parse(s.regionsJson || "[]") as CommunityRegion[],
+        userRole: (s.userRole as CommunityRole | null) ?? null,
+        sourceDate: s.sourceDate,
+        status: s.status as "active" | "unsubscribed",
+        createdAt: s.createdAt,
+        updatedAt: s.updatedAt,
+      }))
+      .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+
+    return { feedback, subscriptions };
+  }
+
+  return { feedback: [], subscriptions: [] };
 }
