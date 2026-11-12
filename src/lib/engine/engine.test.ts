@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { DEFAULT_COST_PARAMETERS } from "@/db/constants";
 import { evaluateForecastAgainstActual } from "@/lib/queries";
 import { partitionRegionsByAvailability } from "@/lib/region-availability";
+import { computeOrchardReferenceBand } from "./orchard-reference";
 import { calculateNetbackFairValue } from "./netback";
 import { calculateRegionalForecastBands } from "./forecast";
 
@@ -183,6 +184,38 @@ describe("Durian Quantitative Pricing & Forecast Engine", () => {
       "tay_nguyen",
     ]);
     expect(threeRegions.inactiveRegions).toHaveLength(0);
+  });
+
+  it("computes realistic monotonic orchard reference bands as fruit grade ratio changes", () => {
+    const prices = {
+      gradeAMin: 85000,
+      gradeAMax: 94000,
+      gradeBMin: 68000,
+      gradeBMax: 76000,
+      gradeCMin: 42000,
+      gradeCMax: 50000,
+    };
+
+    const excellent = computeOrchardReferenceBand(prices, {
+      pctA: 70,
+      pctB: 20,
+      pctC: 10,
+    });
+    const average = computeOrchardReferenceBand(prices, {
+      pctA: 40,
+      pctB: 35,
+      pctC: 25,
+    });
+    const tail = computeOrchardReferenceBand(prices, {
+      pctA: 25,
+      pctB: 45,
+      pctC: 30,
+    });
+
+    expect(excellent.lowVndPerKg).toBeGreaterThan(average.lowVndPerKg);
+    expect(average.lowVndPerKg).toBeGreaterThan(tail.lowVndPerKg);
+    expect(excellent.highVndPerKg).toBeLessThanOrEqual(prices.gradeAMax);
+    expect(tail.lowVndPerKg).toBeGreaterThanOrEqual(prices.gradeCMin);
   });
 });
 

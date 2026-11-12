@@ -16,6 +16,7 @@ import { DistrictWeatherGrid } from "./DistrictWeatherGrid";
 import { CitationsVault } from "./CitationsVault";
 import { PriceDeltaBadge } from "./PriceDeltaBadge";
 import { DateSwitcherSelect } from "./DateSwitcherSelect";
+import { OrchardPriceEstimator } from "./OrchardPriceEstimator";
 
 interface DashboardProps {
   data: NonNullable<
@@ -784,17 +785,25 @@ export function MarketDashboard({
       </section>
 
       {/* =====================================================================
-          3. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY — CHỈ CHO VÙNG ĐANG CÓ DỮ LIỆU
+          3. TIỆN ÍCH KHUNG GIÁ THAM KHẢO TẠI VƯỜN THEO TỈ LỆ TRÁI — NỀN TRẮNG (#FFFFFF)
+         ===================================================================== */}
+      <OrchardPriceEstimator
+        activeRegions={activeRegions}
+        vnPrices={vnPrices}
+      />
+
+      {/* =====================================================================
+          4. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY — NỀN XANH KEM DỊU (#EEF2E2)
          ===================================================================== */}
       <section
         id="du-bao"
-        className="bg-white border-y border-gray-200/80 py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
+        className="bg-[#eef2e2] py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
       >
         <div className="container mx-auto max-w-6xl space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div>
               <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-cream px-3 py-1 rounded-full border border-primary/20">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20">
                   Xu hướng những ngày tới
                 </span>
                 <Link
@@ -809,7 +818,7 @@ export function MarketDashboard({
               </h2>
             </div>
 
-            <div className="bg-cream/65 rounded-xl px-4 py-3 border border-primary/15 flex items-center gap-4 self-start lg:self-auto shrink-0">
+            <div className="bg-white rounded-xl px-4 py-3 border border-primary/15 shadow-2xs flex items-center gap-4 self-start lg:self-auto shrink-0">
               <div>
                 <div className="text-[11px] font-semibold text-gray-500 uppercase">
                   Mốc giá TB hôm nay ({REGION_META[effectiveRegion].shortName})
@@ -827,7 +836,7 @@ export function MarketDashboard({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200/80">
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-gray-200/80 shadow-2xs">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs font-bold uppercase text-gray-500 mr-1">
                 Khu vực:
@@ -921,7 +930,7 @@ export function MarketDashboard({
                   return (
                     <div
                       key={b.horizonDays}
-                      className="flex-1 bg-cream/55 rounded-2xl p-4 border border-primary/15 flex flex-col justify-center"
+                      className="flex-1 bg-white rounded-2xl p-4 border border-gray-200/80 shadow-2xs flex flex-col justify-center"
                     >
                       <div className="flex items-center justify-between gap-2 mb-1.5">
                         <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
@@ -950,7 +959,7 @@ export function MarketDashboard({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
+            <div className="rounded-xl bg-white border border-gray-200/80 p-4 shadow-2xs">
               <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
                 Sức tiêu thụ chợ Trung Quốc
               </div>
@@ -958,7 +967,7 @@ export function MarketDashboard({
                 {report.chinaArrivalSummary}
               </p>
             </div>
-            <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
+            <div className="rounded-xl bg-white border border-gray-200/80 p-4 shadow-2xs">
               <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
                 Thông quan cửa khẩu
               </div>
@@ -966,7 +975,7 @@ export function MarketDashboard({
                 {report.borderSummary}
               </p>
             </div>
-            <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
+            <div className="rounded-xl bg-white border border-gray-200/80 p-4 shadow-2xs">
               <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
                 Nguồn cung Thái Lan
               </div>
@@ -979,9 +988,9 @@ export function MarketDashboard({
       </section>
 
       {/* =====================================================================
-          4. SECTION THỜI TIẾT 18 HUYỆN — NỀN XANH KEM DỊU (#E9EEDD)
+          5. SECTION THỜI TIẾT 18 HUYỆN — NỀN TRẮNG (#FFFFFF)
          ===================================================================== */}
-      <div className="bg-[#e9eedd] py-12 sm:py-14 px-4 sm:px-6">
+      <div className="bg-white border-y border-gray-200/80 py-12 sm:py-14 px-4 sm:px-6">
         <div className="container mx-auto max-w-6xl">
           <DistrictWeatherGrid
             districts={districtsWeather}
@@ -991,9 +1000,9 @@ export function MarketDashboard({
       </div>
 
       {/* =====================================================================
-          5. SECTION NGUỒN THÔNG TIN CÔNG KHAI — NỀN TRẮNG NGÀ (#FAFAF7)
+          6. SECTION NGUỒN THÔNG TIN CÔNG KHAI — NỀN KEM DỊU (#F2F4DE)
          ===================================================================== */}
-      <div className="bg-[#fafaf7] border-t border-gray-200/80 py-12 sm:py-14 px-4 sm:px-6">
+      <div className="bg-cream py-12 sm:py-14 px-4 sm:px-6">
         <div className="container mx-auto max-w-6xl">
           <CitationsVault citations={citations} />
         </div>

@@ -98,6 +98,12 @@ export const Footer = () => {
                 Bảng giá chi tiết các loại
               </Link>
               <Link
+                href="/#gia-vuon-tham-khao"
+                className="hover:text-secondary transition-colors"
+              >
+                Khung giá tham khảo nhà vườn
+              </Link>
+              <Link
                 href="/#du-bao"
                 className="hover:text-secondary transition-colors"
               >

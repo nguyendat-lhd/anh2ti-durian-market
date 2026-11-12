@@ -160,7 +160,7 @@ export function DistrictWeatherGrid({ districts, localSupplyOutlooks }: Props) {
           return (
             <div
               key={d.code}
-              className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition flex flex-col justify-between"
+              className="bg-gray-50/65 rounded-2xl p-5 border border-gray-200/80 hover:bg-white hover:shadow-md transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-2">
