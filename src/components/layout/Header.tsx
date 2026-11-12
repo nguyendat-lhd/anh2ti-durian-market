@@ -14,12 +14,11 @@ interface NavItem {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "Giá hôm nay", href: "/#bang-gia" },
-  { label: "Chợ TQ", href: "/#gia-cho-trung-quoc" },
   { label: "Giá chi tiết", href: "/#chi-tiet-gia" },
   { label: "Dự báo 3–7N", href: "/#du-bao" },
   { label: "Thời tiết", href: "/#thoi-tiet" },
   { label: "Nguồn tin", href: "/#nguon-tin" },
-  { label: "Lịch sử", href: "/lich-su" },
+  { label: "Lịch sử dự báo", href: "/lich-su" },
 ];
 
 export const Header = () => {
@@ -47,7 +46,7 @@ export const Header = () => {
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 font-semibold text-[13px] xl:text-sm text-gray-700 whitespace-nowrap">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-semibold text-sm text-gray-700 whitespace-nowrap">
           {NAV_ITEMS.map((item) => {
             const isHistoryLink = item.href === "/lich-su";
             const isActive =

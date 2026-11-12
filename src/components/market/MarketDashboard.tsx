@@ -18,9 +18,7 @@ import { DateSwitcherSelect } from "./DateSwitcherSelect";
 
 interface DashboardProps {
   data: NonNullable<
-    Awaited<
-      ReturnType<typeof import("@/lib/queries").getMarketDashboardData>
-    >
+    Awaited<ReturnType<typeof import("@/lib/queries").getMarketDashboardData>>
   >;
   isArchiveView?: boolean;
 }
@@ -107,7 +105,7 @@ export function MarketDashboard({
     activePriceRow.warehousePriceAvg ?? activePriceRow.fairValueWarehouseVnd;
 
   return (
-    <main className="flex-1 bg-cream">
+    <main className="flex-1">
       {/* Thanh thông báo khi đang xem lại bản tin lưu trữ (/lich-su/YYYY-MM-DD) */}
       {isArchiveView && (
         <div className="bg-dark text-white border-b border-white/10 py-2.5 px-4 sm:px-6">
@@ -144,11 +142,11 @@ export function MarketDashboard({
       )}
 
       {/* =====================================================================
-          1. HERO SECTION — GỌN GÀNG, CHỈ HIỂN THỊ GIÁ CHÍNH NHƯ THƯƠNG LÁI BÁO
+          1. HERO SECTION — NỀN XANH ĐẬM (#2B4A21), CHỈ HIỂN THỊ GIÁ CHÍNH
          ===================================================================== */}
       <section
         id="bang-gia"
-        className="bg-primary text-white py-10 sm:py-14 px-4 sm:px-6 relative overflow-hidden scroll-mt-16"
+        className="bg-primary text-white py-10 sm:py-12 px-4 sm:px-6 relative overflow-hidden scroll-mt-16"
       >
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-secondary blur-3xl" />
@@ -156,7 +154,6 @@ export function MarketDashboard({
         </div>
 
         <div className="container mx-auto max-w-6xl relative z-10">
-          {/* Đầu mục Hero + Bộ chọn ngày nhỏ gọn */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div>
               <div className="mb-3">
@@ -179,16 +176,19 @@ export function MarketDashboard({
 
             <div className="text-xs text-white/80 bg-dark/40 border border-white/15 rounded-xl px-4 py-2.5 shrink-0 self-start lg:self-auto">
               <div>
-                Giá báo chuẩn <strong>Hàng Đẹp (Loại A)</strong> tại vựa/kho • Đvt: VNĐ/kg
+                Giá báo chuẩn <strong>Hàng Đẹp (Loại A)</strong> tại vựa/kho •
+                Đvt: VNĐ/kg
               </div>
               <div className="text-white/65 mt-0.5">
-                Xu hướng tăng <span className="text-emerald-300 font-bold">▲</span> / giảm{" "}
-                <span className="text-red-300 font-bold">▼</span> so với phiên trước
+                Xu hướng tăng{" "}
+                <span className="text-emerald-300 font-bold">▲</span> / giảm{" "}
+                <span className="text-red-300 font-bold">▼</span> so với phiên
+                trước
               </div>
             </div>
           </div>
 
-          {/* 3 THẺ GIÁ CHÍNH CỦA 3 VÙNG (SẦU THÁI & RI6) */}
+          {/* 3 THẺ GIÁ CHÍNH CỦA 3 VÙNG */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
             {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
               (reg) => {
@@ -210,7 +210,6 @@ export function MarketDashboard({
                     className="bg-white text-gray-800 rounded-2xl shadow-lg border border-white/40 p-5 sm:p-6 flex flex-col justify-between"
                   >
                     <div>
-                      {/* Tên Vùng */}
                       <div className="flex items-center justify-between gap-2 pb-3.5 mb-4 border-b border-gray-100">
                         <div>
                           <h2 className="font-extrabold text-lg sm:text-xl text-dark">
@@ -231,9 +230,7 @@ export function MarketDashboard({
                         </span>
                       </div>
 
-                      {/* 2 dòng Giá Chính: Sầu Thái & Ri6 */}
                       <div className="space-y-4">
-                        {/* Sầu Thái (Monthong) */}
                         <div
                           onClick={() => jumpToForecast(reg, "monthong", "A")}
                           className="group cursor-pointer rounded-xl p-3 -mx-1 hover:bg-cream/60 transition-colors"
@@ -266,7 +263,6 @@ export function MarketDashboard({
 
                         <div className="border-t border-dashed border-gray-200" />
 
-                        {/* Sầu Ri6 */}
                         <div
                           onClick={() => jumpToForecast(reg, "ri6", "A")}
                           className="group cursor-pointer rounded-xl p-3 -mx-1 hover:bg-cream/60 transition-colors"
@@ -299,7 +295,6 @@ export function MarketDashboard({
                       </div>
                     </div>
 
-                    {/* Link xuống bảng chi tiết */}
                     <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">
                       <button
                         type="button"
@@ -325,44 +320,36 @@ export function MarketDashboard({
       </section>
 
       {/* =====================================================================
-          PHẦN THÂN TRANG TRÊN NỀN KEM DỊU MẮT (#F2F4DE)
+          DẢI THÔNG TIN GỌN NHẸ NGAY DƯỚI HERO: GIÁ SỈ CHỢ ĐẦU MỐI TRUNG QUỐC
+          (Chỉ là thanh thông tin tham chiếu nhanh trên nền trắng, KHÔNG làm thành section lớn)
          ===================================================================== */}
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-12 space-y-12">
-        {/* ===================================================================
-            2. SECTION MẶT BẰNG GIÁ SỈ TẠI CHỢ ĐẦU MỐI TRUNG QUỐC (#gia-cho-trung-quoc)
-           =================================================================== */}
-        <section id="gia-cho-trung-quoc" className="scroll-mt-20 space-y-5">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
-                Thị trường tiêu thụ đầu ra
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-dark">
-                Mặt Bằng Giá Sỉ Tại Chợ Đầu Mối Trung Quốc Trong Ngày
-              </h2>
-              <p className="text-sm text-gray-600 mt-1">
-                Ghi nhận giá mở bán sỉ chuẩn Loại A tại chợ Giang Nam (Quảng
-                Châu) và chợ Gia Hưng (Chiết Giang), quy đổi theo kg trái tịnh.
-              </p>
+      <div className="bg-white border-b border-gray-200/90 py-4 px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5 text-xs">
+            <div className="flex items-center gap-2 font-bold text-dark text-xs sm:text-sm">
+              <span className="w-2 h-2 rounded-full bg-secondary shrink-0" />
+              <span>Giá sỉ tại chợ đầu mối Trung Quốc trong ngày</span>
             </div>
-
-            <div className="bg-white rounded-xl px-4 py-2.5 border border-gray-200/80 shadow-2xs text-xs text-gray-600 shrink-0 self-start md:self-auto">
-              <div>
-                Tỷ giá tham chiếu:{" "}
-                <strong className="text-dark tabular-nums">
-                  1 CNY = {report.cnyVndRate.toLocaleString("vi-VN")} VNĐ
-                </strong>
-              </div>
-              <div className="text-gray-500 mt-0.5">
-                Cửa khẩu: <strong className="text-primary">{report.borderStatusLabel}</strong>
-              </div>
+            <div className="text-gray-500 tabular-nums">
+              Quy đổi kg tịnh • Tỷ giá:{" "}
+              <strong className="text-dark">
+                1 CNY = {report.cnyVndRate.toLocaleString("vi-VN")} đ
+              </strong>{" "}
+              • Cửa khẩu:{" "}
+              <strong className="text-primary">
+                {report.borderStatusLabel}
+              </strong>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-gray-200/80 rounded-xl bg-gray-50/85 border border-gray-200/80 overflow-hidden">
             {chinaPrices.map((cp) => {
-              const vndMin = Math.round(cp.priceCnyPerKgMin * report.cnyVndRate);
-              const vndMax = Math.round(cp.priceCnyPerKgMax * report.cnyVndRate);
+              const vndMinK = Math.round(
+                (cp.priceCnyPerKgMin * report.cnyVndRate) / 1000
+              );
+              const vndMaxK = Math.round(
+                (cp.priceCnyPerKgMax * report.cnyVndRate) / 1000
+              );
               const prevCny = cp.priceCnyPerKgAvg - cp.change3dCnyPerKg;
               const pct3d =
                 prevCny > 0
@@ -374,69 +361,72 @@ export function MarketDashboard({
               return (
                 <div
                   key={cp.id}
-                  className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-5 flex flex-col justify-between"
+                  className="px-3.5 py-2.5 flex flex-col justify-between gap-1"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span
-                        className={`text-xs font-extrabold ${
-                          cp.originCountry === "VN"
-                            ? "text-primary"
-                            : "text-amber-800"
-                        }`}
-                      >
-                        {cp.originCountry === "VN"
-                          ? cp.variety === "monthong"
-                            ? "Sầu Thái VN"
-                            : "Sầu Ri6 VN"
-                          : "Sầu Thái (Thái Lan)"}
-                      </span>
-                      <span
-                        className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full border tabular-nums whitespace-nowrap ${
-                          cp.change3dCnyPerKg > 0
-                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                            : cp.change3dCnyPerKg < 0
-                            ? "bg-red-50 text-red-600 border-red-200"
-                            : "bg-gray-100 text-gray-500 border-gray-200"
-                        }`}
-                      >
-                        {cp.change3dCnyPerKg > 0
-                          ? `▲ +${pct3d}%`
+                  <div className="flex items-center justify-between gap-1.5">
+                    <span
+                      className={`text-xs font-extrabold whitespace-nowrap ${
+                        cp.originCountry === "VN"
+                          ? "text-primary"
+                          : "text-amber-800"
+                      }`}
+                    >
+                      {cp.originCountry === "VN"
+                        ? cp.variety === "monthong"
+                          ? "Sầu Thái VN"
+                          : "Sầu Ri6 VN"
+                        : "Sầu Thái (Thái)"}
+                    </span>
+                    <span
+                      className={`text-[11px] font-bold tabular-nums whitespace-nowrap ${
+                        cp.change3dCnyPerKg > 0
+                          ? "text-emerald-700"
                           : cp.change3dCnyPerKg < 0
-                          ? `▼ -${pct3d}%`
-                          : "0,0%"}
-                      </span>
-                    </div>
-                    <div className="text-xs font-medium text-gray-500 mt-1">
-                      {cp.marketCode === "jiangnan_gz"
-                        ? "Chợ Giang Nam (Quảng Châu)"
-                        : "Chợ Gia Hưng (Chiết Giang)"}
-                    </div>
+                          ? "text-red-600"
+                          : "text-gray-500"
+                      }`}
+                    >
+                      {cp.change3dCnyPerKg > 0
+                        ? `▲ +${pct3d}%`
+                        : cp.change3dCnyPerKg < 0
+                        ? `▼ -${pct3d}%`
+                        : "0,0%"}
+                    </span>
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-gray-100 tabular-nums">
-                    <div className="text-lg font-extrabold text-dark">
-                      {cp.priceCnyPerKgMin} – {cp.priceCnyPerKgMax}{" "}
-                      <span className="text-xs font-bold text-gray-500">
-                        NDT/kg
+                  <div className="text-[11px] text-gray-500 truncate">
+                    {cp.marketCode === "jiangnan_gz"
+                      ? "Giang Nam (Quảng Châu)"
+                      : "Gia Hưng (Chiết Giang)"}
+                  </div>
+
+                  <div className="flex items-baseline justify-between gap-1 pt-0.5 tabular-nums">
+                    <span className="text-sm font-extrabold text-dark whitespace-nowrap">
+                      {cp.priceCnyPerKgMin}–{cp.priceCnyPerKgMax}{" "}
+                      <span className="text-[11px] font-semibold text-gray-500">
+                        NDT
                       </span>
-                    </div>
-                    <div className="text-xs text-gray-500 mt-0.5">
-                      ~{(vndMin / 1000).toFixed(0)}.000 –{" "}
-                      {(vndMax / 1000).toFixed(0)}.000 đ/kg
-                    </div>
+                    </span>
+                    <span className="text-[11px] text-gray-500 whitespace-nowrap">
+                      ~{vndMinK}–{vndMaxK}k
+                    </span>
                   </div>
                 </div>
               );
             })}
           </div>
-        </section>
+        </div>
+      </div>
 
-        {/* ===================================================================
-            3. SECTION BẢNG GIÁ CHI TIẾT CÁC LOẠI TRONG NGÀY (#chi-tiet-gia)
-           =================================================================== */}
-        <section id="chi-tiet-gia" className="scroll-mt-20 space-y-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* =====================================================================
+          2. SECTION BẢNG GIÁ CHI TIẾT — NỀN KEM DỊU MẮT (#F2F4DE)
+         ===================================================================== */}
+      <section
+        id="chi-tiet-gia"
+        className="bg-cream py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
+      >
+        <div className="container mx-auto max-w-6xl space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
                 Chi tiết phân loại trong ngày
@@ -450,8 +440,8 @@ export function MarketDashboard({
               </p>
             </div>
 
-            {/* Bộ lọc vùng */}
-            <div className="flex gap-2 flex-wrap">
+            {/* Bộ lọc vùng — giữ trên 1 hàng gọn gàng trên màn hình lớn */}
+            <div className="flex gap-2 flex-wrap shrink-0">
               {(
                 [
                   { id: "all", label: "Tất cả 3 vùng" },
@@ -464,7 +454,7 @@ export function MarketDashboard({
                   key={tab.id}
                   type="button"
                   onClick={() => setDetailRegionFilter(tab.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-semibold transition cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
                     detailRegionFilter === tab.id
                       ? "bg-primary text-white shadow-xs"
                       : "bg-white text-primary border border-primary/30 hover:bg-white/80"
@@ -476,7 +466,6 @@ export function MarketDashboard({
             </div>
           </div>
 
-          {/* Các bảng giá chi tiết theo từng khu vực (rõ ràng, không bị dồn cột) */}
           <div className="space-y-5">
             {visibleDetailRegions.map((reg) => {
               const rMeta = REGION_META[reg];
@@ -489,7 +478,7 @@ export function MarketDashboard({
                   key={reg}
                   className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
                 >
-                  <div className="px-5 sm:px-6 py-4 bg-cream/60 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="px-5 sm:px-6 py-4 bg-gray-50/80 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-3 flex-wrap">
                       <h3 className="font-extrabold text-lg text-dark">
                         {rMeta.name}
@@ -508,7 +497,7 @@ export function MarketDashboard({
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-sm">
                       <thead>
-                        <tr className="border-b border-gray-100 text-xs uppercase tracking-wider text-gray-500 bg-gray-50/60">
+                        <tr className="border-b border-gray-100 text-xs uppercase tracking-wider text-gray-500 bg-white">
                           <th className="py-3 px-5 font-bold">Giống</th>
                           <th className="py-3 px-4 font-bold">Phân loại</th>
                           <th className="py-3 px-4 font-bold text-right whitespace-nowrap">
@@ -602,208 +591,216 @@ export function MarketDashboard({
               );
             })}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* ===================================================================
-            4. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY TỚI (#du-bao)
-           =================================================================== */}
-        <section id="du-bao" className="scroll-mt-20 space-y-6">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 space-y-6">
-            <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-100 pb-5">
-              <div>
-                <div className="flex flex-wrap items-center gap-2.5 mb-2">
-                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-cream px-3 py-1 rounded-full border border-primary/20">
-                    Xu hướng những ngày tới
-                  </span>
-                  <Link
-                    href="/lich-su#doi-chieu-du-bao"
-                    className="text-xs font-bold text-primary hover:text-primary-hover hover:underline"
-                  >
-                    Đối chiếu các kỳ dự báo trước →
-                  </Link>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-dark">
-                  Khung Giá Dự Báo 3 – 5 – 7 Ngày Tới
-                </h2>
+      {/* =====================================================================
+          3. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY — NỀN TRẮNG TÁCH BIỆT (#FFFFFF)
+         ===================================================================== */}
+      <section
+        id="du-bao"
+        className="bg-white border-y border-gray-200/80 py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
+      >
+        <div className="container mx-auto max-w-6xl space-y-6">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-cream px-3 py-1 rounded-full border border-primary/20">
+                  Xu hướng những ngày tới
+                </span>
+                <Link
+                  href="/lich-su#doi-chieu-du-bao"
+                  className="text-xs font-bold text-primary hover:text-primary-hover hover:underline"
+                >
+                  Đối chiếu các kỳ dự báo trước →
+                </Link>
               </div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-dark">
+                Khung Giá Dự Báo 3 – 5 – 7 Ngày Tới
+              </h2>
+            </div>
 
-              {/* Mốc hiện tại + % tăng giảm hôm nay đặt ngay cạnh tiêu đề để dễ định hình trước khi xem biểu đồ */}
-              <div className="bg-cream/65 rounded-xl px-4 py-3 border border-primary/15 flex items-center gap-4 self-start lg:self-auto">
-                <div>
-                  <div className="text-[11px] font-semibold text-gray-500 uppercase">
-                    Mốc giá TB hôm nay
-                  </div>
-                  <div className="text-xl font-extrabold text-dark tabular-nums">
-                    {currentAnchorPrice.toLocaleString("vi-VN")} đ/kg
-                  </div>
+            <div className="bg-cream/65 rounded-xl px-4 py-3 border border-primary/15 flex items-center gap-4 self-start lg:self-auto shrink-0">
+              <div>
+                <div className="text-[11px] font-semibold text-gray-500 uppercase">
+                  Mốc giá TB hôm nay
                 </div>
-                <PriceDeltaBadge
-                  currentAvg={activePriceRow.warehousePriceAvg}
-                  changeVnd={activePriceRow.changeVsPrevVnd}
-                  showVndDiff
-                  size="md"
+                <div className="text-xl font-extrabold text-dark tabular-nums">
+                  {currentAnchorPrice.toLocaleString("vi-VN")} đ/kg
+                </div>
+              </div>
+              <PriceDeltaBadge
+                currentAvg={activePriceRow.warehousePriceAvg}
+                changeVnd={activePriceRow.changeVsPrevVnd}
+                showVndDiff
+                size="md"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200/80">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500 mr-1">
+                Khu vực:
+              </span>
+              {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
+                (r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setSelectedRegion(r)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                      selectedRegion === r
+                        ? "bg-primary text-white"
+                        : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+                    }`}
+                  >
+                    {REGION_META[r].shortName}
+                  </button>
+                )
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500 mr-1">
+                Giống:
+              </span>
+              {(["monthong", "ri6"] as VarietyCode[]).map((v) => (
+                <button
+                  key={v}
+                  type="button"
+                  onClick={() => setSelectedVariety(v)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    selectedVariety === v
+                      ? "bg-secondary text-dark"
+                      : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+                  }`}
+                >
+                  {v === "monthong" ? "Sầu Thái (Monthong)" : "Sầu Ri6"}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500 mr-1">
+                Phân loại:
+              </span>
+              {(["A", "B", "C_kem"] as GradeCode[]).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => setSelectedGrade(g)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    selectedGrade === g
+                      ? "bg-dark text-white"
+                      : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+                  }`}
+                >
+                  {GRADE_SHORT_LABELS[g]}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            <div className="lg:col-span-8 flex">
+              <div className="w-full">
+                <ForecastBandChart
+                  currentDate={report.reportDate}
+                  currentPriceVnd={currentAnchorPrice}
+                  bands={activeForecastBands}
+                  varietyLabel={VARIETY_META[selectedVariety].name}
+                  regionLabel={REGION_META[selectedRegion].shortName}
+                  gradeLabel={GRADE_SHORT_LABELS[selectedGrade]}
                 />
               </div>
             </div>
 
-            {/* Bộ chọn Khu vực / Giống / Phẩm cấp cân đối */}
-            <div className="flex flex-wrap items-center justify-between gap-4 bg-gray-50 p-4 rounded-xl border border-gray-200/70">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase text-gray-500 mr-1">
-                  Khu vực:
-                </span>
-                {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
-                  (r) => (
-                    <button
-                      key={r}
-                      type="button"
-                      onClick={() => setSelectedRegion(r)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-                        selectedRegion === r
-                          ? "bg-primary text-white"
-                          : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
-                      }`}
+            <div className="lg:col-span-4 flex flex-col justify-between gap-3">
+              {activeForecastBands
+                .slice()
+                .sort((a, b) => a.horizonDays - b.horizonDays)
+                .map((b) => {
+                  const diffFromNow = b.baseVnd - currentAnchorPrice;
+                  return (
+                    <div
+                      key={b.horizonDays}
+                      className="flex-1 bg-cream/55 rounded-2xl p-4 border border-primary/15 flex flex-col justify-center"
                     >
-                      {REGION_META[r].shortName}
-                    </button>
-                  )
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase text-gray-500 mr-1">
-                  Giống:
-                </span>
-                {(["monthong", "ri6"] as VarietyCode[]).map((v) => (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => setSelectedVariety(v)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-                      selectedVariety === v
-                        ? "bg-secondary text-dark"
-                        : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
-                    }`}
-                  >
-                    {v === "monthong" ? "Sầu Thái (Monthong)" : "Sầu Ri6"}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-bold uppercase text-gray-500 mr-1">
-                  Phân loại:
-                </span>
-                {(["A", "B", "C_kem"] as GradeCode[]).map((g) => (
-                  <button
-                    key={g}
-                    type="button"
-                    onClick={() => setSelectedGrade(g)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
-                      selectedGrade === g
-                        ? "bg-dark text-white"
-                        : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
-                    }`}
-                  >
-                    {GRADE_SHORT_LABELS[g]}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Biểu đồ (8 cột) + 3 Thẻ mốc ngày (4 cột) chiều cao cân xứng */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              <div className="lg:col-span-8 flex">
-                <div className="w-full">
-                  <ForecastBandChart
-                    currentDate={report.reportDate}
-                    currentPriceVnd={currentAnchorPrice}
-                    bands={activeForecastBands}
-                    varietyLabel={VARIETY_META[selectedVariety].name}
-                    regionLabel={REGION_META[selectedRegion].shortName}
-                    gradeLabel={GRADE_SHORT_LABELS[selectedGrade]}
-                  />
-                </div>
-              </div>
-
-              <div className="lg:col-span-4 flex flex-col justify-between gap-3">
-                {activeForecastBands
-                  .slice()
-                  .sort((a, b) => a.horizonDays - b.horizonDays)
-                  .map((b) => {
-                    const diffFromNow = b.baseVnd - currentAnchorPrice;
-                    return (
-                      <div
-                        key={b.horizonDays}
-                        className="flex-1 bg-cream/55 rounded-2xl p-4 border border-primary/15 flex flex-col justify-center"
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1.5">
-                          <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
-                            Dự báo +{b.horizonDays} Ngày ({formatDateVi(b.targetDate)})
-                          </span>
-                          <PriceDeltaBadge
-                            currentAvg={b.baseVnd}
-                            changeVnd={diffFromNow}
-                          />
-                        </div>
-                        <div className="text-xl font-extrabold text-primary tabular-nums">
-                          {b.lowVnd.toLocaleString("vi-VN")} –{" "}
-                          {b.highVnd.toLocaleString("vi-VN")} đ
-                        </div>
-                        <div className="text-xs text-gray-600 mt-1 tabular-nums">
-                          Mức trung tâm dự kiến:{" "}
-                          <strong className="text-dark">
-                            {b.baseVnd.toLocaleString("vi-VN")} đ/kg
-                          </strong>
-                        </div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-xs font-bold uppercase tracking-wider text-gray-600">
+                          Dự báo +{b.horizonDays} Ngày (
+                          {formatDateVi(b.targetDate)})
+                        </span>
+                        <PriceDeltaBadge
+                          currentAvg={b.baseVnd}
+                          changeVnd={diffFromNow}
+                        />
                       </div>
-                    );
-                  })}
-              </div>
-            </div>
-
-            {/* 3 Thẻ Điểm tin Bối cảnh Thị trường nằm ngang cân đối bên dưới */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-              <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                  Sức tiêu thụ chợ Trung Quốc
-                </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {report.chinaArrivalSummary}
-                </p>
-              </div>
-              <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                  Thông quan cửa khẩu
-                </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {report.borderSummary}
-                </p>
-              </div>
-              <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
-                <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
-                  Nguồn cung Thái Lan
-                </div>
-                <p className="text-xs text-gray-600 leading-relaxed">
-                  {report.thaiCompetitionSummary}
-                </p>
-              </div>
+                      <div className="text-xl font-extrabold text-primary tabular-nums">
+                        {b.lowVnd.toLocaleString("vi-VN")} –{" "}
+                        {b.highVnd.toLocaleString("vi-VN")} đ
+                      </div>
+                      <div className="text-xs text-gray-600 mt-1 tabular-nums">
+                        Mức trung tâm dự kiến:{" "}
+                        <strong className="text-dark">
+                          {b.baseVnd.toLocaleString("vi-VN")} đ/kg
+                        </strong>
+                      </div>
+                    </div>
+                  );
+                })}
             </div>
           </div>
-        </section>
 
-        {/* ===================================================================
-            4. THỜI TIẾT 18 HUYỆN TRỌNG ĐIỂM & SẢN LƯỢNG ĐỊA PHƯƠNG
-           =================================================================== */}
-        <DistrictWeatherGrid
-          districts={districtsWeather}
-          localSupplyOutlooks={localSupplyOutlooks}
-        />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
+                Sức tiêu thụ chợ Trung Quốc
+              </div>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {report.chinaArrivalSummary}
+              </p>
+            </div>
+            <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
+                Thông quan cửa khẩu
+              </div>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {report.borderSummary}
+              </p>
+            </div>
+            <div className="rounded-xl bg-gray-50 border border-gray-200/80 p-4">
+              <div className="text-xs font-bold uppercase tracking-wider text-primary mb-1">
+                Nguồn cung Thái Lan
+              </div>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                {report.thaiCompetitionSummary}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        {/* ===================================================================
-            5. NGUỒN THÔNG TIN CÔNG KHAI CÓ THỂ XÁC THỰC
-           =================================================================== */}
-        <CitationsVault citations={citations} />
+      {/* =====================================================================
+          4. SECTION THỜI TIẾT 18 HUYỆN — NỀN XANH KEM DỊU (#E9EEDD)
+         ===================================================================== */}
+      <div className="bg-[#e9eedd] py-12 sm:py-14 px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl">
+          <DistrictWeatherGrid
+            districts={districtsWeather}
+            localSupplyOutlooks={localSupplyOutlooks}
+          />
+        </div>
+      </div>
+
+      {/* =====================================================================
+          5. SECTION NGUỒN THÔNG TIN CÔNG KHAI — NỀN TRẮNG NGÀ (#FAFAF7)
+         ===================================================================== */}
+      <div className="bg-[#fafaf7] border-t border-gray-200/80 py-12 sm:py-14 px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl">
+          <CitationsVault citations={citations} />
+        </div>
       </div>
     </main>
   );

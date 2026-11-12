@@ -83,7 +83,7 @@ export function CitationsVault({ citations }: Props) {
         {visible.map((cit) => (
           <div
             key={cit.id}
-            className="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 flex flex-col justify-between gap-3"
+            className="bg-white rounded-2xl p-5 shadow-xs border border-gray-200/80 flex flex-col justify-between gap-3"
           >
             <div>
               <div className="flex items-center justify-between gap-2 flex-wrap mb-2">

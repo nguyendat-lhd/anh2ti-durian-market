@@ -93,7 +93,7 @@ export function HistoryArchiveView({
       : null;
 
   return (
-    <main className="flex-1 bg-cream">
+    <main className="flex-1">
       {/* =====================================================================
           HERO LỊCH SỬ & ĐỐI CHIẾU
          ===================================================================== */}
@@ -153,89 +153,97 @@ export function HistoryArchiveView({
       </section>
 
       {/* =====================================================================
-          NỘI DUNG CHÍNH TRÊN NỀN KEM (#F2F4DE)
+          1. BỘ LỌC & BIỂU ĐỒ DIỄN BIẾN GIÁ — NỀN KEM (#F2F4DE)
          ===================================================================== */}
-      <div className="container mx-auto max-w-6xl px-4 sm:px-6 py-10 space-y-12">
-        {/* Thanh bộ lọc chung cho Biểu đồ diễn biến & Bảng đối chiếu dự báo */}
-        <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase text-gray-500 mr-1">
-              Khu vực:
-            </span>
-            {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
-              (r) => (
+      <div className="bg-cream py-10 sm:py-12 px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl space-y-6">
+          {/* Thanh bộ lọc chung cho Biểu đồ diễn biến & Bảng đối chiếu dự báo */}
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500 mr-1">
+                Khu vực:
+              </span>
+              {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
+                (r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setSelectedRegion(r)}
+                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                      selectedRegion === r
+                        ? "bg-primary text-white"
+                        : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
+                    }`}
+                  >
+                    {REGION_META[r].shortName}
+                  </button>
+                )
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500 mr-1">
+                Giống:
+              </span>
+              {(["monthong", "ri6"] as VarietyCode[]).map((v) => (
                 <button
-                  key={r}
+                  key={v}
                   type="button"
-                  onClick={() => setSelectedRegion(r)}
+                  onClick={() => setSelectedVariety(v)}
                   className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-                    selectedRegion === r
-                      ? "bg-primary text-white"
+                    selectedVariety === v
+                      ? "bg-secondary text-dark"
                       : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
                   }`}
                 >
-                  {REGION_META[r].shortName}
+                  {v === "monthong" ? "Sầu Thái (Monthong)" : "Sầu Ri6"}
                 </button>
-              )
-            )}
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-xs font-bold uppercase text-gray-500 mr-1">
+                Phân loại:
+              </span>
+              {(["A", "B", "C_kem"] as GradeCode[]).map((g) => (
+                <button
+                  key={g}
+                  type="button"
+                  onClick={() => setSelectedGrade(g)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
+                    selectedGrade === g
+                      ? "bg-dark text-white"
+                      : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
+                  }`}
+                >
+                  {GRADE_SHORT_LABELS[g]}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase text-gray-500 mr-1">
-              Giống:
-            </span>
-            {(["monthong", "ri6"] as VarietyCode[]).map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setSelectedVariety(v)}
-                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-                  selectedVariety === v
-                    ? "bg-secondary text-dark"
-                    : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
-                }`}
-              >
-                {v === "monthong" ? "Sầu Thái (Monthong)" : "Sầu Ri6"}
-              </button>
-            ))}
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold uppercase text-gray-500 mr-1">
-              Phân loại:
-            </span>
-            {(["A", "B", "C_kem"] as GradeCode[]).map((g) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => setSelectedGrade(g)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition cursor-pointer ${
-                  selectedGrade === g
-                    ? "bg-dark text-white"
-                    : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
-                }`}
-              >
-                {GRADE_SHORT_LABELS[g]}
-              </button>
-            ))}
-          </div>
+          <section id="dien-bien-gia" className="scroll-mt-20">
+            <HistoricalPriceChart
+              points={filteredSeries}
+              regionLabel={REGION_META[selectedRegion].shortName}
+              varietyLabel={VARIETY_META[selectedVariety].name}
+              gradeLabel={GRADE_SHORT_LABELS[selectedGrade]}
+            />
+          </section>
         </div>
+      </div>
 
-        {/* 1. BIỂU ĐỒ DIỄN BIẾN GIÁ THỰC TẾ QUA CÁC NGÀY */}
-        <section id="dien-bien-gia" className="scroll-mt-20">
-          <HistoricalPriceChart
-            points={filteredSeries}
-            regionLabel={REGION_META[selectedRegion].shortName}
-            varietyLabel={VARIETY_META[selectedVariety].name}
-            gradeLabel={GRADE_SHORT_LABELS[selectedGrade]}
-          />
-        </section>
-
-        {/* 2. BẢNG ĐỐI CHIẾU DỰ BÁO CŨ VS. GIÁ THỰC TẾ */}
-        <section id="doi-chieu-du-bao" className="scroll-mt-20 space-y-5">
+      {/* =====================================================================
+          2. BẢNG ĐỐI CHIẾU DỰ BÁO CŨ VS. GIÁ THỰC TẾ — NỀN TRẮNG (#FFFFFF)
+         ===================================================================== */}
+      <section
+        id="doi-chieu-du-bao"
+        className="bg-white border-y border-gray-200/80 py-12 px-4 sm:px-6 scroll-mt-16"
+      >
+        <div className="container mx-auto max-w-6xl space-y-5">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-cream px-3 py-1 rounded-full border border-primary/20 mb-2">
                 Minh bạch kết quả dự báo
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-dark">
@@ -299,7 +307,7 @@ export function HistoryArchiveView({
             </div>
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-xs border border-gray-200/80 overflow-hidden">
             {visibleComparisons.length === 0 ? (
               <div className="p-8 text-center text-sm text-gray-500">
                 Chưa có kỳ dự báo nào khớp với bộ lọc hiện tại. Khi các mốc +3,
@@ -420,10 +428,17 @@ export function HistoryArchiveView({
               </div>
             )}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* 3. KHO LƯU TRỮ BẢN TIN THEO TỪNG NGÀY */}
-        <section id="kho-ban-tin" className="scroll-mt-20 space-y-5">
+      {/* =====================================================================
+          3. KHO LƯU TRỮ BẢN TIN THEO TỪNG NGÀY — NỀN XANH KEM DỊU (#E9EEDD)
+         ===================================================================== */}
+      <section
+        id="kho-ban-tin"
+        className="bg-[#e9eedd] py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
+      >
+        <div className="container mx-auto max-w-6xl space-y-5">
           <div>
             <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
               Lưu trữ hàng ngày
@@ -516,8 +531,8 @@ export function HistoryArchiveView({
               </div>
             ))}
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

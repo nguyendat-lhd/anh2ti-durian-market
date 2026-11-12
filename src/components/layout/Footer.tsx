@@ -8,7 +8,7 @@ import {
 
 export const Footer = () => {
   return (
-    <footer className="bg-dark text-white pt-16 pb-10 border-t-4 border-primary mt-16">
+    <footer className="bg-dark text-white pt-16 pb-10 border-t-4 border-primary">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
           <div className="col-span-1 md:col-span-2">
@@ -90,12 +90,6 @@ export const Footer = () => {
                 className="hover:text-secondary transition-colors"
               >
                 Giá sầu riêng chính hôm nay
-              </Link>
-              <Link
-                href="/#gia-cho-trung-quoc"
-                className="hover:text-secondary transition-colors"
-              >
-                Giá sỉ chợ đầu mối Trung Quốc
               </Link>
               <Link
                 href="/#chi-tiet-gia"
