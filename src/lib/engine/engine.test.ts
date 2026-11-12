@@ -194,6 +194,9 @@ describe("Durian Quantitative Pricing & Forecast Engine", () => {
       gradeBMax: 76000,
       gradeCMin: 42000,
       gradeCMax: 50000,
+      gradeAChangeVnd: 1500,
+      gradeBChangeVnd: 1000,
+      gradeCChangeVnd: 0,
     };
 
     const excellent = computeOrchardReferenceBand(prices, {
@@ -216,6 +219,8 @@ describe("Durian Quantitative Pricing & Forecast Engine", () => {
     expect(average.lowVndPerKg).toBeGreaterThan(tail.lowVndPerKg);
     expect(excellent.highVndPerKg).toBeLessThanOrEqual(prices.gradeAMax);
     expect(tail.lowVndPerKg).toBeGreaterThanOrEqual(prices.gradeCMin);
+    expect(excellent.changeVsPrevVnd).toBeGreaterThan(0);
+    expect(excellent.changeVsPrevVnd).toBeGreaterThan(tail.changeVsPrevVnd);
   });
 });
 

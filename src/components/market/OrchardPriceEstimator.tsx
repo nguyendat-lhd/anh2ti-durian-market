@@ -8,6 +8,7 @@ import {
   type VarietyCode,
 } from "@/db/constants";
 import type { EnrichedRegionalPrice } from "@/lib/queries";
+import { PriceDeltaBadge } from "./PriceDeltaBadge";
 import {
   ORCHARD_PRESETS,
   computeOrchardReferenceBand,
@@ -91,6 +92,9 @@ export function OrchardPriceEstimator({
     gradeCMax:
       rowC?.farmgatePriceMax ??
       Math.round((rowA.farmgatePriceMax ?? 72000) * 0.52),
+    gradeAChangeVnd: rowA.changeVsPrevVnd,
+    gradeBChangeVnd: rowB?.changeVsPrevVnd ?? Math.round(rowA.changeVsPrevVnd * 0.7),
+    gradeCChangeVnd: rowC?.changeVsPrevVnd ?? 0,
   };
 
   const customBand = computeOrchardReferenceBand(gradePrices, {
@@ -211,7 +215,7 @@ export function OrchardPriceEstimator({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-2 min-w-0">
                           <span
                             className={`text-xs font-extrabold px-2.5 py-1 rounded-lg tabular-nums shrink-0 ${
                               isSelected
@@ -221,10 +225,14 @@ export function OrchardPriceEstimator({
                           >
                             Hàng {preset.localRatioCode}
                           </span>
-                          <span className="font-extrabold text-dark text-sm sm:text-base">
+                          <span className="font-extrabold text-dark text-sm truncate">
                             {preset.title.replace(/^Vườn \d\/\d\s*/, "")}
                           </span>
                         </div>
+                        <PriceDeltaBadge
+                          currentAvg={band.midVndPerKg}
+                          changeVnd={band.changeVsPrevVnd}
+                        />
                       </div>
 
                       <p className="text-xs text-gray-500 mt-1.5 font-medium">
@@ -358,10 +366,17 @@ export function OrchardPriceEstimator({
             {/* Khung kết quả tham khảo */}
             <div className="bg-white rounded-2xl p-4 sm:p-5 border border-primary/20 shadow-xs space-y-3">
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                  Khung giá tham khảo (tương đương ~{localRatioLabel})
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    Khung giá tham khảo (~{localRatioLabel})
+                  </span>
+                  <PriceDeltaBadge
+                    currentAvg={customBand.midVndPerKg}
+                    changeVnd={customBand.changeVsPrevVnd}
+                    showVndDiff
+                  />
                 </div>
-                <div className="text-2xl sm:text-3xl font-extrabold text-primary tabular-nums mt-1">
+                <div className="text-2xl sm:text-3xl font-extrabold text-primary tabular-nums mt-1.5">
                   {formatVndBand(
                     customBand.lowVndPerKg,
                     customBand.highVndPerKg

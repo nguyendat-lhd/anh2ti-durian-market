@@ -37,7 +37,7 @@ export function PriceDeltaBadge({
         <span>+{pctFormatted}%</span>
         {showVndDiff && (
           <span className="text-emerald-600/85 font-semibold">
-            (+{(changeVnd / 1000).toFixed(1).replace(/\.0$/, "")}k)
+            (+{(changeVnd / 1000).toFixed(1).replace(/\.0$/, "").replace(".", ",")}k)
           </span>
         )}
       </span>
@@ -57,7 +57,7 @@ export function PriceDeltaBadge({
         <span>-{pctFormatted}%</span>
         {showVndDiff && (
           <span className="text-red-500/85 font-semibold">
-            (-{(absVnd / 1000).toFixed(1).replace(/\.0$/, "")}k)
+            (-{(absVnd / 1000).toFixed(1).replace(/\.0$/, "").replace(".", ",")}k)
           </span>
         )}
       </span>

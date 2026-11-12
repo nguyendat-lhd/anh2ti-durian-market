@@ -5,6 +5,9 @@ export interface OrchardGradePrices {
   gradeBMax: number;
   gradeCMin: number;
   gradeCMax: number;
+  gradeAChangeVnd?: number;
+  gradeBChangeVnd?: number;
+  gradeCChangeVnd?: number;
 }
 
 export interface OrchardRatioInput {
@@ -17,6 +20,7 @@ export interface OrchardReferenceBand {
   lowVndPerKg: number;
   highVndPerKg: number;
   midVndPerKg: number;
+  changeVsPrevVnd: number;
 }
 
 export interface OrchardPreset {
@@ -111,9 +115,16 @@ export function computeOrchardReferenceBand(
   );
   const midVndPerKg = roundToNearest500((lowVndPerKg + highVndPerKg) / 2);
 
+  const rawChange =
+    wA * (prices.gradeAChangeVnd ?? 0) +
+    wB * (prices.gradeBChangeVnd ?? 0) +
+    wC * (prices.gradeCChangeVnd ?? 0);
+  const changeVsPrevVnd = Math.round(rawChange / 100) * 100;
+
   return {
     lowVndPerKg,
     highVndPerKg,
     midVndPerKg,
+    changeVsPrevVnd,
   };
 }
