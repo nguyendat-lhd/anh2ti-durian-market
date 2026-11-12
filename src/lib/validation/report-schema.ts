@@ -84,3 +84,4 @@ export const DailyIntelPayloadSchema = z.object({
 });
 
 export type DailyIntelPayload = z.infer<typeof DailyIntelPayloadSchema>;
+

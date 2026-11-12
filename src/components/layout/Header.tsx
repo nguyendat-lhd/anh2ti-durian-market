@@ -155,3 +155,4 @@ export const Header = ({ solid = false }: { solid?: boolean }) => {
     </header>
   );
 };
+

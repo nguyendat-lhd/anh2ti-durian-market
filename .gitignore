@@ -44,3 +44,4 @@ data/*.sqlite-wal
 data/*.sqlite-shm
 data/*.sqlite-journal
 data/staging/*.tmp.json
+

@@ -294,3 +294,4 @@ export function ForecastBandChart({
     </div>
   );
 }
+

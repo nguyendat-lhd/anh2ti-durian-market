@@ -163,3 +163,4 @@ export const citations = sqliteTable("citations", {
   rawSnippet: text("raw_snippet").notNull(),
   summaryVi: text("summary_vi").notNull(),
 });
+

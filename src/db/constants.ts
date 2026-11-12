@@ -447,3 +447,4 @@ export const DEFAULT_COST_PARAMETERS: RegionCostSeed[] = [
     farmToWarehouseDiffVndPerKg: 4000,
   },
 ];
+

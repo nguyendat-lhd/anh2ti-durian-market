@@ -122,3 +122,4 @@ export function CitationsVault({ citations }: Props) {
     </section>
   );
 }
+

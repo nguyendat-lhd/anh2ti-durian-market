@@ -563,3 +563,4 @@ export function MarketDashboard({ data }: DashboardProps) {
     </main>
   );
 }
+
