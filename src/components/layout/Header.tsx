@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MenuIcon, XMarkIcon } from "@/components/ui/Icons";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
+import { trackGaEvent } from "@/lib/analytics";
 
 interface NavItem {
   label: string;
@@ -90,6 +91,7 @@ export const Header = () => {
             href="https://anh2ti.com"
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackGaEvent("click_anh2ti_main", { location: "header_desktop" })}
             className="hidden sm:inline-flex items-center gap-1.5 bg-secondary hover:bg-secondary-hover text-dark px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition-colors"
           >
             <span>Về Anh2Ti.com</span>

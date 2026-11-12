@@ -7,6 +7,7 @@ import {
   ChatBubbleBottomCenterTextIcon,
 } from "@heroicons/react/20/solid";
 import { REGION_META, type RegionCode } from "@/db/constants";
+import { trackGaEvent } from "@/lib/analytics";
 import {
   COMMUNITY_REGIONS,
   COMMUNITY_ROLES,
@@ -329,6 +330,10 @@ export function CommunityEngagementSection({
       };
       persistFbSessionLocal(newSession);
       setFbSyncState("saved");
+      trackGaEvent("rate_report", {
+        report_date: reportDate,
+        rating: nextRating,
+      });
     } catch (err) {
       setFbSyncState("error");
       setFbError(
@@ -423,6 +428,10 @@ export function CommunityEngagementSection({
       setIsEditingSub(false);
       setSubJustSaved(true);
       setContact("");
+      trackGaEvent("subscribe_alert", {
+        channel: savedSub.channel,
+        region_count: savedSub.regions.length,
+      });
       try {
         localStorage.setItem(subStorageKey, JSON.stringify(savedSub));
       } catch {

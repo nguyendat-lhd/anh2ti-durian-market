@@ -9,6 +9,7 @@ import {
 } from "@/db/constants";
 import type { EnrichedRegionalPrice } from "@/lib/queries";
 import { PriceDeltaBadge } from "./PriceDeltaBadge";
+import { trackGaEvent } from "@/lib/analytics";
 import {
   ORCHARD_PRESETS,
   computeOrchardReferenceBand,
@@ -122,6 +123,11 @@ export function OrchardPriceEstimator({
     setActivePresetId(id);
     setPctA(nextA);
     setPctB(nextB);
+    trackGaEvent("estimate_orchard_price", {
+      region: effectiveRegion,
+      variety,
+      preset_id: id,
+    });
   };
 
   const handleChangeA = (nextA: number) => {

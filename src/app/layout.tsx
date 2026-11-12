@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
+import Script from "next/script";
+import { GA_MEASUREMENT_ID } from "@/lib/analytics";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -37,6 +39,21 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-cream text-gray-800 selection:bg-primary selection:text-white">
         {children}
       </body>
+
+      <Script
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        strategy="afterInteractive"
+      />
+      <Script id="google-analytics" strategy="afterInteractive">
+        {`
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', '${GA_MEASUREMENT_ID}', {
+            cookie_domain: 'auto'
+          });
+        `}
+      </Script>
     </html>
   );
 }
