@@ -141,7 +141,7 @@ export function OrchardPriceEstimator({
   return (
     <section
       id="gia-vuon-tham-khao"
-      className="bg-white border-t border-gray-200/80 pt-10 sm:pt-14 pb-8 sm:pb-10 px-4 sm:px-6 scroll-mt-28 lg:scroll-mt-16"
+      className="bg-white border-t border-gray-200/80 pt-10 sm:pt-14 pb-8 sm:pb-10 px-4 sm:px-6 scroll-mt-44 lg:scroll-mt-16"
     >
       <div className="container mx-auto max-w-6xl space-y-5 sm:space-y-6">
         {/* Đầu mục & Bộ chọn Khu vực / Loại sầu */}

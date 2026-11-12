@@ -482,7 +482,7 @@ export function CommunityEngagementSection({
              =============================================================== */}
           <div
             id="gop-y"
-            className="lg:col-span-6 rounded-2xl border border-gray-200 bg-[#fafbf6] p-5 sm:p-6 shadow-2xs scroll-mt-28 lg:scroll-mt-20"
+            className="lg:col-span-6 rounded-2xl border border-gray-200 bg-[#fafbf6] p-5 sm:p-6 shadow-2xs scroll-mt-44 lg:scroll-mt-20"
           >
             <div className="flex items-start justify-between gap-3 mb-3">
               <div>
@@ -695,7 +695,7 @@ export function CommunityEngagementSection({
              =============================================================== */}
           <div
             id="nhan-tin"
-            className="lg:col-span-6 rounded-2xl border border-primary/20 bg-gradient-to-br from-[#2b4a21] to-[#1f3718] text-white p-5 sm:p-6 shadow-sm scroll-mt-28 lg:scroll-mt-20"
+            className="lg:col-span-6 rounded-2xl border border-primary/20 bg-gradient-to-br from-[#2b4a21] to-[#1f3718] text-white p-5 sm:p-6 shadow-sm scroll-mt-44 lg:scroll-mt-20"
           >
             <div className="mb-3">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-secondary bg-white/10 px-2.5 py-1 rounded-full border border-white/15 mb-2">

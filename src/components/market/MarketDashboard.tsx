@@ -264,7 +264,7 @@ export function MarketDashboard({
          ===================================================================== */}
       <section
         id="bang-gia"
-        className="bg-primary text-white py-10 sm:py-12 px-4 sm:px-6 relative overflow-hidden scroll-mt-16"
+        className="bg-primary text-white py-10 sm:py-12 px-4 sm:px-6 relative overflow-hidden scroll-mt-44 lg:scroll-mt-16"
       >
         <div className="absolute inset-0 opacity-10 pointer-events-none">
           <div className="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-secondary blur-3xl" />
@@ -783,7 +783,7 @@ export function MarketDashboard({
          ===================================================================== */}
       <section
         id="chi-tiet-gia"
-        className="bg-cream py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
+        className="bg-cream py-12 sm:py-14 px-4 sm:px-6 scroll-mt-44 lg:scroll-mt-16"
       >
         <div className="container mx-auto max-w-6xl space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
@@ -1015,7 +1015,7 @@ export function MarketDashboard({
          ===================================================================== */}
       <section
         id="du-bao"
-        className="bg-[#eef2e2] py-12 sm:py-14 px-4 sm:px-6 scroll-mt-28 lg:scroll-mt-16"
+        className="bg-[#eef2e2] py-12 sm:py-14 px-4 sm:px-6 scroll-mt-44 lg:scroll-mt-16"
       >
         <div className="container mx-auto max-w-6xl space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

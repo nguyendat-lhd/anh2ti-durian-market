@@ -47,7 +47,7 @@ export function DistrictWeatherGrid({ districts, localSupplyOutlooks }: Props) {
   });
 
   return (
-    <section id="thoi-tiet" className="scroll-mt-24 space-y-6">
+    <section id="thoi-tiet" className="scroll-mt-44 lg:scroll-mt-24 space-y-6">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
           <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">

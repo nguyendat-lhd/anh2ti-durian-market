@@ -48,7 +48,7 @@ export function CitationsVault({ citations }: Props) {
   };
 
   return (
-    <section id="nguon-tin" className="scroll-mt-24 space-y-5">
+    <section id="nguon-tin" className="scroll-mt-44 lg:scroll-mt-24 space-y-5">
       <div>
         <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
           Dẫn chứng công khai
