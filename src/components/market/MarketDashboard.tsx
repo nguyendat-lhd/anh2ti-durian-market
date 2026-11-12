@@ -363,9 +363,15 @@ export function MarketDashboard({
                   key={cp.id}
                   className="px-3.5 py-2.5 flex flex-col justify-between gap-1"
                 >
+                  <div className="text-xs font-extrabold text-dark truncate">
+                    {cp.marketCode === "jiangnan_gz"
+                      ? "Giang Nam (Quảng Châu)"
+                      : "Gia Hưng (Chiết Giang)"}
+                  </div>
+
                   <div className="flex items-center justify-between gap-1.5">
                     <span
-                      className={`text-xs font-extrabold whitespace-nowrap ${
+                      className={`text-xs font-semibold whitespace-nowrap ${
                         cp.originCountry === "VN"
                           ? "text-primary"
                           : "text-amber-800"
@@ -392,12 +398,6 @@ export function MarketDashboard({
                         ? `▼ -${pct3d}%`
                         : "0,0%"}
                     </span>
-                  </div>
-
-                  <div className="text-[11px] text-gray-500 truncate">
-                    {cp.marketCode === "jiangnan_gz"
-                      ? "Giang Nam (Quảng Châu)"
-                      : "Gia Hưng (Chiết Giang)"}
                   </div>
 
                   <div className="flex items-baseline justify-between gap-1 pt-0.5 tabular-nums">
