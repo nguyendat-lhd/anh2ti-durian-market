@@ -329,7 +329,111 @@ export function MarketDashboard({
          ===================================================================== */}
       <div className="container mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-12 space-y-12">
         {/* ===================================================================
-            2. SECTION BẢNG GIÁ CHI TIẾT CÁC LOẠI TRONG NGÀY (#chi-tiet-gia)
+            2. SECTION MẶT BẰNG GIÁ SỈ TẠI CHỢ ĐẦU MỐI TRUNG QUỐC (#gia-cho-trung-quoc)
+           =================================================================== */}
+        <section id="gia-cho-trung-quoc" className="scroll-mt-20 space-y-5">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
+                Thị trường tiêu thụ đầu ra
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-bold text-dark">
+                Mặt Bằng Giá Sỉ Tại Chợ Đầu Mối Trung Quốc Trong Ngày
+              </h2>
+              <p className="text-sm text-gray-600 mt-1">
+                Ghi nhận giá mở bán sỉ chuẩn Loại A tại chợ Giang Nam (Quảng
+                Châu) và chợ Gia Hưng (Chiết Giang), quy đổi theo kg trái tịnh.
+              </p>
+            </div>
+
+            <div className="bg-white rounded-xl px-4 py-2.5 border border-gray-200/80 shadow-2xs text-xs text-gray-600 shrink-0 self-start md:self-auto">
+              <div>
+                Tỷ giá tham chiếu:{" "}
+                <strong className="text-dark tabular-nums">
+                  1 CNY = {report.cnyVndRate.toLocaleString("vi-VN")} VNĐ
+                </strong>
+              </div>
+              <div className="text-gray-500 mt-0.5">
+                Cửa khẩu: <strong className="text-primary">{report.borderStatusLabel}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-4">
+            {chinaPrices.map((cp) => {
+              const vndMin = Math.round(cp.priceCnyPerKgMin * report.cnyVndRate);
+              const vndMax = Math.round(cp.priceCnyPerKgMax * report.cnyVndRate);
+              const prevCny = cp.priceCnyPerKgAvg - cp.change3dCnyPerKg;
+              const pct3d =
+                prevCny > 0
+                  ? Math.abs((cp.change3dCnyPerKg / prevCny) * 100)
+                      .toFixed(1)
+                      .replace(".", ",")
+                  : "0,0";
+
+              return (
+                <div
+                  key={cp.id}
+                  className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-5 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span
+                        className={`text-xs font-extrabold ${
+                          cp.originCountry === "VN"
+                            ? "text-primary"
+                            : "text-amber-800"
+                        }`}
+                      >
+                        {cp.originCountry === "VN"
+                          ? cp.variety === "monthong"
+                            ? "Sầu Thái VN"
+                            : "Sầu Ri6 VN"
+                          : "Sầu Thái (Thái Lan)"}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-0.5 text-[11px] font-bold px-2 py-0.5 rounded-full border tabular-nums whitespace-nowrap ${
+                          cp.change3dCnyPerKg > 0
+                            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                            : cp.change3dCnyPerKg < 0
+                            ? "bg-red-50 text-red-600 border-red-200"
+                            : "bg-gray-100 text-gray-500 border-gray-200"
+                        }`}
+                      >
+                        {cp.change3dCnyPerKg > 0
+                          ? `▲ +${pct3d}%`
+                          : cp.change3dCnyPerKg < 0
+                          ? `▼ -${pct3d}%`
+                          : "0,0%"}
+                      </span>
+                    </div>
+                    <div className="text-xs font-medium text-gray-500 mt-1">
+                      {cp.marketCode === "jiangnan_gz"
+                        ? "Chợ Giang Nam (Quảng Châu)"
+                        : "Chợ Gia Hưng (Chiết Giang)"}
+                    </div>
+                  </div>
+
+                  <div className="mt-4 pt-3 border-t border-gray-100 tabular-nums">
+                    <div className="text-lg font-extrabold text-dark">
+                      {cp.priceCnyPerKgMin} – {cp.priceCnyPerKgMax}{" "}
+                      <span className="text-xs font-bold text-gray-500">
+                        NDT/kg
+                      </span>
+                    </div>
+                    <div className="text-xs text-gray-500 mt-0.5">
+                      ~{(vndMin / 1000).toFixed(0)}.000 –{" "}
+                      {(vndMax / 1000).toFixed(0)}.000 đ/kg
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ===================================================================
+            3. SECTION BẢNG GIÁ CHI TIẾT CÁC LOẠI TRONG NGÀY (#chi-tiet-gia)
            =================================================================== */}
         <section id="chi-tiet-gia" className="scroll-mt-20 space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -498,90 +602,10 @@ export function MarketDashboard({
               );
             })}
           </div>
-
-          {/* Bảng nhỏ gọn tham chiếu giá chợ sỉ Trung Quốc */}
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-              <div>
-                <h3 className="font-bold text-dark text-base sm:text-lg">
-                  Mặt Bằng Giá Sỉ Tại Chợ Đầu Mối Trung Quốc Trong Ngày
-                </h3>
-                <p className="text-xs text-gray-500">
-                  Quy đổi chuẩn theo kg trái tịnh • Tỷ giá tham chiếu:{" "}
-                  <strong className="text-dark">
-                    1 CNY = {report.cnyVndRate.toLocaleString("vi-VN")} VNĐ
-                  </strong>
-                </p>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3.5">
-              {chinaPrices.map((cp) => {
-                const vndAvg = Math.round(
-                  cp.priceCnyPerKgAvg * report.cnyVndRate
-                );
-                const prevCny = cp.priceCnyPerKgAvg - cp.change3dCnyPerKg;
-                const pct3d =
-                  prevCny > 0
-                    ? Math.abs((cp.change3dCnyPerKg / prevCny) * 100)
-                        .toFixed(1)
-                        .replace(".", ",")
-                    : "0,0";
-
-                return (
-                  <div
-                    key={cp.id}
-                    className="rounded-xl bg-gray-50 border border-gray-200/80 p-3.5 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="flex items-center justify-between gap-1">
-                        <span className="text-xs font-extrabold text-primary">
-                          {cp.originCountry === "VN"
-                            ? cp.variety === "monthong"
-                              ? "Sầu Thái VN"
-                              : "Sầu Ri6 VN"
-                            : "Sầu Thái (Thái Lan)"}
-                        </span>
-                        <span
-                          className={`text-[11px] font-bold tabular-nums whitespace-nowrap ${
-                            cp.change3dCnyPerKg > 0
-                              ? "text-emerald-700"
-                              : cp.change3dCnyPerKg < 0
-                              ? "text-red-600"
-                              : "text-gray-500"
-                          }`}
-                        >
-                          {cp.change3dCnyPerKg > 0
-                            ? `▲ +${pct3d}%`
-                            : cp.change3dCnyPerKg < 0
-                            ? `▼ -${pct3d}%`
-                            : "0,0%"}
-                        </span>
-                      </div>
-                      <div className="text-[11px] text-gray-500 mt-0.5 truncate">
-                        {cp.marketCode === "jiangnan_gz"
-                          ? "Chợ Giang Nam (Quảng Châu)"
-                          : "Chợ Gia Hưng (Chiết Giang)"}
-                      </div>
-                    </div>
-
-                    <div className="mt-2.5 pt-2 border-t border-gray-200/70 tabular-nums">
-                      <div className="text-sm font-extrabold text-dark">
-                        {cp.priceCnyPerKgMin} – {cp.priceCnyPerKgMax} NDT/kg
-                      </div>
-                      <div className="text-xs text-gray-500">
-                        TB ~{vndAvg.toLocaleString("vi-VN")} đ/kg
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
         </section>
 
         {/* ===================================================================
-            3. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY TỚI (#du-bao)
+            4. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY TỚI (#du-bao)
            =================================================================== */}
         <section id="du-bao" className="scroll-mt-20 space-y-6">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 space-y-6">

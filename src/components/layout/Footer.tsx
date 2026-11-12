@@ -92,6 +92,12 @@ export const Footer = () => {
                 Giá sầu riêng chính hôm nay
               </Link>
               <Link
+                href="/#gia-cho-trung-quoc"
+                className="hover:text-secondary transition-colors"
+              >
+                Giá sỉ chợ đầu mối Trung Quốc
+              </Link>
+              <Link
                 href="/#chi-tiet-gia"
                 className="hover:text-secondary transition-colors"
               >
