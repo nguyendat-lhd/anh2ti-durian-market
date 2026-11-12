@@ -27,7 +27,7 @@ export const RegionalPriceInputSchema = z.object({
   farmgatePriceAvg: z.number().int().positive().nullable(),
   farmgatePriceMax: z.number().int().positive().nullable(),
   changeVsPrevVnd: z.number().int().default(0),
-  verifiedSourceCount: z.number().int().min(1).default(3),
+  verifiedSourceCount: z.number().int().min(0).default(3),
 });
 
 export const LocalSupplyInputSchema = z.object({
@@ -77,7 +77,7 @@ export const DailyIntelPayloadSchema = z.object({
   marketHeadline: z.string().min(10),
   executiveSummary: z.string().min(20),
   chinaPrices: z.array(ChinaQuoteInputSchema).min(2),
-  vnRegionalPrices: z.array(RegionalPriceInputSchema).min(6),
+  vnRegionalPrices: z.array(RegionalPriceInputSchema).min(2),
   /** Tham số Optional: Dự báo sản lượng cung ứng của từng địa phương */
   localSupplyOutlooks: z.array(LocalSupplyInputSchema).optional().default([]),
   citations: z.array(CitationInputSchema).min(4),

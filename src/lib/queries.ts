@@ -14,6 +14,10 @@ import {
 } from "@/db/schema";
 import type { NetbackBreakdown } from "@/lib/engine/netback";
 import type { ForecastDriverDetail } from "@/lib/engine/forecast";
+import {
+  partitionRegionsByAvailability,
+  type InactiveRegionInfo,
+} from "@/lib/region-availability";
 
 export interface EnrichedRegionalPrice {
   id: number;
@@ -124,6 +128,7 @@ export interface DailyReportArchiveItem {
     ri6Max: number | null;
     ri6Change: number;
   }>;
+  inactiveRegions: InactiveRegionInfo[];
 }
 
 export function evaluateForecastAgainstActual(
@@ -325,6 +330,7 @@ export async function getMarketHistoryData() {
   >();
 
   for (const p of allVnPricesAsc) {
+    if (!p.isInSeason || p.warehousePriceAvg === null) continue;
     priceLookup.set(`${p.reportDate}|${p.region}|${p.variety}|${p.grade}`, {
       avg: p.warehousePriceAvg,
       min: p.warehousePriceMin,
@@ -334,14 +340,26 @@ export async function getMarketHistoryData() {
   }
 
   const dailySummaries: DailyReportArchiveItem[] = reportsDesc.map((rep) => {
-    const regions: RegionCode[] = ["mien_tay", "mien_dong", "tay_nguyen"];
+    const dayRows = allVnPricesAsc
+      .filter((p) => p.reportDate === rep.reportDate)
+      .map((p) => ({
+        region: p.region as RegionCode,
+        isInSeason: p.isInSeason,
+        seasonNote: p.seasonNote,
+        warehousePriceAvg: p.warehousePriceAvg,
+        warehousePriceMin: p.warehousePriceMin,
+        warehousePriceMax: p.warehousePriceMax,
+      }));
+    const { activeRegions, inactiveRegions } =
+      partitionRegionsByAvailability(dayRows);
+
     return {
       reportDate: rep.reportDate,
       marketHeadline: rep.marketHeadline,
       borderStatusLabel: rep.borderStatusLabel,
       cnyVndRate: rep.cnyVndRate,
       publishedAt: rep.publishedAt,
-      headlinePrices: regions.map((reg) => {
+      headlinePrices: activeRegions.map((reg) => {
         const mt = priceLookup.get(`${rep.reportDate}|${reg}|monthong|A`);
         const r6 = priceLookup.get(`${rep.reportDate}|${reg}|ri6|A`);
         return {
@@ -356,20 +374,23 @@ export async function getMarketHistoryData() {
           ri6Change: r6?.change ?? 0,
         };
       }),
+      inactiveRegions,
     };
   });
 
-  const priceSeries: HistoricalPricePoint[] = allVnPricesAsc.map((p) => ({
-    reportDate: p.reportDate,
-    region: p.region as RegionCode,
-    variety: p.variety as VarietyCode,
-    grade: p.grade as GradeCode,
-    warehousePriceMin: p.warehousePriceMin,
-    warehousePriceAvg: p.warehousePriceAvg,
-    warehousePriceMax: p.warehousePriceMax,
-    farmgatePriceAvg: p.farmgatePriceAvg,
-    changeVsPrevVnd: p.changeVsPrevVnd,
-  }));
+  const priceSeries: HistoricalPricePoint[] = allVnPricesAsc
+    .filter((p) => p.isInSeason && p.warehousePriceAvg !== null)
+    .map((p) => ({
+      reportDate: p.reportDate,
+      region: p.region as RegionCode,
+      variety: p.variety as VarietyCode,
+      grade: p.grade as GradeCode,
+      warehousePriceMin: p.warehousePriceMin,
+      warehousePriceAvg: p.warehousePriceAvg,
+      warehousePriceMax: p.warehousePriceMax,
+      farmgatePriceAvg: p.farmgatePriceAvg,
+      changeVsPrevVnd: p.changeVsPrevVnd,
+    }));
 
   const forecastComparisons: ForecastEvaluationRow[] = allForecastsDesc.map(
     (f) => {

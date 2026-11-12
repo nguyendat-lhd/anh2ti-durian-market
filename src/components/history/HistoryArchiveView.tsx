@@ -46,7 +46,17 @@ export function HistoryArchiveView({
   priceSeries,
   forecastComparisons,
 }: HistoryArchiveViewProps) {
-  const [selectedRegion, setSelectedRegion] = useState<RegionCode>("mien_tay");
+  const regionsWithHistory = (
+    ["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]
+  ).filter((r) => priceSeries.some((p) => p.region === r));
+  const regionsWithoutHistory = (
+    ["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]
+  ).filter((r) => !regionsWithHistory.includes(r));
+
+  const defaultRegion: RegionCode = regionsWithHistory[0] ?? "mien_tay";
+
+  const [selectedRegion, setSelectedRegion] =
+    useState<RegionCode>(defaultRegion);
   const [selectedVariety, setSelectedVariety] =
     useState<VarietyCode>("monthong");
   const [selectedGrade, setSelectedGrade] = useState<GradeCode>("A");
@@ -55,16 +65,20 @@ export function HistoryArchiveView({
     "all" | "matured" | "pending"
   >("all");
 
+  const effectiveRegion = regionsWithHistory.includes(selectedRegion)
+    ? selectedRegion
+    : defaultRegion;
+
   const filteredSeries = priceSeries.filter(
     (p) =>
-      p.region === selectedRegion &&
+      p.region === effectiveRegion &&
       p.variety === selectedVariety &&
       p.grade === selectedGrade
   );
 
   const scopedComparisons = forecastComparisons.filter(
     (f) =>
-      f.region === selectedRegion &&
+      f.region === effectiveRegion &&
       f.variety === selectedVariety &&
       f.grade === selectedGrade
   );
@@ -163,21 +177,28 @@ export function HistoryArchiveView({
               <span className="text-xs font-bold uppercase text-gray-500 mr-1">
                 Khu vực:
               </span>
-              {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
-                (r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setSelectedRegion(r)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-                      selectedRegion === r
-                        ? "bg-primary text-white"
-                        : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
-                    }`}
-                  >
-                    {REGION_META[r].shortName}
-                  </button>
-                )
+              {regionsWithHistory.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setSelectedRegion(r)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    effectiveRegion === r
+                      ? "bg-primary text-white"
+                      : "bg-gray-50 text-gray-700 border border-gray-200 hover:bg-gray-100"
+                  }`}
+                >
+                  {REGION_META[r].shortName}
+                </button>
+              ))}
+              {regionsWithoutHistory.length > 0 && (
+                <span className="text-xs text-gray-400 italic ml-1">
+                  (Chưa có dữ liệu:{" "}
+                  {regionsWithoutHistory
+                    .map((r) => REGION_META[r].shortName)
+                    .join(", ")}
+                  )
+                </span>
               )}
             </div>
 
@@ -225,7 +246,7 @@ export function HistoryArchiveView({
           <section id="dien-bien-gia" className="scroll-mt-20">
             <HistoricalPriceChart
               points={filteredSeries}
-              regionLabel={REGION_META[selectedRegion].shortName}
+              regionLabel={REGION_META[effectiveRegion].shortName}
               varietyLabel={VARIETY_META[selectedVariety].name}
               gradeLabel={GRADE_SHORT_LABELS[selectedGrade]}
             />
@@ -252,7 +273,7 @@ export function HistoryArchiveView({
               <p className="text-sm text-gray-600 mt-1">
                 Đang hiển thị cho:{" "}
                 <strong className="text-dark">
-                  {REGION_META[selectedRegion].shortName} •{" "}
+                  {REGION_META[effectiveRegion].shortName} •{" "}
                   {VARIETY_META[selectedVariety].name} •{" "}
                   {GRADE_SHORT_LABELS[selectedGrade]}
                 </strong>
@@ -487,8 +508,16 @@ export function HistoryArchiveView({
                   </Link>
                 </div>
 
-                {/* Tóm tắt nhanh giá Loại A 3 vùng trong ngày đó */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                {/* Tóm tắt nhanh giá Loại A các vùng có dữ liệu trong ngày đó */}
+                <div
+                  className={`grid grid-cols-1 gap-3 ${
+                    item.headlinePrices.length === 1
+                      ? "md:grid-cols-1"
+                      : item.headlinePrices.length === 2
+                      ? "md:grid-cols-2"
+                      : "md:grid-cols-3"
+                  }`}
+                >
                   {item.headlinePrices.map((hp) => (
                     <div
                       key={hp.region}
@@ -528,6 +557,18 @@ export function HistoryArchiveView({
                     </div>
                   ))}
                 </div>
+
+                {item.inactiveRegions.length > 0 && (
+                  <div className="text-xs text-gray-500 pt-1">
+                    Ghi chú: Khu vực{" "}
+                    <strong className="text-gray-700">
+                      {item.inactiveRegions
+                        .map((ir) => REGION_META[ir.region].shortName)
+                        .join(", ")}
+                    </strong>{" "}
+                    không có dữ liệu thu mua trong ngày này.
+                  </div>
+                )}
               </div>
             ))}
           </div>

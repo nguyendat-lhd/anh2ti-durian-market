@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { DEFAULT_COST_PARAMETERS } from "@/db/constants";
 import { evaluateForecastAgainstActual } from "@/lib/queries";
+import { partitionRegionsByAvailability } from "@/lib/region-availability";
 import { calculateNetbackFairValue } from "./netback";
 import { calculateRegionalForecastBands } from "./forecast";
 
@@ -137,6 +138,51 @@ describe("Durian Quantitative Pricing & Forecast Engine", () => {
       status: "below_band",
       errorFromBaseVnd: -6000,
     });
+  });
+
+  it("partitions 1, 2, or 3 active regions cleanly so inactive regions are omitted from price UI", () => {
+    // 1 vùng có hàng (VD: Tháng 1-2 chỉ có Miền Tây nghịch vụ)
+    const oneRegion = partitionRegionsByAvailability([
+      {
+        region: "mien_tay",
+        isInSeason: true,
+        warehousePriceAvg: 95000,
+      },
+    ]);
+    expect(oneRegion.activeRegions).toEqual(["mien_tay"]);
+    expect(oneRegion.inactiveRegions.map((r) => r.region)).toEqual([
+      "mien_dong",
+      "tay_nguyen",
+    ]);
+
+    // 2 vùng có hàng (VD: Tháng 11 có Miền Tây & Tây Nguyên, Miền Đông ngoài vụ)
+    const twoRegions = partitionRegionsByAvailability([
+      { region: "mien_tay", isInSeason: true, warehousePriceAvg: 94500 },
+      {
+        region: "mien_dong",
+        isInSeason: false,
+        seasonNote: "Ngoài vụ thu hoạch chính",
+        warehousePriceAvg: null,
+      },
+      { region: "tay_nguyen", isInSeason: true, warehousePriceAvg: 75500 },
+    ]);
+    expect(twoRegions.activeRegions).toEqual(["mien_tay", "tay_nguyen"]);
+    expect(twoRegions.inactiveRegions).toEqual([
+      { region: "mien_dong", reason: "Ngoài vụ thu hoạch chính" },
+    ]);
+
+    // 3 vùng cùng có hàng (VD: Giao mùa tháng 5-6)
+    const threeRegions = partitionRegionsByAvailability([
+      { region: "mien_tay", isInSeason: true, warehousePriceAvg: 85000 },
+      { region: "mien_dong", isInSeason: true, warehousePriceAvg: 82000 },
+      { region: "tay_nguyen", isInSeason: true, warehousePriceAvg: 84000 },
+    ]);
+    expect(threeRegions.activeRegions).toEqual([
+      "mien_tay",
+      "mien_dong",
+      "tay_nguyen",
+    ]);
+    expect(threeRegions.inactiveRegions).toHaveLength(0);
   });
 });
 

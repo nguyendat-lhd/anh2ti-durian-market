@@ -102,8 +102,10 @@ export function DistrictWeatherGrid({ districts, localSupplyOutlooks }: Props) {
                   </span>
                   <span
                     className={`text-xs font-bold px-2.5 py-1 rounded-full ${
-                      sp.supplyCondition === "scarce" ||
-                      sp.supplyCondition === "tight"
+                      sp.harvestStage === "off_season"
+                        ? "bg-gray-100 text-gray-600 border border-gray-200"
+                        : sp.supplyCondition === "scarce" ||
+                          sp.supplyCondition === "tight"
                         ? "bg-[#fef6e0] text-[#8a6508] border border-secondary/40"
                         : sp.supplyCondition === "glut" ||
                           sp.supplyCondition === "abundant"
@@ -111,7 +113,9 @@ export function DistrictWeatherGrid({ districts, localSupplyOutlooks }: Props) {
                         : "bg-cream text-primary"
                     }`}
                   >
-                    {condMeta?.label ?? sp.supplyCondition}
+                    {sp.harvestStage === "off_season"
+                      ? "Ngoài vụ thu hoạch"
+                      : condMeta?.label ?? sp.supplyCondition}
                   </span>
                 </div>
                 <div className="text-xs font-semibold text-primary mb-1.5">

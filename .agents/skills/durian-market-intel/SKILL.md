@@ -32,8 +32,9 @@ Kết quả được lưu tại `data/staging/fundamentals-YYYY-MM-DD.json`.
 1. **Chợ Đầu Mối Trung Quốc (`CN`):** Quét giá sỉ tại Chợ Giang Nam – Quảng Châu (`jnmarket.net`) và Chợ Gia Hưng – Chiết Giang (`jxsgsc.com`), quy đổi về **NDT/kg trái tịnh** cho `越南金枕` (Monthong VN), `越南干尧` (Ri6 VN) và `泰国金枕` (Monthong Thái).
 2. **Cửa khẩu & Kiểm dịch (`VN` / `CN`):** Ghi nhận tình hình thông quan tại Hữu Nghị, Tân Thanh (`langson.gov.vn`) và thông tin kiểm dịch từ Cục BVTV (`ppd.gov.vn`).
 3. **Thị trường Thái Lan (`TH`):** Ghi nhận tiến độ mùa vụ Chanthaburi / Chumphon và chợ `Talaad Thai` (`talaadthai.com`).
-4. **Giá 3 Khu vực Việt Nam (`Miền Tây`, `Miền Đông`, `Tây Nguyên`) & Nguồn cung Địa phương (`Optional`):**
-   - Tổng hợp khoảng giá Kho & giá Vườn trong ngày cho **Monthong** và **Ri6** (`Loại A`, `Loại B`, `Hàng Xô/Kem`).
+4. **Giá các Khu vực Việt Nam (`Miền Tây`, `Miền Đông`, `Tây Nguyên`) & Nguồn cung Địa phương (`Optional`):**
+   - **Chỉ điền giá cho khu vực thực sự đang có hàng và thu thập được dữ liệu giao dịch trong ngày** (có thể là **1 vùng**, **2 vùng** hoặc **3 vùng** tùy thời điểm mùa vụ trong năm).
+   - Với khu vực đang nghỉ vụ hoàn toàn hoặc không thu thập được dữ liệu vùng trồng tại thời điểm hiện tại: **không gán giá ước đoán**; hãy bỏ qua vùng đó trong `vnRegionalPrices` hoặc để `isInSeason: false` kèm `warehousePriceMin/Avg/Max: null` và ghi rõ lý do ngắn gọn trong `seasonNote`. Giao diện Hero, Bảng giá chi tiết và Khung dự báo sẽ tự động co giãn bố cục tương ứng cho 1 vùng, 2 vùng hoặc 3 vùng và chỉ hiện dòng ghi chú nhỏ gọn.
    - *(Optional)* Nếu có thông tin tiến độ mùa vụ / độ khan hiếm nguồn cung tại địa phương thì điền vào `localSupplyOutlooks`, nếu không có thì để mảng rỗng `[]`.
    - Trong mảng `citations`, **chỉ ghi các nguồn công khai có đường link để người xem tự kiểm chứng**.
 

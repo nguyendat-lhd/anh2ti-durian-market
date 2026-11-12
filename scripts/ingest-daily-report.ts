@@ -175,6 +175,11 @@ export async function ingestDailyReport(
       netbackBreakdownJson: JSON.stringify(netback),
     });
 
+    // Chỉ sinh khung dự báo 3–5–7 ngày cho vùng đang thực sự có hàng & thu thập được giá giao dịch
+    if (!vp.isInSeason || vp.warehousePriceAvg === null) {
+      continue;
+    }
+
     // Tìm tham số Optional nguồn cung địa phương của vùng này
     const matchingSupply = (payload.localSupplyOutlooks ?? []).find(
       (ls) =>

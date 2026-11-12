@@ -10,6 +10,7 @@ import {
   type VarietyCode,
 } from "@/db/constants";
 import type { EnrichedForecastBand } from "@/lib/queries";
+import { partitionRegionsByAvailability } from "@/lib/region-availability";
 import { ForecastBandChart } from "./ForecastBandChart";
 import { DistrictWeatherGrid } from "./DistrictWeatherGrid";
 import { CitationsVault } from "./CitationsVault";
@@ -43,14 +44,6 @@ export function MarketDashboard({
   data,
   isArchiveView = false,
 }: DashboardProps) {
-  const [detailRegionFilter, setDetailRegionFilter] = useState<
-    "all" | RegionCode
-  >("all");
-  const [selectedRegion, setSelectedRegion] = useState<RegionCode>("mien_tay");
-  const [selectedVariety, setSelectedVariety] =
-    useState<VarietyCode>("monthong");
-  const [selectedGrade, setSelectedGrade] = useState<GradeCode>("A");
-
   const {
     report,
     latestDate,
@@ -63,23 +56,44 @@ export function MarketDashboard({
     citations,
   } = data;
 
+  const { activeRegions, inactiveRegions } =
+    partitionRegionsByAvailability(vnPrices);
+
+  const defaultRegion: RegionCode = activeRegions[0] ?? "mien_tay";
+
+  const [detailRegionFilter, setDetailRegionFilter] = useState<
+    "all" | RegionCode
+  >("all");
+  const [selectedRegion, setSelectedRegion] =
+    useState<RegionCode>(defaultRegion);
+  const [selectedVariety, setSelectedVariety] =
+    useState<VarietyCode>("monthong");
+  const [selectedGrade, setSelectedGrade] = useState<GradeCode>("A");
+
+  // Đảm bảo luôn trỏ vào vùng có dữ liệu thực tế (kể cả khi chuyển qua lại giữa các ngày lưu trữ)
+  const effectiveRegion: RegionCode = activeRegions.includes(selectedRegion)
+    ? selectedRegion
+    : defaultRegion;
+
   const activePriceRow =
     vnPrices.find(
       (p) =>
-        p.region === selectedRegion &&
+        p.region === effectiveRegion &&
         p.variety === selectedVariety &&
         p.grade === selectedGrade
-    ) ?? vnPrices[0];
+    ) ??
+    vnPrices.find((p) => p.region === effectiveRegion) ??
+    vnPrices[0];
 
   const activeForecastBands: EnrichedForecastBand[] = forecasts.filter(
     (f) =>
-      f.region === selectedRegion &&
+      f.region === effectiveRegion &&
       f.variety === selectedVariety &&
       f.grade === selectedGrade
   );
 
   const jumpToDetail = (region: RegionCode) => {
-    setDetailRegionFilter(region);
+    setDetailRegionFilter(activeRegions.length > 1 ? region : "all");
     const el = document.getElementById("chi-tiet-gia");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
@@ -97,8 +111,8 @@ export function MarketDashboard({
   };
 
   const visibleDetailRegions: RegionCode[] =
-    detailRegionFilter === "all"
-      ? ["mien_tay", "mien_dong", "tay_nguyen"]
+    detailRegionFilter === "all" || !activeRegions.includes(detailRegionFilter)
+      ? activeRegions
       : [detailRegionFilter];
 
   const currentAnchorPrice =
@@ -142,7 +156,7 @@ export function MarketDashboard({
       )}
 
       {/* =====================================================================
-          1. HERO SECTION — NỀN XANH ĐẬM (#2B4A21), CHỈ HIỂN THỊ GIÁ CHÍNH
+          1. HERO SECTION — TỰ ĐỘNG THÍCH ỨNG THEO 1 VÙNG / 2 VÙNG / 3 VÙNG CÓ HÀNG
          ===================================================================== */}
       <section
         id="bang-gia"
@@ -188,10 +202,153 @@ export function MarketDashboard({
             </div>
           </div>
 
-          {/* 3 THẺ GIÁ CHÍNH CỦA 3 VÙNG */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
-              (reg) => {
+          {/* TRƯỜNG HỢP CHỈ CÓ 1 VÙNG CUNG CẤP: Thẻ Spotlight Trải Ngang 2 Cột (Sầu Thái | Sầu Ri6) */}
+          {activeRegions.length === 1 ? (
+            (() => {
+              const reg = activeRegions[0];
+              const rMeta = REGION_META[reg];
+              const thaiA = vnPrices.find(
+                (p) =>
+                  p.region === reg &&
+                  p.variety === "monthong" &&
+                  p.grade === "A"
+              );
+              const ri6A = vnPrices.find(
+                (p) =>
+                  p.region === reg && p.variety === "ri6" && p.grade === "A"
+              );
+
+              return (
+                <div className="bg-white text-gray-800 rounded-2xl shadow-lg border border-white/40 p-6 sm:p-7">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-gray-100">
+                    <div>
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <h2 className="font-extrabold text-xl sm:text-2xl text-dark">
+                          {rMeta.name}
+                        </h2>
+                        <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-[#eef5eb] text-primary">
+                          Vùng đang thu mua chính
+                        </span>
+                      </div>
+                      <p className="text-xs sm:text-sm text-gray-500 mt-0.5">
+                        {rMeta.provincesLabel}
+                        {thaiA?.seasonNote ? ` • ${thaiA.seasonNote}` : ""}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-4 text-xs shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => jumpToDetail(reg)}
+                        className="font-bold text-primary hover:underline cursor-pointer"
+                      >
+                        Chi tiết Loại B, Xô & Giá vườn ↓
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:divide-x md:divide-gray-100">
+                    {/* Cột Sầu Thái */}
+                    <div
+                      onClick={() => jumpToForecast(reg, "monthong", "A")}
+                      className="group cursor-pointer rounded-xl p-3 -m-2 hover:bg-cream/55 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-base font-bold text-gray-700 group-hover:text-primary transition-colors">
+                          Sầu Thái (Monthong) — Loại A
+                        </span>
+                        {thaiA && (
+                          <PriceDeltaBadge
+                            currentAvg={thaiA.warehousePriceAvg}
+                            changeVnd={thaiA.changeVsPrevVnd}
+                            size="md"
+                          />
+                        )}
+                      </div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-2xl sm:text-3xl font-extrabold text-dark tabular-nums">
+                          {thaiA
+                            ? formatPriceRange(
+                                thaiA.warehousePriceMin,
+                                thaiA.warehousePriceMax
+                              )
+                            : "--"}
+                        </span>
+                        <span className="text-xs sm:text-sm text-gray-500 font-medium">
+                          đ/kg tại kho
+                        </span>
+                      </div>
+                      {thaiA?.farmgatePriceMin && thaiA?.farmgatePriceMax && (
+                        <div className="text-xs text-gray-500 mt-1.5 tabular-nums">
+                          Tham khảo tại vườn:{" "}
+                          <strong className="text-gray-700">
+                            {formatPriceRange(
+                              thaiA.farmgatePriceMin,
+                              thaiA.farmgatePriceMax
+                            )}{" "}
+                            đ/kg
+                          </strong>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Cột Sầu Ri6 */}
+                    <div
+                      onClick={() => jumpToForecast(reg, "ri6", "A")}
+                      className="group cursor-pointer rounded-xl p-3 -m-2 md:ml-4 hover:bg-cream/55 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <span className="text-base font-bold text-gray-700 group-hover:text-primary transition-colors">
+                          Sầu Ri6 — Loại A
+                        </span>
+                        {ri6A && (
+                          <PriceDeltaBadge
+                            currentAvg={ri6A.warehousePriceAvg}
+                            changeVnd={ri6A.changeVsPrevVnd}
+                            size="md"
+                          />
+                        )}
+                      </div>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-2xl sm:text-3xl font-extrabold text-dark tabular-nums">
+                          {ri6A
+                            ? formatPriceRange(
+                                ri6A.warehousePriceMin,
+                                ri6A.warehousePriceMax
+                              )
+                            : "--"}
+                        </span>
+                        <span className="text-xs sm:text-sm text-gray-500 font-medium">
+                          đ/kg tại kho
+                        </span>
+                      </div>
+                      {ri6A?.farmgatePriceMin && ri6A?.farmgatePriceMax && (
+                        <div className="text-xs text-gray-500 mt-1.5 tabular-nums">
+                          Tham khảo tại vườn:{" "}
+                          <strong className="text-gray-700">
+                            {formatPriceRange(
+                              ri6A.farmgatePriceMin,
+                              ri6A.farmgatePriceMax
+                            )}{" "}
+                            đ/kg
+                          </strong>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })()
+          ) : (
+            /* TRƯỜNG HỢP 2 VÙNG HOẶC 3 VÙNG CUNG CẤP: Chia đều 2 cột (md:grid-cols-2) hoặc 3 cột (lg:grid-cols-3) */
+            <div
+              className={`grid grid-cols-1 gap-5 ${
+                activeRegions.length === 2
+                  ? "md:grid-cols-2 gap-6"
+                  : "lg:grid-cols-3"
+              }`}
+            >
+              {activeRegions.map((reg) => {
                 const rMeta = REGION_META[reg];
                 const thaiA = vnPrices.find(
                   (p) =>
@@ -219,14 +376,8 @@ export function MarketDashboard({
                             {rMeta.provincesLabel}
                           </p>
                         </div>
-                        <span
-                          className={`text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap ${
-                            thaiA?.isInSeason
-                              ? "bg-[#eef5eb] text-primary"
-                              : "bg-gray-100 text-gray-500"
-                          }`}
-                        >
-                          {thaiA?.isInSeason ? "Đang thu mua" : "Trái vụ"}
+                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap bg-[#eef5eb] text-primary">
+                          Đang thu mua
                         </span>
                       </div>
 
@@ -313,15 +464,43 @@ export function MarketDashboard({
                     </div>
                   </div>
                 );
-              }
-            )}
-          </div>
+              })}
+            </div>
+          )}
+
+          {/* DÒNG GHI CHÚ NHỎ GỌN CHO VÙNG KHÔNG CÓ HÀNG / CHƯA THU THẬP ĐƯỢC DỮ LIỆU */}
+          {inactiveRegions.length > 0 && (
+            <div className="mt-4 rounded-xl bg-dark/35 border border-white/15 px-4 py-2.5 text-xs text-white/85 flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-bold text-secondary whitespace-nowrap">
+                Ghi chú vùng trồng:
+              </span>
+              <span>
+                Khu vực{" "}
+                <strong className="text-white">
+                  {inactiveRegions
+                    .map((ir) => REGION_META[ir.region].shortName)
+                    .join(", ")}
+                </strong>{" "}
+                tạm ẩn bảng giá —{" "}
+                {inactiveRegions
+                  .map(
+                    (ir) =>
+                      `${
+                        inactiveRegions.length > 1
+                          ? `${REGION_META[ir.region].shortName}: `
+                          : ""
+                      }${ir.reason.charAt(0).toLowerCase()}${ir.reason.slice(1)}`
+                  )
+                  .join("; ")}
+                .
+              </span>
+            </div>
+          )}
         </div>
       </section>
 
       {/* =====================================================================
           DẢI THÔNG TIN GỌN NHẸ NGAY DƯỚI HERO: GIÁ SỈ CHỢ ĐẦU MỐI TRUNG QUỐC
-          (Chỉ là thanh thông tin tham chiếu nhanh trên nền trắng, KHÔNG làm thành section lớn)
          ===================================================================== */}
       <div className="bg-white border-b border-gray-200/90 py-4 px-4 sm:px-6">
         <div className="container mx-auto max-w-6xl">
@@ -419,7 +598,7 @@ export function MarketDashboard({
       </div>
 
       {/* =====================================================================
-          2. SECTION BẢNG GIÁ CHI TIẾT — NỀN KEM DỊU MẮT (#F2F4DE)
+          2. SECTION BẢNG GIÁ CHI TIẾT — CHỈ HIỂN THỊ CÁC VÙNG ĐANG CÓ DỮ LIỆU
          ===================================================================== */}
       <section
         id="chi-tiet-gia"
@@ -440,30 +619,39 @@ export function MarketDashboard({
               </p>
             </div>
 
-            {/* Bộ lọc vùng — giữ trên 1 hàng gọn gàng trên màn hình lớn */}
-            <div className="flex gap-2 flex-wrap shrink-0">
-              {(
-                [
-                  { id: "all", label: "Tất cả 3 vùng" },
-                  { id: "mien_tay", label: "Miền Tây" },
-                  { id: "mien_dong", label: "Miền Đông" },
-                  { id: "tay_nguyen", label: "Tây Nguyên" },
-                ] as const
-              ).map((tab) => (
+            {/* Chỉ hiện bộ lọc vùng khi có từ 2 vùng có dữ liệu trở lên */}
+            {activeRegions.length > 1 && (
+              <div className="flex gap-2 flex-wrap shrink-0">
                 <button
-                  key={tab.id}
                   type="button"
-                  onClick={() => setDetailRegionFilter(tab.id)}
+                  onClick={() => setDetailRegionFilter("all")}
                   className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
-                    detailRegionFilter === tab.id
+                    detailRegionFilter === "all" ||
+                    !activeRegions.includes(detailRegionFilter)
                       ? "bg-primary text-white shadow-xs"
                       : "bg-white text-primary border border-primary/30 hover:bg-white/80"
                   }`}
                 >
-                  {tab.label}
+                  {activeRegions.length === 2
+                    ? "Cả 2 vùng đang thu mua"
+                    : "Tất cả 3 vùng"}
                 </button>
-              ))}
-            </div>
+                {activeRegions.map((reg) => (
+                  <button
+                    key={reg}
+                    type="button"
+                    onClick={() => setDetailRegionFilter(reg)}
+                    className={`px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer ${
+                      detailRegionFilter === reg
+                        ? "bg-primary text-white shadow-xs"
+                        : "bg-white text-primary border border-primary/30 hover:bg-white/80"
+                    }`}
+                  >
+                    {REGION_META[reg].shortName}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           <div className="space-y-5">
@@ -523,7 +711,8 @@ export function MarketDashboard({
                                   (r) =>
                                     r.variety === variety && r.grade === grade
                                 );
-                                if (!row) return null;
+                                if (!row || row.warehousePriceAvg === null)
+                                  return null;
                                 return (
                                   <tr
                                     key={`${variety}-${grade}`}
@@ -595,7 +784,7 @@ export function MarketDashboard({
       </section>
 
       {/* =====================================================================
-          3. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY — NỀN TRẮNG TÁCH BIỆT (#FFFFFF)
+          3. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY — CHỈ CHO VÙNG ĐANG CÓ DỮ LIỆU
          ===================================================================== */}
       <section
         id="du-bao"
@@ -623,7 +812,7 @@ export function MarketDashboard({
             <div className="bg-cream/65 rounded-xl px-4 py-3 border border-primary/15 flex items-center gap-4 self-start lg:self-auto shrink-0">
               <div>
                 <div className="text-[11px] font-semibold text-gray-500 uppercase">
-                  Mốc giá TB hôm nay
+                  Mốc giá TB hôm nay ({REGION_META[effectiveRegion].shortName})
                 </div>
                 <div className="text-xl font-extrabold text-dark tabular-nums">
                   {currentAnchorPrice.toLocaleString("vi-VN")} đ/kg
@@ -643,21 +832,28 @@ export function MarketDashboard({
               <span className="text-xs font-bold uppercase text-gray-500 mr-1">
                 Khu vực:
               </span>
-              {(["mien_tay", "mien_dong", "tay_nguyen"] as RegionCode[]).map(
-                (r) => (
-                  <button
-                    key={r}
-                    type="button"
-                    onClick={() => setSelectedRegion(r)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
-                      selectedRegion === r
-                        ? "bg-primary text-white"
-                        : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
-                    }`}
-                  >
-                    {REGION_META[r].shortName}
-                  </button>
-                )
+              {activeRegions.map((r) => (
+                <button
+                  key={r}
+                  type="button"
+                  onClick={() => setSelectedRegion(r)}
+                  className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                    effectiveRegion === r
+                      ? "bg-primary text-white"
+                      : "bg-white text-gray-700 border border-gray-300 hover:bg-gray-100"
+                  }`}
+                >
+                  {REGION_META[r].shortName}
+                </button>
+              ))}
+              {inactiveRegions.length > 0 && (
+                <span className="text-xs text-gray-400 italic ml-1">
+                  (Tạm ẩn:{" "}
+                  {inactiveRegions
+                    .map((ir) => REGION_META[ir.region].shortName)
+                    .join(", ")}{" "}
+                  — chưa có dữ liệu thu mua)
+                </span>
               )}
             </div>
 
@@ -710,7 +906,7 @@ export function MarketDashboard({
                   currentPriceVnd={currentAnchorPrice}
                   bands={activeForecastBands}
                   varietyLabel={VARIETY_META[selectedVariety].name}
-                  regionLabel={REGION_META[selectedRegion].shortName}
+                  regionLabel={REGION_META[effectiveRegion].shortName}
                   gradeLabel={GRADE_SHORT_LABELS[selectedGrade]}
                 />
               </div>
