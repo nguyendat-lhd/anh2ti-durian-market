@@ -22,6 +22,23 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Lịch sử", href: "/lich-su" },
 ];
 
+const MOBILE_QUICK_JUMPS: {
+  label: string;
+  href: string;
+  highlight?: boolean;
+}[] = [
+  { label: "Giá vựa hôm nay", href: "/#bang-gia" },
+  {
+    label: "🌾 Ước tính giá vườn (8/2)",
+    href: "/#gia-vuon-tham-khao",
+    highlight: true,
+  },
+  { label: "Giá chi tiết", href: "/#chi-tiet-gia" },
+  { label: "Dự báo 3–7N", href: "/#du-bao" },
+  { label: "Nhận tin Zalo", href: "/#nhan-tin" },
+  { label: "Lịch sử", href: "/lich-su" },
+];
+
 export const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
@@ -86,6 +103,32 @@ export const Header = () => {
           >
             {isMobileMenuOpen ? <XMarkIcon /> : <MenuIcon />}
           </button>
+        </div>
+      </div>
+
+      {/* Thanh điều hướng nhanh trên điện thoại giúp thấy ngay mục Ước tính giá nhà vườn bên dưới */}
+      <div className="lg:hidden border-t border-gray-100 bg-white/95 px-3 py-1.5 overflow-x-auto">
+        <div className="flex items-center gap-1.5 min-w-max">
+          {MOBILE_QUICK_JUMPS.map((item) => {
+            const isHistory = item.href === "/lich-su";
+            const isActive = isHistory && pathname?.startsWith("/lich-su");
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors border ${
+                  item.highlight
+                    ? "bg-cream text-primary border-primary/30 shadow-2xs"
+                    : isActive
+                      ? "bg-primary text-white border-primary"
+                      : "bg-gray-50 text-gray-700 border-gray-200/80 hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </div>
       </div>
 

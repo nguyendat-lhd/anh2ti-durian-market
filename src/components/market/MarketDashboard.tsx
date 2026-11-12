@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   REGION_META,
@@ -9,8 +9,9 @@ import {
   type RegionCode,
   type VarietyCode,
 } from "@/db/constants";
-import type { EnrichedForecastBand } from "@/lib/queries";
+import type { EnrichedForecastBand, EnrichedRegionalPrice } from "@/lib/queries";
 import { partitionRegionsByAvailability } from "@/lib/region-availability";
+import { computeOrchardReferenceBand } from "@/lib/engine/orchard-reference";
 import { ForecastBandChart } from "./ForecastBandChart";
 import { DistrictWeatherGrid } from "./DistrictWeatherGrid";
 import { CitationsVault } from "./CitationsVault";
@@ -42,6 +43,55 @@ function formatPriceRange(min: number | null, max: number | null): string {
   return `${(min / 1000).toFixed(0)}.000 – ${(max / 1000).toFixed(0)}.000`;
 }
 
+function getOrchard73PreviewShort(
+  vnPrices: EnrichedRegionalPrice[],
+  region: RegionCode,
+  variety: VarietyCode
+): string | null {
+  const rowA = vnPrices.find(
+    (p) => p.region === region && p.variety === variety && p.grade === "A"
+  );
+  if (!rowA || rowA.warehousePriceAvg === null) return null;
+  const rowB = vnPrices.find(
+    (p) => p.region === region && p.variety === variety && p.grade === "B"
+  );
+  const rowC = vnPrices.find(
+    (p) => p.region === region && p.variety === variety && p.grade === "C_kem"
+  );
+
+  const band = computeOrchardReferenceBand(
+    {
+      gradeAMin:
+        rowA.farmgatePriceMin ??
+        Math.max(15000, (rowA.warehousePriceMin ?? 70000) - 4000),
+      gradeAMax:
+        rowA.farmgatePriceMax ??
+        Math.max(20000, (rowA.warehousePriceMax ?? 76000) - 4000),
+      gradeBMin:
+        rowB?.farmgatePriceMin ??
+        Math.round((rowA.farmgatePriceMin ?? 65000) * 0.78),
+      gradeBMax:
+        rowB?.farmgatePriceMax ??
+        Math.round((rowA.farmgatePriceMax ?? 72000) * 0.8),
+      gradeCMin:
+        rowC?.farmgatePriceMin ??
+        Math.round((rowA.farmgatePriceMin ?? 65000) * 0.48),
+      gradeCMax:
+        rowC?.farmgatePriceMax ??
+        Math.round((rowA.farmgatePriceMax ?? 72000) * 0.52),
+      gradeAChangeVnd: rowA.changeVsPrevVnd,
+      gradeBChangeVnd:
+        rowB?.changeVsPrevVnd ?? Math.round(rowA.changeVsPrevVnd * 0.7),
+      gradeCChangeVnd: rowC?.changeVsPrevVnd ?? 0,
+    },
+    { pctA: 70, pctB: 20, pctC: 10 }
+  );
+
+  return `${Math.round(band.lowVndPerKg / 1000)}–${Math.round(
+    band.highVndPerKg / 1000
+  )}k`;
+}
+
 export function MarketDashboard({
   data,
   isArchiveView = false,
@@ -66,11 +116,37 @@ export function MarketDashboard({
   const [detailRegionFilter, setDetailRegionFilter] = useState<
     "all" | RegionCode
   >("all");
+  const [orchardRegion, setOrchardRegion] =
+    useState<RegionCode>(defaultRegion);
   const [selectedRegion, setSelectedRegion] =
     useState<RegionCode>(defaultRegion);
   const [selectedVariety, setSelectedVariety] =
     useState<VarietyCode>("monthong");
   const [selectedGrade, setSelectedGrade] = useState<GradeCode>("A");
+  const [showMobileOrchardCue, setShowMobileOrchardCue] = useState(true);
+
+  useEffect(() => {
+    const checkOrchardVisibility = () => {
+      const el = document.getElementById("gia-vuon-tham-khao");
+      if (!el) {
+        setShowMobileOrchardCue(false);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      // Chỉ hiện thanh nhắc nhỏ trên điện thoại khi mục Giá nhà vườn vẫn còn nằm khuất phía dưới màn hình
+      setShowMobileOrchardCue(rect.top > window.innerHeight * 0.82);
+    };
+
+    checkOrchardVisibility();
+    window.addEventListener("scroll", checkOrchardVisibility, {
+      passive: true,
+    });
+    window.addEventListener("resize", checkOrchardVisibility);
+    return () => {
+      window.removeEventListener("scroll", checkOrchardVisibility);
+      window.removeEventListener("resize", checkOrchardVisibility);
+    };
+  }, []);
 
   // Đảm bảo luôn trỏ vào vùng có dữ liệu thực tế (kể cả khi chuyển qua lại giữa các ngày lưu trữ)
   const effectiveRegion: RegionCode = activeRegions.includes(selectedRegion)
@@ -97,6 +173,14 @@ export function MarketDashboard({
   const jumpToDetail = (region: RegionCode) => {
     setDetailRegionFilter(activeRegions.length > 1 ? region : "all");
     const el = document.getElementById("chi-tiet-gia");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const jumpToOrchard = (region?: RegionCode) => {
+    if (region) {
+      setOrchardRegion(region);
+    }
+    const el = document.getElementById("gia-vuon-tham-khao");
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
@@ -238,13 +322,20 @@ export function MarketDashboard({
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-4 text-xs shrink-0">
+                    <div className="flex flex-wrap items-center gap-3 text-xs shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => jumpToOrchard(reg)}
+                        className="font-bold text-dark bg-cream hover:bg-secondary/35 border border-primary/25 px-3 py-1.5 rounded-full transition cursor-pointer"
+                      >
+                        🌾 Tính giá tại vườn (8/2, 7/3) ↓
+                      </button>
                       <button
                         type="button"
                         onClick={() => jumpToDetail(reg)}
                         className="font-bold text-primary hover:underline cursor-pointer"
                       >
-                        Chi tiết Loại B, Xô & Giá vườn ↓
+                        Chi tiết Loại B, Xô ↓
                       </button>
                     </div>
                   </div>
@@ -448,21 +539,64 @@ export function MarketDashboard({
                       </div>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">
+                    <div className="mt-4 pt-3 border-t border-gray-100 space-y-2.5">
+                      {/* Thẻ tóm tắt nhỏ giúp trên điện thoại thấy ngay khung giá ước tính nhà vườn bên dưới */}
                       <button
                         type="button"
-                        onClick={() => jumpToDetail(reg)}
-                        className="font-bold text-primary hover:text-primary-hover hover:underline cursor-pointer text-left"
+                        onClick={() => jumpToOrchard(reg)}
+                        className="w-full rounded-xl bg-cream/75 hover:bg-cream border border-primary/20 px-3 py-2 text-left transition cursor-pointer group"
                       >
-                        Chi tiết Loại B, Xô & Giá vườn ↓
+                        <div className="flex items-center justify-between gap-2 text-xs">
+                          <span className="font-extrabold text-primary">
+                            🌾 Ước tính giá vườn (7/3):
+                          </span>
+                          <span className="font-bold text-dark tabular-nums">
+                            {[
+                              getOrchard73PreviewShort(
+                                vnPrices,
+                                reg,
+                                "monthong"
+                              )
+                                ? `Thái ${getOrchard73PreviewShort(
+                                    vnPrices,
+                                    reg,
+                                    "monthong"
+                                  )}`
+                                : null,
+                              getOrchard73PreviewShort(vnPrices, reg, "ri6")
+                                ? `Ri6 ${getOrchard73PreviewShort(
+                                    vnPrices,
+                                    reg,
+                                    "ri6"
+                                  )}`
+                                : null,
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
+                        </div>
+                        <div className="text-[11px] font-semibold text-gray-600 group-hover:text-primary mt-0.5 flex items-center justify-between">
+                          <span>Chỉnh theo tỉ lệ 8/2, 7/3, 6/4 ở mục dưới</span>
+                          <span className="font-bold text-primary">Tính ngay ↓</span>
+                        </div>
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => jumpToForecast(reg, "monthong", "A")}
-                        className="font-semibold text-gray-500 hover:text-dark cursor-pointer shrink-0"
-                      >
-                        Dự báo →
-                      </button>
+
+                      <div className="flex items-center justify-between gap-2 text-xs px-0.5">
+                        <button
+                          type="button"
+                          onClick={() => jumpToDetail(reg)}
+                          className="font-bold text-primary hover:text-primary-hover hover:underline cursor-pointer text-left"
+                        >
+                          Bảng giá Loại B & Hàng Xô ↓
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => jumpToForecast(reg, "monthong", "A")}
+                          className="font-semibold text-gray-500 hover:text-dark cursor-pointer shrink-0"
+                        >
+                          Dự báo 3–7N →
+                        </button>
+                      </div>
                     </div>
                   </div>
                 );
@@ -813,6 +947,7 @@ export function MarketDashboard({
       <OrchardPriceEstimator
         activeRegions={activeRegions}
         vnPrices={vnPrices}
+        externalRegion={orchardRegion}
       />
 
       {/* =====================================================================
@@ -820,7 +955,7 @@ export function MarketDashboard({
          ===================================================================== */}
       <section
         id="du-bao"
-        className="bg-[#eef2e2] py-12 sm:py-14 px-4 sm:px-6 scroll-mt-16"
+        className="bg-[#eef2e2] py-12 sm:py-14 px-4 sm:px-6 scroll-mt-28 lg:scroll-mt-16"
       >
         <div className="container mx-auto max-w-6xl space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -1035,6 +1170,52 @@ export function MarketDashboard({
           7. SECTION ĐÁNH GIÁ BẢN TIN & ĐĂNG KÝ NHẬN TIN SÁNG — NỀN TRẮNG (#FFFFFF)
          ===================================================================== */}
       <CommunityEngagementSection reportDate={report.reportDate} />
+
+      {/* Thanh nổi nhỏ gọn riêng cho điện thoại khi người xem đang ở đầu trang (tự ẩn ngay khi chạm tới mục Giá nhà vườn) */}
+      <div
+        className={`md:hidden fixed bottom-3.5 inset-x-3.5 z-40 transition-all duration-300 ${
+          showMobileOrchardCue
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-4 pointer-events-none"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => jumpToOrchard(defaultRegion)}
+          className="w-full rounded-2xl bg-dark/95 backdrop-blur-md text-white border border-secondary/45 shadow-xl px-4 py-3 flex items-center justify-between gap-2 text-left cursor-pointer"
+        >
+          <div className="min-w-0">
+            <div className="text-xs font-extrabold text-secondary truncate">
+              🌾 Giá ước tính tại vườn (8/2, 7/3...) nằm bên dưới
+            </div>
+            <div className="text-[11px] text-white/80 truncate mt-0.5 tabular-nums">
+              {REGION_META[defaultRegion].shortName} 7/3:{" "}
+              {[
+                getOrchard73PreviewShort(vnPrices, defaultRegion, "monthong")
+                  ? `Thái ${getOrchard73PreviewShort(
+                      vnPrices,
+                      defaultRegion,
+                      "monthong"
+                    )}`
+                  : null,
+                getOrchard73PreviewShort(vnPrices, defaultRegion, "ri6")
+                  ? `Ri6 ${getOrchard73PreviewShort(
+                      vnPrices,
+                      defaultRegion,
+                      "ri6"
+                    )}`
+                  : null,
+              ]
+                .filter(Boolean)
+                .join(" · ")}{" "}
+              đ/kg
+            </div>
+          </div>
+          <span className="shrink-0 bg-secondary text-dark font-extrabold text-xs px-3 py-1.5 rounded-xl whitespace-nowrap">
+            Tính ngay ↓
+          </span>
+        </button>
+      </div>
     </main>
   );
 }
