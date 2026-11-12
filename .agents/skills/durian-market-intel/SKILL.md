@@ -43,4 +43,5 @@ npm run intel:ingest -- data/staging/report-YYYY-MM-DD.json
 npm run intel:verify
 npm run build
 ```
-Sau khi kiểm tra nhanh trên `http://localhost:3005`, commit `data/durian.sqlite` và `git push` lên Vercel.
+- Lệnh `intel:ingest` tự động giữ nguyên lịch sử các ngày cũ trong `data/durian.sqlite` (chỉ ghi đè nếu chạy lại trùng `reportDate`), nhờ đó trang `/lich-su`, các URL lưu trữ `/lich-su/YYYY-MM-DD` và bảng **Đối Chiếu Khung Dự Báo Cũ vs. Giá Thực Tế** tự động cập nhật khi các kỳ `+3`, `+5`, `+7` ngày đến hạn.
+- Sau khi kiểm tra nhanh trên `http://localhost:3005` và `http://localhost:3005/lich-su`, commit `data/durian.sqlite` và `git push` lên Vercel.

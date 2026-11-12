@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { DEFAULT_COST_PARAMETERS } from "@/db/constants";
+import { evaluateForecastAgainstActual } from "@/lib/queries";
 import { calculateNetbackFairValue } from "./netback";
 import { calculateRegionalForecastBands } from "./forecast";
 
@@ -117,6 +118,25 @@ describe("Durian Quantitative Pricing & Forecast Engine", () => {
       expect(band.lowVnd).toBeLessThan(band.baseVnd);
       expect(band.baseVnd).toBeLessThan(band.highVnd);
     }
+  });
+
+  it("evaluates historical forecast bands against actual realized prices accurately", () => {
+    expect(evaluateForecastAgainstActual(90000, 94000, 98000, null)).toEqual({
+      status: "pending",
+      errorFromBaseVnd: null,
+    });
+    expect(evaluateForecastAgainstActual(90000, 94000, 98000, 95000)).toEqual({
+      status: "in_band",
+      errorFromBaseVnd: 1000,
+    });
+    expect(evaluateForecastAgainstActual(90000, 94000, 98000, 100000)).toEqual({
+      status: "above_band",
+      errorFromBaseVnd: 6000,
+    });
+    expect(evaluateForecastAgainstActual(90000, 94000, 98000, 88000)).toEqual({
+      status: "below_band",
+      errorFromBaseVnd: -6000,
+    });
   });
 });
 

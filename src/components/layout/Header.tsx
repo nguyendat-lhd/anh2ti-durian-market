@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MenuIcon, XMarkIcon } from "@/components/ui/Icons";
 import { ArrowTopRightOnSquareIcon } from "@heroicons/react/20/solid";
 
@@ -12,15 +13,17 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Giá chính hôm nay", href: "/#bang-gia" },
-  { label: "Bảng giá chi tiết", href: "/#chi-tiet-gia" },
-  { label: "Dự báo 3–7 ngày", href: "/#du-bao" },
-  { label: "Thời tiết 18 huyện", href: "/#thoi-tiet" },
-  { label: "Nguồn thông tin", href: "/#nguon-tin" },
+  { label: "Giá hôm nay", href: "/#bang-gia" },
+  { label: "Giá chi tiết", href: "/#chi-tiet-gia" },
+  { label: "Dự báo 3–7N", href: "/#du-bao" },
+  { label: "Thời tiết", href: "/#thoi-tiet" },
+  { label: "Nguồn tin", href: "/#nguon-tin" },
+  { label: "Lịch sử dự báo", href: "/lich-su" },
 ];
 
 export const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-xs border-b border-gray-100">
@@ -43,16 +46,25 @@ export const Header = () => {
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 font-semibold text-sm text-gray-700 whitespace-nowrap">
-          {NAV_ITEMS.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="py-1 hover:text-primary transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-semibold text-sm text-gray-700 whitespace-nowrap">
+          {NAV_ITEMS.map((item) => {
+            const isHistoryLink = item.href === "/lich-su";
+            const isActive =
+              isHistoryLink && pathname?.startsWith("/lich-su");
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={`py-1 transition-colors ${
+                  isActive
+                    ? "text-primary font-extrabold border-b-2 border-primary"
+                    : "hover:text-primary"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">

@@ -115,6 +115,12 @@ export const Footer = () => {
               >
                 Nguồn thông tin tham chiếu
               </Link>
+              <Link
+                href="/lich-su"
+                className="hover:text-secondary transition-colors font-semibold text-secondary/95"
+              >
+                Lịch sử & Đối chiếu dự báo
+              </Link>
             </ul>
           </div>
         </div>

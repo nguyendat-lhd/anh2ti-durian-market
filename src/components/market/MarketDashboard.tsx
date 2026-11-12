@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   REGION_META,
   VARIETY_META,
@@ -13,13 +14,15 @@ import { ForecastBandChart } from "./ForecastBandChart";
 import { DistrictWeatherGrid } from "./DistrictWeatherGrid";
 import { CitationsVault } from "./CitationsVault";
 import { PriceDeltaBadge } from "./PriceDeltaBadge";
+import { DateSwitcherSelect } from "./DateSwitcherSelect";
 
 interface DashboardProps {
   data: NonNullable<
     Awaited<
-      ReturnType<typeof import("@/lib/queries").getLatestMarketDashboardData>
+      ReturnType<typeof import("@/lib/queries").getMarketDashboardData>
     >
   >;
+  isArchiveView?: boolean;
 }
 
 const GRADE_SHORT_LABELS: Record<GradeCode, string> = {
@@ -38,7 +41,10 @@ function formatPriceRange(min: number | null, max: number | null): string {
   return `${(min / 1000).toFixed(0)}.000 – ${(max / 1000).toFixed(0)}.000`;
 }
 
-export function MarketDashboard({ data }: DashboardProps) {
+export function MarketDashboard({
+  data,
+  isArchiveView = false,
+}: DashboardProps) {
   const [detailRegionFilter, setDetailRegionFilter] = useState<
     "all" | RegionCode
   >("all");
@@ -49,6 +55,8 @@ export function MarketDashboard({ data }: DashboardProps) {
 
   const {
     report,
+    latestDate,
+    availableDates,
     chinaPrices,
     vnPrices,
     forecasts,
@@ -100,6 +108,41 @@ export function MarketDashboard({ data }: DashboardProps) {
 
   return (
     <main className="flex-1 bg-cream">
+      {/* Thanh thông báo khi đang xem lại bản tin lưu trữ (/lich-su/YYYY-MM-DD) */}
+      {isArchiveView && (
+        <div className="bg-dark text-white border-b border-white/10 py-2.5 px-4 sm:px-6">
+          <div className="container mx-auto max-w-6xl flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm">
+            <div className="flex items-center gap-2">
+              <span className="inline-block px-2 py-0.5 rounded bg-secondary text-dark font-extrabold text-[11px] uppercase">
+                Bản lưu trữ
+              </span>
+              <span>
+                Bạn đang xem lại số liệu & khung dự báo công bố ngày{" "}
+                <strong className="text-secondary">
+                  {formatDateVi(report.reportDate)}
+                </strong>
+              </span>
+            </div>
+            <div className="flex items-center gap-4 font-bold shrink-0">
+              <Link
+                href="/lich-su"
+                className="text-white/85 hover:text-secondary transition-colors"
+              >
+                ← Danh sách lịch sử
+              </Link>
+              {report.reportDate !== latestDate && (
+                <Link
+                  href="/"
+                  className="text-secondary hover:underline transition-colors"
+                >
+                  Xem giá hôm nay ({formatDateVi(latestDate)}) →
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* =====================================================================
           1. HERO SECTION — GỌN GÀNG, CHỈ HIỂN THỊ GIÁ CHÍNH NHƯ THƯƠNG LÁI BÁO
          ===================================================================== */}
@@ -113,28 +156,34 @@ export function MarketDashboard({ data }: DashboardProps) {
         </div>
 
         <div className="container mx-auto max-w-6xl relative z-10">
-          {/* Đầu mục Hero */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+          {/* Đầu mục Hero + Bộ chọn ngày nhỏ gọn */}
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-semibold text-secondary mb-3">
-                <span className="w-2 h-2 rounded-full bg-secondary" />
-                Cập nhật ngày {formatDateVi(report.reportDate)} • Đvt: VNĐ/kg
+              <div className="mb-3">
+                <DateSwitcherSelect
+                  currentDate={report.reportDate}
+                  latestDate={latestDate}
+                  availableDates={availableDates}
+                  isArchiveView={isArchiveView}
+                />
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white">
-                Giá Sầu Riêng Chính Hôm Nay
+                {isArchiveView
+                  ? `Giá Sầu Riêng Ngày ${formatDateVi(report.reportDate)}`
+                  : "Giá Sầu Riêng Chính Hôm Nay"}
               </h1>
               <p className="text-sm sm:text-base text-white/85 mt-1.5 max-w-2xl">
                 {report.marketHeadline}
               </p>
             </div>
 
-            <div className="text-xs text-white/80 bg-dark/40 border border-white/15 rounded-xl px-4 py-2.5 shrink-0 self-start md:self-auto">
+            <div className="text-xs text-white/80 bg-dark/40 border border-white/15 rounded-xl px-4 py-2.5 shrink-0 self-start lg:self-auto">
               <div>
-                Giá báo chuẩn <strong>Hàng Đẹp (Loại A)</strong> tại vựa/kho
+                Giá báo chuẩn <strong>Hàng Đẹp (Loại A)</strong> tại vựa/kho • Đvt: VNĐ/kg
               </div>
               <div className="text-white/65 mt-0.5">
-                So sánh xu hướng tăng <span className="text-emerald-300 font-bold">▲</span> / giảm{" "}
-                <span className="text-red-300 font-bold">▼</span> so với hôm qua
+                Xu hướng tăng <span className="text-emerald-300 font-bold">▲</span> / giảm{" "}
+                <span className="text-red-300 font-bold">▼</span> so với phiên trước
               </div>
             </div>
           </div>
@@ -538,9 +587,17 @@ export function MarketDashboard({ data }: DashboardProps) {
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sm:p-8 space-y-6">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gray-100 pb-5">
               <div>
-                <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-cream px-3 py-1 rounded-full border border-primary/20 mb-2">
-                  Xu hướng những ngày tới
-                </span>
+                <div className="flex flex-wrap items-center gap-2.5 mb-2">
+                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-cream px-3 py-1 rounded-full border border-primary/20">
+                    Xu hướng những ngày tới
+                  </span>
+                  <Link
+                    href="/lich-su#doi-chieu-du-bao"
+                    className="text-xs font-bold text-primary hover:text-primary-hover hover:underline"
+                  >
+                    Đối chiếu các kỳ dự báo trước →
+                  </Link>
+                </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-dark">
                   Khung Giá Dự Báo 3 – 5 – 7 Ngày Tới
                 </h2>
