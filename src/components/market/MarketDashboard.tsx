@@ -17,6 +17,7 @@ import { CitationsVault } from "./CitationsVault";
 import { PriceDeltaBadge } from "./PriceDeltaBadge";
 import { DateSwitcherSelect } from "./DateSwitcherSelect";
 import { OrchardPriceEstimator } from "./OrchardPriceEstimator";
+import { CommunityEngagementSection } from "./CommunityEngagementSection";
 
 interface DashboardProps {
   data: NonNullable<
@@ -781,6 +782,28 @@ export function MarketDashboard({
               );
             })}
           </div>
+
+          {/* Dải liên kết nhanh 1 dòng giúp bà con phản hồi thực địa hoặc nhận tin sáng mà không chiếm diện tích */}
+          <div className="rounded-xl bg-white/80 border border-primary/15 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-600">
+            <span>
+              Giá thu mua thực tế tại địa phương bạn hôm nay có chênh lệch so với bảng trên?
+            </span>
+            <div className="flex flex-wrap items-center gap-3 font-bold shrink-0">
+              <a
+                href="#gop-y"
+                className="text-primary hover:underline"
+              >
+                Chấm nhanh 1 chạm ↓
+              </a>
+              <span className="text-gray-300">|</span>
+              <a
+                href="#nhan-tin"
+                className="text-dark hover:text-primary hover:underline"
+              >
+                Nhận bảng giá 6h30 qua Zalo / Email →
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1007,6 +1030,11 @@ export function MarketDashboard({
           <CitationsVault citations={citations} />
         </div>
       </div>
+
+      {/* =====================================================================
+          7. SECTION ĐÁNH GIÁ BẢN TIN & ĐĂNG KÝ NHẬN TIN SÁNG — NỀN TRẮNG (#FFFFFF)
+         ===================================================================== */}
+      <CommunityEngagementSection reportDate={report.reportDate} />
     </main>
   );
 }

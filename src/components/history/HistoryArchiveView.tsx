@@ -15,6 +15,7 @@ import type {
   HistoricalPricePoint,
 } from "@/lib/queries";
 import { PriceDeltaBadge } from "@/components/market/PriceDeltaBadge";
+import { CommunityEngagementSection } from "@/components/market/CommunityEngagementSection";
 import { HistoricalPriceChart } from "./HistoricalPriceChart";
 
 interface HistoryArchiveViewProps {
@@ -574,6 +575,8 @@ export function HistoryArchiveView({
           </div>
         </div>
       </section>
+
+      {latestDate && <CommunityEngagementSection reportDate={latestDate} />}
     </main>
   );
 }

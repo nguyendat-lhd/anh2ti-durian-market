@@ -18,7 +18,7 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Giá nhà vườn", href: "/#gia-vuon-tham-khao" },
   { label: "Dự báo 3–7N", href: "/#du-bao" },
   { label: "Thời tiết", href: "/#thoi-tiet" },
-  { label: "Nguồn tin", href: "/#nguon-tin" },
+  { label: "Nhận tin", href: "/#nhan-tin" },
   { label: "Lịch sử", href: "/lich-su" },
 ];
 

@@ -122,6 +122,18 @@ export const Footer = () => {
                 Nguồn thông tin tham chiếu
               </Link>
               <Link
+                href="/#gop-y"
+                className="hover:text-secondary transition-colors"
+              >
+                Đánh giá độ sát bản tin
+              </Link>
+              <Link
+                href="/#nhan-tin"
+                className="hover:text-secondary transition-colors font-semibold text-white"
+              >
+                Nhận giá sáng qua Zalo / Email
+              </Link>
+              <Link
                 href="/lich-su"
                 className="hover:text-secondary transition-colors font-semibold text-secondary/95"
               >

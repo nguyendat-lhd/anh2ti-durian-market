@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "db:init": "tsx scripts/init-db.ts",
+    "intel:community": "tsx scripts/sync-community.ts",
     "intel:fundamentals": "tsx scripts/fetch-fundamentals.ts",
     "intel:ingest": "tsx scripts/ingest-daily-report.ts",
     "intel:verify": "tsx scripts/verify-db.ts"
@@ -16,6 +17,7 @@
   "dependencies": {
     "@heroicons/react": "^2.2.0",
     "@libsql/client": "^0.15.15",
+    "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.44.2",
     "next": "16.2.9",
     "react": "19.2.4",
@@ -36,4 +38,3 @@
     "vitest": "^3.2.4"
   }
 }
-

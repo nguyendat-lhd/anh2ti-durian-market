@@ -164,3 +164,34 @@ export const citations = sqliteTable("citations", {
   summaryVi: text("summary_vi").notNull(),
 });
 
+/**
+ * 10. Đánh giá chất lượng bản tin từ người dùng thực địa (Nhà vườn / Thương lái / Người mua)
+ */
+export const reportFeedback = sqliteTable("report_feedback", {
+  id: text("id").primaryKey(), // UUID
+  reportDate: text("report_date").notNull(), // YYYY-MM-DD
+  rating: text("rating").notNull(), // 'accurate' | 'slight_diff' | 'inaccurate'
+  region: text("region"), // 'mien_tay' | 'mien_dong' | 'tay_nguyen' | null
+  userRole: text("user_role"), // 'farmer' | 'trader' | 'buyer' | null
+  tagsJson: text("tags_json").notNull().default("[]"), // JSON string[]
+  note: text("note").notNull().default(""), // Ghi chú nhanh giá thực tế địa phương
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+/**
+ * 11. Đăng ký nhận bản tin giá sầu riêng mỗi sáng qua Zalo hoặc Email
+ */
+export const alertSubscriptions = sqliteTable("alert_subscriptions", {
+  id: text("id").primaryKey(), // Deterministic hash của channel:normalizedContact
+  channel: text("channel").notNull(), // 'zalo' | 'email'
+  contactValue: text("contact_value").notNull(), // SĐT chuẩn hoá 0xxxxxxxxx hoặc email lowercase
+  regionsJson: text("regions_json").notNull().default("[]"), // JSON RegionCode[] (rỗng = tất cả vùng)
+  userRole: text("user_role"), // 'farmer' | 'trader' | 'buyer' | null
+  sourceDate: text("source_date").notNull().default(""),
+  status: text("status").notNull().default("active"), // 'active' | 'unsubscribed'
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+});
+
+

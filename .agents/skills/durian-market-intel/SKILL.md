@@ -22,6 +22,13 @@ Skill này vận hành dưới máy local 1 lần/ngày để thu thập dữ li
 
 ## Các Bước Thực hiện Hàng Ngày
 
+### Bước 0: Đồng bộ Phản hồi Thực địa từ Người dùng & Danh sách Nhận tin
+```bash
+npm run intel:community
+```
+- Lệnh này tự động tải toàn bộ lượt đánh giá chất lượng bản tin (`Sát thực tế` / `Lệch nhẹ` / `Chưa sát`, tín hiệu `Giá thực tế cao hơn / thấp hơn`, ghi chú giá thực tế từ nhà vườn & vựa) cùng danh sách đăng ký nhận tin qua **Zalo / Email** từ kho riêng tư Vercel Private Blob về `data/community-private.sqlite` (đã gitignore để bảo mật thông tin cá nhân).
+- **Cách dùng để cải thiện bản tin:** Kiểm tra kỹ các vùng bị báo lệch giá hôm trước để đối chiếu chéo kỹ hơn khi chốt khung giá ngày mới; đồng thời danh sách người nhận tin sáng được xuất ra tại `data/private/active-subscribers.json`.
+
 ### Bước 1: Quét Tự động Thời tiết 18 Huyện Trọng điểm & Tỷ giá `CNY/VND`
 ```bash
 npm run intel:fundamentals -- YYYY-MM-DD

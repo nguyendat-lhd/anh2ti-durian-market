@@ -45,3 +45,8 @@ data/*.sqlite-shm
 data/*.sqlite-journal
 data/staging/*.tmp.json
 
+# private user feedback & subscriber PII (never commit to Git)
+data/community-private.sqlite*
+data/private/
+
+
