@@ -184,6 +184,24 @@ export function MarketDashboard({
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
+  const jumpToFeedback = () => {
+    const el = document.getElementById("gop-y");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
+  const jumpToSubscribe = () => {
+    const el = document.getElementById("nhan-tin");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    setTimeout(() => {
+      const input = document.getElementById(
+        "alert-contact-input"
+      ) as HTMLInputElement | null;
+      if (input) {
+        input.focus({ preventScroll: true });
+      }
+    }, 550);
+  };
+
   const jumpToForecast = (
     region: RegionCode,
     variety: VarietyCode,
@@ -632,6 +650,33 @@ export function MarketDashboard({
               </span>
             </div>
           )}
+
+          {/* DẢI CTA GỌN NGAY SAU KHI XEM GIÁ CHÍNH TRÊN HERO */}
+          <div className="mt-4 rounded-2xl bg-white/10 border border-white/20 px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs sm:text-sm text-white/90">
+              <strong className="text-secondary">
+                Bạn vừa xem giá hôm nay?
+              </strong>{" "}
+              Giúp chấm nhanh độ sát giá khu vực bạn hoặc đăng ký nhận bản tin
+              6h30 sáng mai.
+            </div>
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={jumpToFeedback}
+                className="min-h-9 px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white font-bold text-xs whitespace-nowrap transition cursor-pointer"
+              >
+                Đánh giá 1 chạm ↓
+              </button>
+              <button
+                type="button"
+                onClick={jumpToSubscribe}
+                className="min-h-9 px-3.5 py-1.5 rounded-xl bg-secondary hover:bg-secondary-hover text-dark font-extrabold text-xs whitespace-nowrap transition shadow-2xs cursor-pointer"
+              >
+                Nhận tin Zalo / Email ↓
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -916,28 +961,6 @@ export function MarketDashboard({
               );
             })}
           </div>
-
-          {/* Dải liên kết nhanh 1 dòng giúp bà con phản hồi thực địa hoặc nhận tin sáng mà không chiếm diện tích */}
-          <div className="rounded-xl bg-white/80 border border-primary/15 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-gray-600">
-            <span>
-              Giá thu mua thực tế tại địa phương bạn hôm nay có chênh lệch so với bảng trên?
-            </span>
-            <div className="flex flex-wrap items-center gap-3 font-bold shrink-0">
-              <a
-                href="#gop-y"
-                className="text-primary hover:underline"
-              >
-                Chấm nhanh 1 chạm ↓
-              </a>
-              <span className="text-gray-300">|</span>
-              <a
-                href="#nhan-tin"
-                className="text-dark hover:text-primary hover:underline"
-              >
-                Nhận bảng giá 6h30 qua Zalo / Email →
-              </a>
-            </div>
-          </div>
         </div>
       </section>
 
@@ -949,6 +972,43 @@ export function MarketDashboard({
         vnPrices={vnPrices}
         externalRegion={orchardRegion}
       />
+
+      {/* CTA RÕ RÀNG NGAY SAU KHI NGƯỜI XEM ĐÃ TRA XONG TOÀN BỘ GIÁ VỰA & GIÁ VƯỜN */}
+      <div className="bg-white pb-10 sm:pb-12 px-4 sm:px-6">
+        <div className="container mx-auto max-w-6xl">
+          <div className="rounded-2xl bg-gradient-to-r from-[#2b4a21] to-[#213a19] text-white p-5 sm:p-6 shadow-sm border border-primary/20 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-secondary">
+                Góp ý thực địa & Điểm tin 6h30 sáng
+              </div>
+              <h3 className="text-base sm:text-lg font-extrabold text-white">
+                Giá chỗ bạn hôm nay sát hay lệch? Nhận bảng giá sáng mai miễn phí
+              </h3>
+              <p className="text-xs sm:text-sm text-white/80 max-w-2xl">
+                1 chạm để giúp Anh 2 Tí hiệu chỉnh giá các vùng chuẩn hơn, hoặc
+                để lại Zalo / Email nhận bản tóm tắt giá mới mỗi sáng.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={jumpToFeedback}
+                className="min-h-11 px-4 py-2.5 rounded-xl bg-white/12 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm whitespace-nowrap transition cursor-pointer"
+              >
+                Chấm độ sát giá (1 chạm) ↓
+              </button>
+              <button
+                type="button"
+                onClick={jumpToSubscribe}
+                className="min-h-11 px-5 py-2.5 rounded-xl bg-secondary hover:bg-secondary-hover text-dark font-extrabold text-xs sm:text-sm whitespace-nowrap transition shadow-xs cursor-pointer"
+              >
+                Đăng ký nhận qua Zalo / Email ↓
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
 
       {/* =====================================================================
           4. SECTION KHUNG GIÁ DỰ BÁO 3 – 5 – 7 NGÀY — NỀN XANH KEM DỊU (#EEF2E2)
