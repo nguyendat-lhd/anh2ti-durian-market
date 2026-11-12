@@ -11,6 +11,7 @@ import type { EnrichedRegionalPrice } from "@/lib/queries";
 import {
   ORCHARD_PRESETS,
   computeOrchardReferenceBand,
+  formatLocalOrchardRatioLabel,
   type OrchardGradePrices,
 } from "@/lib/engine/orchard-reference";
 
@@ -23,7 +24,11 @@ function formatVndBand(low: number, high: number): string {
   return `${low.toLocaleString("vi-VN")} – ${high.toLocaleString("vi-VN")}`;
 }
 
-function formatMillionBand(lowVndPerKg: number, highVndPerKg: number, tons: number): string {
+function formatMillionBand(
+  lowVndPerKg: number,
+  highVndPerKg: number,
+  tons: number
+): string {
   const kg = tons * 1000;
   const lowMil = (lowVndPerKg * kg) / 1_000_000;
   const highMil = (highVndPerKg * kg) / 1_000_000;
@@ -40,9 +45,9 @@ export function OrchardPriceEstimator({
 
   const [region, setRegion] = useState<RegionCode>(defaultRegion);
   const [variety, setVariety] = useState<VarietyCode>("monthong");
-  const [pctA, setPctA] = useState<number>(55);
-  const [pctB, setPctB] = useState<number>(30);
-  const [activePresetId, setActivePresetId] = useState<string>("good");
+  const [pctA, setPctA] = useState<number>(70);
+  const [pctB, setPctB] = useState<number>(20);
+  const [activePresetId, setActivePresetId] = useState<string>("7_3");
   const [selectedTons, setSelectedTons] = useState<number>(3);
 
   const effectiveRegion = activeRegions.includes(region)
@@ -69,9 +74,11 @@ export function OrchardPriceEstimator({
 
   const gradePrices: OrchardGradePrices = {
     gradeAMin:
-      rowA.farmgatePriceMin ?? Math.max(15000, (rowA.warehousePriceMin ?? 70000) - 4000),
+      rowA.farmgatePriceMin ??
+      Math.max(15000, (rowA.warehousePriceMin ?? 70000) - 4000),
     gradeAMax:
-      rowA.farmgatePriceMax ?? Math.max(20000, (rowA.warehousePriceMax ?? 76000) - 4000),
+      rowA.farmgatePriceMax ??
+      Math.max(20000, (rowA.warehousePriceMax ?? 76000) - 4000),
     gradeBMin:
       rowB?.farmgatePriceMin ??
       Math.round((rowA.farmgatePriceMin ?? 65000) * 0.78),
@@ -92,11 +99,9 @@ export function OrchardPriceEstimator({
     pctC,
   });
 
-  const handleSelectPreset = (
-    id: string,
-    nextA: number,
-    nextB: number
-  ) => {
+  const localRatioLabel = formatLocalOrchardRatioLabel(pctA);
+
+  const handleSelectPreset = (id: string, nextA: number, nextB: number) => {
     setActivePresetId(id);
     setPctA(nextA);
     setPctB(nextB);
@@ -104,7 +109,7 @@ export function OrchardPriceEstimator({
 
   const handleChangeA = (nextA: number) => {
     setActivePresetId("custom");
-    const clampedA = Math.min(95, Math.max(5, nextA));
+    const clampedA = Math.min(90, Math.max(10, nextA));
     const adjustedB = clampedA + pctB > 100 ? 100 - clampedA : pctB;
     setPctA(clampedA);
     setPctB(adjustedB);
@@ -129,12 +134,12 @@ export function OrchardPriceEstimator({
               Tiện ích ước lượng cho nhà vườn
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-dark">
-              Khung Giá Tham Khảo Tại Vườn Theo Tỉ Lệ Trái
+              Khung Giá Tham Khảo Tại Vườn Theo Tỉ Lệ Trái (8/2, 7/3, 6/4...)
             </h2>
             <p className="text-sm text-gray-600 mt-1 max-w-2xl">
-              Tra nhanh khung giá chung tương ứng với loại sầu riêng và tỉ lệ
-              trái ước tính trong vườn để nhà vườn tiện tham khảo khi trao đổi
-              giá mà không phải tính tay.
+              Tra nhanh khung giá tham khảo theo cách gọi tỉ lệ trái quen thuộc
+              tại địa phương (8/2, 7/3, 6/4, 5/5) để nhà vườn dễ hình dung khi
+              thương lượng mà không phải nhẩm tính tay.
             </p>
           </div>
 
@@ -178,9 +183,9 @@ export function OrchardPriceEstimator({
           </div>
         </div>
 
-        {/* Bố cục 12 cột: 7 cột cho 4 Khung Vườn Mẫu + 5 cột cho Thanh kéo tùy chỉnh tỉ lệ vườn */}
+        {/* Bố cục 12 cột: 7 cột cho 4 Mức Vườn 8/2 - 7/3 - 6/4 - 5/5 + 5 cột Thanh kéo tùy chỉnh */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* CỘT TRÁI (7 CỘT): 4 MỨC TỈ LỆ VƯỜN PHỔ BIẾN */}
+          {/* CỘT TRÁI (7 CỘT): 4 MỨC VƯỜN THEO NGÔN NGỮ ĐỊA PHƯƠNG */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-3.5">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
               {ORCHARD_PRESETS.map((preset) => {
@@ -206,16 +211,23 @@ export function OrchardPriceEstimator({
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-extrabold text-dark text-sm sm:text-base">
-                          {preset.title}
-                        </span>
-                        {isSelected && (
-                          <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-primary text-white shrink-0">
-                            Đang chọn
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`text-xs font-extrabold px-2.5 py-1 rounded-lg tabular-nums shrink-0 ${
+                              isSelected
+                                ? "bg-primary text-white"
+                                : "bg-secondary/25 text-dark border border-secondary/40"
+                            }`}
+                          >
+                            Hàng {preset.localRatioCode}
                           </span>
-                        )}
+                          <span className="font-extrabold text-dark text-sm sm:text-base">
+                            {preset.title.replace(/^Vườn \d\/\d\s*/, "")}
+                          </span>
+                        </div>
                       </div>
-                      <p className="text-xs text-gray-500 mt-1 font-medium">
+
+                      <p className="text-xs text-gray-500 mt-1.5 font-medium">
                         {preset.subtitle}
                       </p>
 
@@ -238,7 +250,7 @@ export function OrchardPriceEstimator({
 
                     <div className="pt-2.5 border-t border-gray-200/70">
                       <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500">
-                        Khung giá tham khảo
+                        Khung giá tham khảo ({preset.localRatioCode})
                       </div>
                       <div className="text-lg sm:text-xl font-extrabold text-primary tabular-nums mt-0.5">
                         {formatVndBand(band.lowVndPerKg, band.highVndPerKg)}{" "}
@@ -253,10 +265,12 @@ export function OrchardPriceEstimator({
             </div>
 
             <div className="rounded-xl bg-gray-50 border border-gray-200/70 px-4 py-3 text-xs text-gray-600 leading-relaxed">
-              <strong className="text-dark">Ghi chú:</strong> Các mức trên là{" "}
+              <strong className="text-dark">Ghi chú:</strong> Các mức{" "}
+              <strong>8/2, 7/3, 6/4, 5/5</strong> trên là{" "}
               <strong>khung giá tham khảo</strong> ứng với{" "}
               <strong>
-                {VARIETY_META[variety].name} ({REGION_META[effectiveRegion].shortName})
+                {VARIETY_META[variety].name} (
+                {REGION_META[effectiveRegion].shortName})
               </strong>{" "}
               trong ngày; giá giao dịch thực tế tùy thuộc vào mẫu trái tại vườn,
               điều kiện vận chuyển và thỏa thuận trực tiếp giữa hai bên.
@@ -266,12 +280,12 @@ export function OrchardPriceEstimator({
           {/* CỘT PHẢI (5 CỘT): TÙY CHỈNH ĐÚNG TỈ LỆ TRÁI TRONG VƯỜN NHÀ MÌNH */}
           <div className="lg:col-span-5 bg-cream/55 rounded-2xl border border-primary/20 p-5 sm:p-6 flex flex-col justify-between gap-5">
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <h3 className="font-extrabold text-dark text-base sm:text-lg">
-                  Chỉnh Theo Tỉ Lệ Vườn Thực Tế
+                  Chỉnh Theo Tỉ Lệ Vườn Nhà
                 </h3>
-                <span className="text-xs font-bold text-primary bg-white px-2.5 py-0.5 rounded-full border border-primary/20">
-                  Tổng 100%
+                <span className="text-xs font-extrabold text-primary bg-white px-2.5 py-1 rounded-full border border-primary/20 tabular-nums">
+                  Kiểu gọi: ~Hàng {localRatioLabel}
                 </span>
               </div>
 
@@ -292,24 +306,26 @@ export function OrchardPriceEstimator({
                   />
                 </div>
                 <div className="flex items-center justify-between text-[11px] font-bold tabular-nums">
-                  <span className="text-primary">Loại A: {pctA}%</span>
-                  <span className="text-amber-800">Loại B: {pctB}%</span>
-                  <span className="text-gray-600">Xô/Kem: {pctC}%</span>
+                  <span className="text-primary">Hàng Nhất (A): {pctA}%</span>
+                  <span className="text-amber-800">Hàng Nhì (B): {pctB}%</span>
+                  <span className="text-gray-600">Rớt/Kem: {pctC}%</span>
                 </div>
               </div>
 
-              {/* Thanh kéo tỉ lệ Loại A */}
+              {/* Thanh kéo tỉ lệ Hàng Nhất (Loại A) */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-xs font-semibold text-gray-700">
-                  <label htmlFor="slider-pct-a">Tỉ lệ Hàng Đẹp (Loại A)</label>
+                  <label htmlFor="slider-pct-a">
+                    Tỉ lệ Hàng Nhất (Loại A)
+                  </label>
                   <span className="font-extrabold text-primary tabular-nums">
-                    {pctA}%
+                    {pctA}% (~{Math.round(pctA / 10)} phần Nhất)
                   </span>
                 </div>
                 <input
                   id="slider-pct-a"
                   type="range"
-                  min={5}
+                  min={10}
                   max={90}
                   step={5}
                   value={pctA}
@@ -318,12 +334,12 @@ export function OrchardPriceEstimator({
                 />
               </div>
 
-              {/* Thanh kéo tỉ lệ Loại B */}
+              {/* Thanh kéo tỉ lệ Hàng Nhì (Loại B) */}
               <div className="space-y-1">
                 <div className="flex items-center justify-between text-xs font-semibold text-gray-700">
                   <label htmlFor="slider-pct-b">Tỉ lệ Hàng Nhì (Loại B)</label>
                   <span className="font-extrabold text-amber-800 tabular-nums">
-                    {pctB}%
+                    {pctB}% (còn {pctC}% Xô/Kem)
                   </span>
                 </div>
                 <input
@@ -343,7 +359,7 @@ export function OrchardPriceEstimator({
             <div className="bg-white rounded-2xl p-4 sm:p-5 border border-primary/20 shadow-xs space-y-3">
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-gray-500">
-                  Khung giá tham khảo tương ứng
+                  Khung giá tham khảo (tương đương ~{localRatioLabel})
                 </div>
                 <div className="text-2xl sm:text-3xl font-extrabold text-primary tabular-nums mt-1">
                   {formatVndBand(

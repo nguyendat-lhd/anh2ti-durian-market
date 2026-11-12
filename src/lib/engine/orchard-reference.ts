@@ -21,6 +21,7 @@ export interface OrchardReferenceBand {
 
 export interface OrchardPreset {
   id: string;
+  localRatioCode: string; // Ngôn ngữ địa phương: "8/2", "7/3", "6/4", "5/5"
   title: string;
   subtitle: string;
   pctA: number;
@@ -30,38 +31,51 @@ export interface OrchardPreset {
 
 export const ORCHARD_PRESETS: OrchardPreset[] = [
   {
-    id: "excellent",
-    title: "Vườn trái đẹp đồng đều",
-    subtitle: "70% Loại A • 20% Loại B • 10% Xô/Kem",
+    id: "8_2",
+    localRatioCode: "8/2",
+    title: "Vườn 8/2 (Trái rất đẹp)",
+    subtitle: "8 phần Hàng Nhất (A) • 2 phần Nhì & rớt nhẹ",
+    pctA: 80,
+    pctB: 15,
+    pctC: 5,
+  },
+  {
+    id: "7_3",
+    localRatioCode: "7/3",
+    title: "Vườn 7/3 (Khá – Phổ biến)",
+    subtitle: "7 phần Hàng Nhất (A) • 3 phần Nhì & rớt loại",
     pctA: 70,
     pctB: 20,
     pctC: 10,
   },
   {
-    id: "good",
-    title: "Vườn trái khá (Phổ biến)",
-    subtitle: "55% Loại A • 30% Loại B • 15% Xô/Kem",
-    pctA: 55,
+    id: "6_4",
+    localRatioCode: "6/4",
+    title: "Vườn 6/4 (Trung bình khá)",
+    subtitle: "6 phần Hàng Nhất (A) • 4 phần Nhì & rớt loại",
+    pctA: 60,
     pctB: 30,
+    pctC: 10,
+  },
+  {
+    id: "5_5",
+    localRatioCode: "5/5",
+    title: "Vườn 5/5 (Cuối đợt / Nhiều nhì)",
+    subtitle: "5 phần Hàng Nhất (A) • 5 phần Nhì & xô kem",
+    pctA: 50,
+    pctB: 35,
     pctC: 15,
   },
-  {
-    id: "average",
-    title: "Vườn trái trung bình",
-    subtitle: "40% Loại A • 35% Loại B • 25% Xô/Kem",
-    pctA: 40,
-    pctB: 35,
-    pctC: 25,
-  },
-  {
-    id: "tail",
-    title: "Vườn cuối đợt / trái không đều",
-    subtitle: "25% Loại A • 45% Loại B • 30% Xô/Kem",
-    pctA: 25,
-    pctB: 45,
-    pctC: 30,
-  },
 ];
+
+/**
+ * Quy đổi phần trăm Hàng Nhất (Loại A) sang cách gọi quen thuộc của nhà vườn & thương lái (VD: 8/2, 7/3, 6/4...)
+ */
+export function formatLocalOrchardRatioLabel(pctA: number): string {
+  const firstPart = Math.min(9, Math.max(1, Math.round(pctA / 10)));
+  const secondPart = 10 - firstPart;
+  return `${firstPart}/${secondPart}`;
+}
 
 function roundToNearest500(val: number): number {
   return Math.round(val / 500) * 500;
