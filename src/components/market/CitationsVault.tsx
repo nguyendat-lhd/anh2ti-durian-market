@@ -22,18 +22,23 @@ interface Props {
 export function CitationsVault({ citations }: Props) {
   const [countryFilter, setCountryFilter] = useState<string>("ALL");
 
+  // Chỉ hiển thị các nguồn công khai mà người xem có thể tự bấm vào xác thực được (tier 1 & tier 2 có URL hợp lệ)
+  const verifiableCitations = citations.filter(
+    (c) => c.tier <= 2 && c.url.startsWith("http")
+  );
+
   const filters = [
-    { id: "ALL", label: `Tất cả nguồn (${citations.length})` },
-    { id: "CN", label: "Trung Quốc (Chợ sỉ)" },
+    { id: "ALL", label: `Tất cả nguồn công khai (${verifiableCitations.length})` },
+    { id: "CN", label: "Chợ đầu mối Trung Quốc" },
     { id: "VN", label: "Việt Nam & Cửa khẩu" },
-    { id: "TH", label: "Đối thủ Thái Lan" },
+    { id: "TH", label: "Thị trường Thái Lan" },
     { id: "GLOBAL", label: "Khí tượng & Tỷ giá" },
   ];
 
   const visible =
     countryFilter === "ALL"
-      ? citations
-      : citations.filter((c) => c.country === countryFilter);
+      ? verifiableCitations
+      : verifiableCitations.filter((c) => c.country === countryFilter);
 
   const countryLabelMap: Record<string, string> = {
     CN: "Trung Quốc",
@@ -43,18 +48,18 @@ export function CitationsVault({ citations }: Props) {
   };
 
   return (
-    <section id="nguon-dan" className="scroll-mt-24 space-y-6">
+    <section id="nguon-tin" className="scroll-mt-24 space-y-5">
       <div>
         <span className="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-white px-3 py-1 rounded-full border border-primary/20 mb-2">
-          Minh bạch dữ liệu đầu vào
+          Dẫn chứng công khai
         </span>
         <h2 className="text-2xl sm:text-3xl font-bold text-dark">
-          Danh Mục Nguồn Dẫn & Bằng Chứng Gốc Trong Ngày
+          Nguồn Thông Tin Công Khai Có Thể Xác Thực
         </h2>
         <p className="text-gray-600 text-sm mt-1 max-w-3xl">
-          Mọi thông số từ chợ đầu mối Trung Quốc, thông quan cửa khẩu Lạng Sơn,
-          lịch vụ Thái Lan đến bảng giá thu mua nội địa đều ghi rõ nguồn phát
-          hành và đoạn trích gốc để cả bên mua lẫn bên bán tự kiểm chứng.
+          Danh sách các cổng dữ liệu chợ đầu mối, thông tin cửa khẩu, báo chí
+          ngành hàng và trạm khí tượng công khai để người xem trực tiếp tra cứu,
+          đối chiếu.
         </p>
       </div>
 
@@ -82,25 +87,20 @@ export function CitationsVault({ citations }: Props) {
           >
             <div>
               <div className="flex items-center justify-between gap-2 flex-wrap mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary text-white">
-                    {countryLabelMap[cit.country] ?? cit.country}
-                  </span>
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-cream text-dark border border-primary/15">
-                    Độ tin cậy Tier {cit.tier}
-                  </span>
-                </div>
+                <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-primary text-white">
+                  {countryLabelMap[cit.country] ?? cit.country}
+                </span>
                 <span className="text-xs text-gray-400 tabular-nums">
-                  Ngày ghi nhận: {cit.publishedDate}
+                  Cập nhật: {cit.publishedDate}
                 </span>
               </div>
 
               <h3 className="font-bold text-dark text-base">{cit.sourceName}</h3>
-              <p className="text-sm text-gray-700 mt-2 leading-relaxed">
+              <p className="text-sm text-gray-700 mt-1.5 leading-relaxed">
                 {cit.summaryVi}
               </p>
 
-              <blockquote className="mt-3 p-3 rounded-xl bg-gray-50 border-l-3 border-secondary text-xs text-gray-600 font-mono leading-relaxed">
+              <blockquote className="mt-3 p-3 rounded-xl bg-gray-50 border-l-3 border-secondary text-xs text-gray-600 leading-relaxed">
                 “{cit.rawSnippet}”
               </blockquote>
             </div>
@@ -112,7 +112,7 @@ export function CitationsVault({ citations }: Props) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-primary hover:text-primary-hover hover:underline"
               >
-                <span>Mở trang nguồn đối chiếu</span>
+                <span>Xác thực tại nguồn gốc</span>
                 <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -122,4 +122,3 @@ export function CitationsVault({ citations }: Props) {
     </section>
   );
 }
-

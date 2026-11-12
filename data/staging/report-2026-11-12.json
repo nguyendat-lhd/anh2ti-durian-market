@@ -432,14 +432,14 @@
       "summaryVi": "Thái Lan đã kết thúc hai vụ thu hoạch chính tại Chanthaburi và Chumphon, lượng sầu riêng tươi Thái Lan xuất sang Trung Quốc giảm thấp theo mùa vụ."
     },
     {
-      "sourceName": "Tổng hợp Bảng giá Nông sản & Thị trường Nội địa (VietnamBiz / Báo Nông nghiệp)",
+      "sourceName": "VietnamBiz — Chuyên trang Giá Sầu Riêng Hàng Ngày",
       "country": "VN",
       "tier": 2,
       "category": "vn_warehouse",
       "url": "https://vietnambiz.vn/gia-sau-rieng.html",
       "publishedDate": "2026-11-12",
-      "rawSnippet": "Khu vực Miền Tây (Tiền Giang): Sầu riêng Thái đẹp loại A dao động 90.000 – 98.000 đ/kg, Ri6 loại A đạt 60.000 – 70.000 đ/kg; Tây Nguyên vào giai đoạn chăm sóc cây sau vụ, giá sầu Thái vét vườn quanh 72.000 – 75.500 đ/kg.",
-      "summaryVi": "Đối chiếu chéo các kho thu mua xác nhận Miền Tây dẫn đầu mức giá cả nước nhờ chất lượng trái đầu vụ nghịch, trong khi Tây Nguyên chủ yếu giao dịch hàng cuối mùa."
+      "rawSnippet": "Khu vực Miền Tây (Tiền Giang): Sầu riêng Thái đẹp loại A dao động 90.000 – 98.000 đ/kg, Ri6 loại A đạt 60.000 – 70.000 đ/kg; Tây Nguyên vào giai đoạn chăm sóc cây sau vụ, giá sầu Thái cuối vụ quanh 72.000 – 75.500 đ/kg.",
+      "summaryVi": "Ghi nhận mặt bằng giá thu mua công khai tại Miền Tây ở mức 90.000 – 98.000 đ/kg với Monthong loại A và 60.000 – 70.000 đ/kg với Ri6 loại A; khu vực Tây Nguyên giao dịch hàng cuối mùa."
     },
     {
       "sourceName": "Open-Meteo Multi-Coordinate Meteorological Grid (18 Huyện Vùng Trồng)",

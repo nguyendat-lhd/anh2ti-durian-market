@@ -25,15 +25,14 @@ export const Footer = () => {
                   Anh 2 Tí<span className="text-secondary">.</span>
                 </span>
                 <p className="text-xs text-secondary font-semibold uppercase tracking-wider">
-                  Chuyên trang Dữ liệu & Dự báo Giá Sầu Riêng
+                  Bảng Giá & Dự Báo Thị Trường Sầu Riêng
                 </p>
               </div>
             </div>
             <p className="text-gray-400 max-w-md mb-6 text-sm leading-relaxed">
-              Nền tảng tổng hợp và đối chiếu dữ liệu thị trường sầu riêng từ các
-              chợ đầu mối Trung Quốc (Giang Nam, Gia Hưng) về 3 vùng trồng trọng
-              điểm Việt Nam, phục vụ góc nhìn minh bạch cho cả nhà vườn và đơn
-              vị thu mua.
+              Tổng hợp mặt bằng giá sầu riêng hàng ngày tại 3 khu vực Miền Tây,
+              Miền Đông, Tây Nguyên cùng thông tin thị trường tiêu thụ và thời
+              tiết vùng trồng trọng điểm.
             </p>
             <div className="flex gap-4">
               <a
@@ -64,7 +63,7 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-5 text-white">Hệ Sinh Thái Anh 2 Tí</h4>
+            <h4 className="font-bold text-lg mb-5 text-white">Liên Hệ</h4>
             <ul className="space-y-3 text-gray-400 text-sm">
               <li>📍 Ấp Lợi Hoà, Thanh Mỹ, Đồng Tháp, Việt Nam</li>
               <li>📞 Hotline: 1900 6688</li>
@@ -84,58 +83,52 @@ export const Footer = () => {
           </div>
 
           <div>
-            <h4 className="font-bold text-lg mb-5 text-white">Minh Bạch Phương Pháp</h4>
+            <h4 className="font-bold text-lg mb-5 text-white">Chuyên Mục</h4>
             <ul className="space-y-3 text-gray-400 text-sm flex flex-col">
               <Link
-                href="/phuong-phap"
+                href="/#bang-gia"
                 className="hover:text-secondary transition-colors"
               >
-                Công thức định giá ngược Netback
+                Bảng giá các loại hôm nay
               </Link>
               <Link
-                href="/phuong-phap#du-bao"
+                href="/#du-bao"
                 className="hover:text-secondary transition-colors"
               >
-                Mô hình khung dự báo 3–5–7 ngày
+                Khung dự báo 3 – 5 – 7 ngày
               </Link>
               <Link
                 href="/#thoi-tiet"
                 className="hover:text-secondary transition-colors"
               >
-                Lưới khí tượng 18 huyện vùng trồng
+                Thời tiết 18 huyện vùng trồng
               </Link>
               <Link
-                href="/#nguon-dan"
+                href="/#nguon-tin"
                 className="hover:text-secondary transition-colors"
               >
-                Danh mục nguồn dẫn kiểm chứng
+                Nguồn thông tin tham chiếu
               </Link>
             </ul>
           </div>
         </div>
 
-        {/* Tuyên bố trung lập bắt buộc */}
         <div className="rounded-xl bg-white/5 border border-white/10 p-4 mb-8 text-xs text-gray-300 leading-relaxed">
           <strong className="text-secondary uppercase tracking-wider mr-1.5">
-            Tuyên bố trung lập:
+            Lưu ý thông tin:
           </strong>
-          Hệ thống chỉ cung cấp bảng đối chiếu giá thực tế có dẫn chứng nguồn và
-          khung giá dự báo khách quan từ mô hình toán học. Hệ thống{" "}
-          <strong className="text-white">
-            tuyệt đối không đưa ra khuyến nghị mua hay bán
-          </strong>{" "}
-          vì chất lượng trái, độ tuổi vườn và điều kiện giao dịch tại mỗi địa
-          phương là khác nhau.
+          Số liệu trên trang được tổng hợp và tính toán định kỳ mỗi ngày nhằm
+          cung cấp góc nhìn tham khảo khách quan về thị trường; không phải
+          khuyến nghị mua hay bán.
         </div>
 
         <div className="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500">
           <p>© 2026 Anh 2 Tí. All rights reserved.</p>
           <div className="flex gap-4 mt-3 md:mt-0">
-            <span>Cập nhật định kỳ 1 lần/ngày • Đồng bộ hệ thống Anh 2 Tí</span>
+            <span>Cập nhật 1 lần/ngày • Hệ sinh thái Anh 2 Tí</span>
           </div>
         </div>
       </div>
     </footer>
   );
 };
-

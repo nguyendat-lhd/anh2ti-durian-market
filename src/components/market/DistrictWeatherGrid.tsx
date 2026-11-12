@@ -80,7 +80,7 @@ export function DistrictWeatherGrid({ districts, localSupplyOutlooks }: Props) {
                     Nguồn cung địa phương • {rMeta.shortName}
                   </div>
                   <p className="text-sm text-gray-500 mt-2">
-                    Chưa có cập nhật sản lượng mới (đang giữ trọng số trung tính).
+                    Chưa có cập nhật sản lượng mới trong ngày.
                   </p>
                 </div>
               );
@@ -183,9 +183,8 @@ export function DistrictWeatherGrid({ districts, localSupplyOutlooks }: Props) {
 
                 {d.country === "VN" && (
                   <div className="mt-1.5 text-xs text-gray-500 tabular-nums">
-                    Quy mô tham chiếu: ~{d.acreageHa.toLocaleString("vi-VN")} ha • ~
-                    {d.annualTonsEst.toLocaleString("vi-VN")} tấn/năm (Trọng số vùng:{" "}
-                    {Math.round(d.regionWeight * 100)}%)
+                    Quy mô vùng trồng: ~{d.acreageHa.toLocaleString("vi-VN")} ha • ~
+                    {d.annualTonsEst.toLocaleString("vi-VN")} tấn/năm
                   </div>
                 )}
 
