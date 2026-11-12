@@ -98,3 +98,4 @@ export function AdminLoginForm() {
     </main>
   );
 }
+

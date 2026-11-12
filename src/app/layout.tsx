@@ -9,9 +9,19 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
-  title: "Anh 2 Tí — Hệ Thống Dự Báo & Đối Chiếu Giá Sầu Riêng Việt Nam",
+  metadataBase: new URL("https://thitruongsaurieng.anh2ti.com"),
+  title: "Giá Sầu Riêng Hôm Nay & Dự Báo 3–7 Ngày | Anh 2 Tí",
   description:
-    "Dữ liệu khách quan có dẫn chứng nguồn từ chợ đầu mối Trung Quốc đến 3 vùng trồng Việt Nam (Monthong & Ri6), mô hình định giá ngược Netback và khung dự báo 3–7 ngày.",
+    "Cập nhật giá sầu riêng Thái (Monthong), Ri6 hàng ngày tại Miền Tây, Miền Đông, Tây Nguyên; khung giá ước tính tại vườn (8/2, 7/3) và xu hướng 3–7 ngày.",
+  openGraph: {
+    title: "Giá Sầu Riêng Hôm Nay & Dự Báo 3–7 Ngày | Anh 2 Tí",
+    description:
+      "Bảng giá thu mua tại kho, khung giá tham khảo tại vườn (8/2, 7/3) và xu hướng thị trường cập nhật mỗi sáng.",
+    siteName: "Anh 2 Tí — Giá Sầu Riêng",
+    locale: "vi_VN",
+    type: "website",
+    images: ["/logo-anh2ti.png"],
+  },
 };
 
 export default function RootLayout({

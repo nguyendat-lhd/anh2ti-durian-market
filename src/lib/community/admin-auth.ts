@@ -60,3 +60,4 @@ export async function isAdminAuthenticated(): Promise<boolean> {
   const cookie = store.get(ADMIN_SESSION_COOKIE)?.value;
   return verifyAdminSessionCookieValue(cookie);
 }
+

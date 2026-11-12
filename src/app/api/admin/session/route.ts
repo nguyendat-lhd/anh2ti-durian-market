@@ -42,3 +42,4 @@ export async function DELETE() {
   res.cookies.delete(ADMIN_SESSION_COOKIE);
   return res;
 }
+
