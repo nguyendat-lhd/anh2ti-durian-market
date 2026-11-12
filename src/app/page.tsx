@@ -9,7 +9,7 @@ export default async function HomePage() {
   if (!data) {
     return (
       <>
-        <Header solid />
+        <Header />
         <main className="flex-1 container mx-auto px-6 py-36 text-center">
           <h1 className="text-2xl font-bold text-dark">
             Chưa có dữ liệu bản tin trong cơ sở dữ liệu

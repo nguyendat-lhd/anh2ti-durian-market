@@ -314,7 +314,7 @@
       "farmgatePriceMin": 48000,
       "farmgatePriceAvg": 51000,
       "farmgatePriceMax": 54000,
-      "changeVsPrevVnd": 0,
+      "changeVsPrevVnd": -1000,
       "verifiedSourceCount": 3
     },
     {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MenuIcon, XMarkIcon } from "@/components/ui/Icons";
@@ -12,74 +12,43 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Bảng giá hôm nay", href: "/#bang-gia" },
+  { label: "Giá chính hôm nay", href: "/#bang-gia" },
+  { label: "Bảng giá chi tiết", href: "/#chi-tiet-gia" },
   { label: "Dự báo 3–7 ngày", href: "/#du-bao" },
   { label: "Thời tiết 18 huyện", href: "/#thoi-tiet" },
-  { label: "Nguồn tham chiếu", href: "/#nguon-tin" },
+  { label: "Nguồn thông tin", href: "/#nguon-tin" },
 ];
 
-export const Header = ({ solid = false }: { solid?: boolean }) => {
-  const [scrolled, setScrolled] = useState(false);
+export const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const opaque = solid || scrolled;
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
-    <header
-      className={`fixed top-0 w-full z-50 transition-all duration-300 ${
-        opaque
-          ? "bg-white shadow-md py-3"
-          : "bg-primary/95 backdrop-blur-md py-3.5 border-b border-white/10"
-      }`}
-    >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-12 flex justify-between items-center gap-3">
-        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+    <header className="sticky top-0 w-full z-50 bg-white/95 backdrop-blur-md shadow-xs border-b border-gray-100">
+      <div className="container mx-auto max-w-6xl px-4 sm:px-6 h-16 flex justify-between items-center gap-4">
+        <Link href="/" className="flex items-center gap-2.5 shrink-0">
           <Image
             src="/logo-anh2ti-backgound.webp"
             alt="Anh 2 Tí Logo"
-            width={48}
-            height={48}
-            className="w-10 h-10 sm:w-11 sm:h-11 rounded-full border-2 border-white shadow-sm bg-cream object-cover"
+            width={44}
+            height={44}
+            className="w-10 h-10 rounded-full border border-primary/20 bg-cream object-cover"
           />
           <div className="flex items-center gap-2">
-            <span
-              className={`font-bold text-xl sm:text-2xl tracking-tight whitespace-nowrap ${
-                opaque ? "text-primary" : "text-white"
-              }`}
-            >
+            <span className="font-bold text-xl tracking-tight whitespace-nowrap text-primary">
               Anh 2 Tí<span className="text-secondary">.</span>
             </span>
-            <span
-              className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
-                opaque
-                  ? "bg-cream text-primary border-primary/20"
-                  : "bg-white/15 text-secondary border-white/20"
-              }`}
-            >
+            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-cream text-primary border border-primary/20 whitespace-nowrap">
               Giá Sầu Riêng
             </span>
           </div>
         </Link>
 
-        <nav
-          className={`hidden lg:flex gap-6 font-semibold text-sm whitespace-nowrap ${
-            opaque ? "text-gray-700" : "text-gray-100"
-          }`}
-        >
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 font-semibold text-sm text-gray-700 whitespace-nowrap">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className={`py-1 transition-colors ${
-                opaque ? "hover:text-primary" : "hover:text-secondary"
-              }`}
+              className="py-1 hover:text-primary transition-colors"
             >
               {item.label}
             </Link>
@@ -91,7 +60,7 @@ export const Header = ({ solid = false }: { solid?: boolean }) => {
             href="https://anh2ti.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-1.5 bg-secondary hover:bg-secondary-hover text-dark px-4 sm:px-5 py-2 rounded-full text-sm font-bold whitespace-nowrap shadow-lg shadow-secondary/30 transition-transform hover:scale-105"
+            className="hidden sm:inline-flex items-center gap-1.5 bg-secondary hover:bg-secondary-hover text-dark px-4 py-2 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition-colors"
           >
             <span>Về Anh2Ti.com</span>
             <ArrowTopRightOnSquareIcon className="w-4 h-4" />
@@ -100,11 +69,7 @@ export const Header = ({ solid = false }: { solid?: boolean }) => {
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Mở menu điều hướng"
-            className={`lg:hidden p-2 rounded-full transition-colors ${
-              opaque
-                ? "text-gray-800 hover:bg-gray-100"
-                : "text-white hover:bg-white/15"
-            }`}
+            className="lg:hidden p-2 rounded-full text-gray-800 hover:bg-gray-100 transition-colors"
           >
             {isMobileMenuOpen ? <XMarkIcon /> : <MenuIcon />}
           </button>
@@ -112,13 +77,13 @@ export const Header = ({ solid = false }: { solid?: boolean }) => {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t border-gray-100 py-4 flex flex-col px-6 font-semibold text-base">
+        <div className="lg:hidden bg-white shadow-xl border-t border-gray-100 py-3 flex flex-col px-6 font-semibold text-base">
           {NAV_ITEMS.map((item, idx) => (
             <Link
               key={item.label}
               href={item.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className={`flex items-center min-h-12 text-gray-800 hover:text-primary ${
+              className={`flex items-center min-h-11 text-gray-800 hover:text-primary ${
                 idx < NAV_ITEMS.length - 1 ? "border-b border-gray-100" : ""
               }`}
             >
@@ -129,7 +94,7 @@ export const Header = ({ solid = false }: { solid?: boolean }) => {
             href="https://anh2ti.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 w-full min-h-12 bg-secondary hover:bg-secondary-hover text-dark rounded-full text-sm font-bold shadow-lg shadow-secondary/30 flex items-center justify-center gap-1.5"
+            className="mt-3 mb-1 w-full min-h-11 bg-secondary hover:bg-secondary-hover text-dark rounded-full text-sm font-bold flex items-center justify-center gap-1.5"
           >
             <span>Trang chủ Anh2Ti.com</span>
             <ArrowTopRightOnSquareIcon className="w-4 h-4" />

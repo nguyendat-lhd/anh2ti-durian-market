@@ -87,7 +87,7 @@ export function ForecastBandChart({
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-4 sm:p-6 shadow-sm">
+    <div className="h-full bg-gray-50/50 rounded-2xl border border-gray-200/80 p-4 sm:p-6 flex flex-col justify-between">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div>
           <h4 className="font-bold text-dark text-base sm:text-lg">
