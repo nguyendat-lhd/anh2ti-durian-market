@@ -90,7 +90,7 @@
       "farmgatePriceAvg": 91000,
       "farmgatePriceMax": 94500,
       "changeVsPrevVnd": 1000,
-      "verifiedSourceCount": 1
+      "verifiedSourceCount": 2
     },
     {
       "region": "mien_tay",
@@ -105,7 +105,7 @@
       "farmgatePriceAvg": 72000,
       "farmgatePriceMax": 75500,
       "changeVsPrevVnd": 1000,
-      "verifiedSourceCount": 1
+      "verifiedSourceCount": 2
     },
     {
       "region": "mien_tay",
@@ -187,7 +187,7 @@
       "variety": "monthong",
       "grade": "A",
       "isInSeason": true,
-      "seasonNote": "Cuối vụ vùng cao (tham chiếu Lâm Đồng; mặt bằng chung Tây Nguyên 82.000 – 96.000 đ/kg, giảm nhẹ)",
+      "seasonNote": "Cuối vụ vùng cao (tham chiếu Lâm Đồng; Đắk Lắk Thái A 92.000 đ/kg, giảm 3.000 đ/kg; mặt bằng chung Tây Nguyên 82.000 – 96.000 đ/kg)",
       "warehousePriceMin": 74000,
       "warehousePriceAvg": 77000,
       "warehousePriceMax": 80000,
@@ -365,6 +365,16 @@
       "publishedDate": "2026-11-16",
       "rawSnippet": "Tây Nam Bộ: Thái A 90.000 – 100.000, Thái B 70.000 – 80.000, Thái C 45.000 – 60.000; Ri6 A 58.000 – 68.000, Ri6 B 42.000 – 50.000, Ri6 C 25.000 – 35.000 đ/kg. Tây Nguyên: Thái A 82.000 – 96.000, Thái B 62.000 – 76.000; Ri6 A 35.000 – 40.000 đ/kg.",
       "summaryVi": "Sầu Thái Miền Tây nhích tăng, loại A chạm lại mốc 100.000 đ/kg; Ri6 Miền Tây đi ngang; mặt bằng Tây Nguyên giảm nhẹ cuối vụ."
+    },
+    {
+      "sourceName": "Thương Trường — Giá sầu riêng hôm nay 16/11: Sầu Thái miền Tây tăng, Đắk Lắk giảm 3.000 đồng/kg",
+      "country": "VN",
+      "tier": 2,
+      "category": "vn_warehouse",
+      "url": "https://thuongtruong.com.vn/news/gia-sau-rieng-hom-nay-1611-sau-thai-mien-tay-tang-dak-lak-giam-3000-dongkg-172033.html",
+      "publishedDate": "2026-11-16",
+      "rawSnippet": "Miền Tây: Thái A 95.000 – 99.000 đ/kg (tăng 1.000 đ/kg), Thái B 75.000 – 79.000 đ/kg. Đắk Lắk: Thái A 92.000 đ/kg (giảm 3.000 đ/kg), Thái B khoảng 72.000 đ/kg.",
+      "summaryVi": "Sầu Thái loại A Miền Tây tăng 1.000 đ/kg lên 95.000 – 99.000 đ/kg, trong khi Đắk Lắk giảm 3.000 đ/kg về 92.000 đ/kg."
     },
     {
       "sourceName": "Open-Meteo Meteorological Grid & ExchangeRate-API (CNY/VND)",
