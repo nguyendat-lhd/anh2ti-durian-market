@@ -11,6 +11,8 @@
     "db:init": "tsx scripts/init-db.ts",
     "intel:community": "tsx scripts/sync-community.ts",
     "intel:fundamentals": "tsx scripts/fetch-fundamentals.ts",
+    "intel:china": "NODE_EXTRA_CA_CERTS=scripts/certs/sectigo-dv-r36.pem tsx scripts/fetch-china-markets.ts",
+    "intel:vn": "tsx scripts/fetch-vn-prices.ts",
     "intel:ingest": "tsx scripts/ingest-daily-report.ts",
     "intel:verify": "tsx scripts/verify-db.ts"
   },

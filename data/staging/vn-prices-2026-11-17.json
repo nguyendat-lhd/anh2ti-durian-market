@@ -1,0 +1,272 @@
+{
+  "reportDate": "2026-11-17",
+  "sourceUrl": "https://banggianongsan.com/bang-gia-sau-rieng/",
+  "sourceUpdatedAt": "2026-11-17T08:27:39+07:00",
+  "isSameDay": true,
+  "rows": [
+    {
+      "name": "Sầu Thái loại A – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 95000,
+      "max": 98000,
+      "prevText": "95.000 - 99.000",
+      "changeText": "▼ -1.000 đ"
+    },
+    {
+      "name": "Sầu Thái loại B – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 75000,
+      "max": 78000,
+      "prevText": "75.000 - 79.000",
+      "changeText": "▼ -1.000 đ"
+    },
+    {
+      "name": "Sầu riêng Thái lỗi – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 78000,
+      "max": 78000,
+      "prevText": "78.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Thái dạt – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 32000,
+      "max": 38000,
+      "prevText": "27.000",
+      "changeText": "▲ +5.000 ~ +11.000 đ"
+    },
+    {
+      "name": "Sầu riêng Thái hàng kém – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 17000,
+      "max": 18000,
+      "prevText": "13.000",
+      "changeText": "▲ +4.000 ~ +5.000 đ"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại A – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 63000,
+      "max": 65000,
+      "prevText": "63.000 - 65.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại B – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 48000,
+      "max": 50000,
+      "prevText": "48.000 - 50.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại C – ĐBSCL",
+      "area": "ĐBSCL",
+      "min": 30000,
+      "max": 30000,
+      "prevText": "30.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Chuồng Bò loại A",
+      "area": null,
+      "min": 60000,
+      "max": 62000,
+      "prevText": "60.000 - 64.000",
+      "changeText": "▼ -2.000 đ"
+    },
+    {
+      "name": "Sầu riêng Chuồng Bò loại B",
+      "area": null,
+      "min": 45000,
+      "max": 47000,
+      "prevText": "45.000 - 49.000",
+      "changeText": "▼ -2.000 đ"
+    },
+    {
+      "name": "Sầu riêng Sáu Hữu",
+      "area": null,
+      "min": 78000,
+      "max": 78000,
+      "prevText": "78.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Sáu Hữu loại B",
+      "area": null,
+      "min": 58000,
+      "max": 58000,
+      "prevText": "58.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Musang King loại A",
+      "area": null,
+      "min": 120000,
+      "max": 125000,
+      "prevText": "125.000",
+      "changeText": "▼ -5.000 đ"
+    },
+    {
+      "name": "Sầu riêng Musang King loại B",
+      "area": null,
+      "min": 105000,
+      "max": 105000,
+      "prevText": "105.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Black Thorn loại A",
+      "area": null,
+      "min": 130000,
+      "max": 130000,
+      "prevText": "130.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Black Thorn loại B",
+      "area": null,
+      "min": 110000,
+      "max": 110000,
+      "prevText": "100.000",
+      "changeText": "▲ +10.000 đ"
+    },
+    {
+      "name": "Sầu Thái loại A – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 86000,
+      "max": 86000,
+      "prevText": "92.000",
+      "changeText": "▼ -6.000 đ"
+    },
+    {
+      "name": "Sầu Thái loại B – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 66000,
+      "max": 66000,
+      "prevText": "72.000",
+      "changeText": "▼ -6.000 đ"
+    },
+    {
+      "name": "Sầu Thái hàng lỗi – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 75000,
+      "max": 75000,
+      "prevText": "88.000",
+      "changeText": "▼ -13.000 đ"
+    },
+    {
+      "name": "Sầu Thái dạt – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 33000,
+      "max": 34000,
+      "prevText": "33.000 - 34.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái hàng kém – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 20000,
+      "max": 20000,
+      "prevText": "20.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại A – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 35000,
+      "max": 35000,
+      "prevText": "35.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại B – Đắk Lắk",
+      "area": "Đắk Lắk",
+      "min": 25000,
+      "max": 25000,
+      "prevText": "25.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái loại A – Gia Lai",
+      "area": "Gia Lai",
+      "min": 95000,
+      "max": 95000,
+      "prevText": "95.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái loại B – Gia Lai",
+      "area": "Gia Lai",
+      "min": 71000,
+      "max": 75000,
+      "prevText": "71.000 - 75.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái hàng lỗi – Gia Lai",
+      "area": "Gia Lai",
+      "min": 80000,
+      "max": 80000,
+      "prevText": "80.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại A – Gia Lai",
+      "area": "Gia Lai",
+      "min": 35000,
+      "max": 35000,
+      "prevText": "35.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu riêng Ri6 loại B – Gia Lai",
+      "area": "Gia Lai",
+      "min": 20000,
+      "max": 20000,
+      "prevText": "20.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái loại A – Lâm Đồng",
+      "area": "Lâm Đồng",
+      "min": 78000,
+      "max": 78000,
+      "prevText": "78.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái loại B – Lâm Đồng",
+      "area": "Lâm Đồng",
+      "min": 58000,
+      "max": 58000,
+      "prevText": "58.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái hàng lỗi loại A – Lâm Đồng",
+      "area": "Lâm Đồng",
+      "min": 73000,
+      "max": 73000,
+      "prevText": "73.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái dạt – Lâm Đồng",
+      "area": "Lâm Đồng",
+      "min": 30000,
+      "max": 30000,
+      "prevText": "30.000",
+      "changeText": "Không đổi"
+    },
+    {
+      "name": "Sầu Thái hàng kém – Lâm Đồng",
+      "area": "Lâm Đồng",
+      "min": 18000,
+      "max": 18000,
+      "prevText": "18.000",
+      "changeText": "Không đổi"
+    }
+  ]
+}

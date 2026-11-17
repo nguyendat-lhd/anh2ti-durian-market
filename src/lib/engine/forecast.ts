@@ -47,7 +47,22 @@ export interface CalculateForecastParams {
   /** Giá thu mua trung bình tại kho hôm nay (nếu vùng đang nghỉ vụ thì truyền null, hệ thống neo theo Fair Value) */
   currentWarehouseAvgVnd: number | null;
   fairValueWarehouseVnd: number;
+  /**
+   * Mức chênh lệch "bình thường" (Hòa vốn − Giá kho) của chính vùng/giống/loại này trong các kỳ gần đây
+   * (trung vị). Mô hình chi phí không bắt được toàn bộ chi phí thực tế (thuế, hao hụt, biên lợi nhuận…),
+   * nên chỉ phần chênh lệch VƯỢT mức bình thường mới là tín hiệu hội tụ giá.
+   *  - number    → tín hiệu = (Hòa vốn − Giá kho) − mức bình thường
+   *  - null      → chưa có lịch sử: bỏ tín hiệu mức, chỉ dùng xu hướng 3 ngày
+   *  - undefined → cách tính cũ (chênh lệch tuyệt đối)
+   */
+  netbackNormalGapVnd?: number | null;
   china3dChangeCnyPerKg: number;
+  /**
+   * Giá bình quân hiện tại tại chợ TQ (NDT/kg). Khi có, xu hướng 3 ngày được truyền dẫn theo %
+   * (giá TQ giảm 10% → áp lực −10% lên giá kho) thay vì quy đổi nguyên NDT sang VNĐ, vì giá tại chợ TQ
+   * cao gần gấp đôi giá kho trong nước.
+   */
+  chinaAvgCnyPerKg?: number | null;
   cnyVndRate: number;
   borderStatusScore: number; // -2..+1
   chinaArrivalScore: number; // -2..+1
@@ -80,7 +95,9 @@ export function calculateRegionalForecastBands(
     grade,
     currentWarehouseAvgVnd,
     fairValueWarehouseVnd,
+    netbackNormalGapVnd,
     china3dChangeCnyPerKg,
+    chinaAvgCnyPerKg = null,
     cnyVndRate,
     borderStatusScore,
     chinaArrivalScore,
@@ -94,13 +111,22 @@ export function calculateRegionalForecastBands(
   const gradeSensitivity = grade === "A" ? 1.0 : grade === "B" ? 0.82 : 0.55;
 
   // 1. Tín hiệu hội tụ Giá Hòa Vốn TQ + Xu hướng 3 ngày chợ TQ (độ trễ truyền dẫn 48-72h)
+  const absoluteGapVnd = fairValueWarehouseVnd - anchorVnd;
   const netbackGapVnd = clamp(
-    fairValueWarehouseVnd - anchorVnd,
+    netbackNormalGapVnd === undefined
+      ? absoluteGapVnd
+      : netbackNormalGapVnd === null
+        ? 0
+        : absoluteGapVnd - netbackNormalGapVnd,
     -14000,
     14000
   );
+  const chinaBaseCnyPerKg =
+    chinaAvgCnyPerKg != null ? chinaAvgCnyPerKg - china3dChangeCnyPerKg : null;
   const chinaTrendVnd = clamp(
-    china3dChangeCnyPerKg * cnyVndRate,
+    chinaBaseCnyPerKg != null && chinaBaseCnyPerKg > 0
+      ? (china3dChangeCnyPerKg / chinaBaseCnyPerKg) * anchorVnd
+      : china3dChangeCnyPerKg * cnyVndRate,
     -12000,
     12000
   );
@@ -217,7 +243,11 @@ export function calculateRegionalForecastBands(
       label: "Truyền dẫn Giá Chợ Trung Quốc (Độ trễ 48–72h)",
       available: true,
       normalizedWeight: Number(normalizedWeights.china_netback.toFixed(3)),
-      rawSignalNote: `Chênh lệch Hòa vốn: ${netbackGapVnd >= 0 ? "+" : ""}${netbackGapVnd.toLocaleString("vi-VN")}đ/kg • Xu hướng 3N TQ: ${china3dChangeCnyPerKg >= 0 ? "+" : ""}${china3dChangeCnyPerKg} NDT/kg`,
+      rawSignalNote:
+        `${netbackNormalGapVnd === undefined ? "Chênh lệch Hòa vốn" : "Chênh lệch Hòa vốn so với mức bình thường"}: ${netbackGapVnd >= 0 ? "+" : ""}${netbackGapVnd.toLocaleString("vi-VN")}đ/kg` +
+        `${netbackNormalGapVnd === null ? " (chưa đủ lịch sử)" : ""}` +
+        ` • Xu hướng 3N TQ: ${china3dChangeCnyPerKg >= 0 ? "+" : ""}${china3dChangeCnyPerKg} NDT/kg` +
+        `${chinaBaseCnyPerKg != null && chinaBaseCnyPerKg > 0 ? ` (${((china3dChangeCnyPerKg / chinaBaseCnyPerKg) * 100).toFixed(1)}%)` : ""}`,
       contribution5dVnd: contrib5d.china_netback,
     },
     {

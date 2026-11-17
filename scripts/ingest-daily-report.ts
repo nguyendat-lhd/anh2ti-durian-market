@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { eq } from "drizzle-orm";
+import { and, desc, eq, isNotNull, lt } from "drizzle-orm";
 import { getDb } from "../src/db";
 import {
   DEFAULT_COST_PARAMETERS,
@@ -27,6 +27,13 @@ import {
 } from "../src/lib/validation/report-schema";
 import { initializeDatabaseSchemaAndSeed } from "./init-db";
 import type { FundamentalsSnapshot } from "./fetch-fundamentals";
+
+function median(values: number[]): number | null {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+}
 
 export async function ingestDailyReport(
   payload: DailyIntelPayload,
@@ -121,10 +128,17 @@ export async function ingestDailyReport(
         ),
       };
     }
+    // Không có báo giá loại A riêng (chợ chỉ công bố giá bình quân "mixed"):
+    // ưu tiên chợ Gia Hưng vì tách đúng giống + xuất xứ Việt Nam; dòng Giang Nam là dòng gộp Thái/Việt.
+    const vnAnyGrade = payload.chinaPrices.filter(
+      (q) => q.originCountry === "VN" && q.variety === variety
+    );
     const fallback =
       gz ??
       jx ??
       vnQuotes[0] ??
+      vnAnyGrade.find((q) => q.marketCode === "jiaxing_zj") ??
+      vnAnyGrade[0] ??
       payload.chinaPrices.find((q) => q.variety === variety)!;
     return {
       avgCnyPerKg: fallback.priceCnyPerKgAvg,
@@ -206,12 +220,31 @@ export async function ingestDailyReport(
       };
     });
 
+    // Mức chênh lệch Hòa vốn − Giá kho "bình thường" = trung vị tối đa 7 kỳ trước của cùng vùng/giống/loại
+    const priorSpreads = await db
+      .select({ spread: regionalPricesVn.spreadWarehouseVnd })
+      .from(regionalPricesVn)
+      .where(
+        and(
+          eq(regionalPricesVn.region, region),
+          eq(regionalPricesVn.variety, variety),
+          eq(regionalPricesVn.grade, grade),
+          lt(regionalPricesVn.reportDate, reportDate),
+          isNotNull(regionalPricesVn.spreadWarehouseVnd)
+        )
+      )
+      .orderBy(desc(regionalPricesVn.reportDate))
+      .limit(7);
+    const netbackNormalGapVnd = median(priorSpreads.map((r) => -(r.spread as number)));
+
     const bands = calculateRegionalForecastBands({
       reportDate,
       grade,
       currentWarehouseAvgVnd: vp.warehousePriceAvg,
       fairValueWarehouseVnd: netback.fairValueWarehouseVnd,
+      netbackNormalGapVnd,
       china3dChangeCnyPerKg: cnBench.change3d,
+      chinaAvgCnyPerKg: cnBench.avgCnyPerKg,
       cnyVndRate,
       borderStatusScore: payload.borderStatusScore,
       chinaArrivalScore: payload.chinaArrivalScore,

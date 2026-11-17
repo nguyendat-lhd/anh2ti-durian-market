@@ -3,12 +3,12 @@
   "borderStatusScore": 0.4,
   "borderStatusLabel": "Thông thoáng (Giải phóng trong ngày)",
   "borderSummary": "Chưa ghi nhận thông tin công khai mới về ùn ứ tại cửa khẩu Hữu Nghị, Tân Thanh (Lạng Sơn) trong ngày; lượng sầu riêng Việt Nam về chợ đầu mối Trung Quốc duy trì đều cho thấy luồng thông quan vẫn ổn định.",
-  "chinaArrivalScore": -0.2,
-  "chinaArrivalSummary": "Tại chợ Gia Hưng (Chiết Giang), giá bình quân Monthong Việt Nam giảm từ 42,2 xuống 36,7 NDT/kg và Ri6 từ 34,3 xuống 26,7 NDT/kg trong 3 phiên gần nhất, trong khi lượng hàng Việt về chợ duy trì lớn (Monthong ~400 tấn/phiên). Chợ Giang Nam (Quảng Châu) ghi nhận dòng sầu riêng nhập khẩu Thái/Việt bình quân 37,78 NDT/kg, giảm nhẹ.",
-  "thaiCompetitionScore": 0.5,
-  "thaiCompetitionSummary": "Monthong Thái Lan tại chợ Gia Hưng giữ giá cao 65 – 66,7 NDT/kg nhưng lượng bán giảm mạnh (từ 86,5 tấn xuống 20,5 tấn/phiên), phản ánh giai đoạn trái vụ của Thái Lan.",
-  "marketHeadline": "Giá sỉ sầu riêng Việt tại chợ Gia Hưng (Trung Quốc) giảm 3 phiên liên tiếp; Thái A Miền Tây giữ 95.000 – 98.000 đ/kg, Ri6 đi ngang",
-  "executiveSummary": "Ghi nhận sáng thứ Ba ngày 17/11/2026, tỷ giá tham chiếu 1 CNY = 3.861 VNĐ. Tại chợ Gia Hưng (Chiết Giang), giá bình quân Monthong Việt Nam giảm còn 36,7 NDT/kg và Ri6 còn 26,7 NDT/kg sau 3 phiên, trong khi Monthong Thái Lan trái vụ giữ 66,7 NDT/kg với lượng hàng rất ít. Trong nước, sầu Thái loại A Miền Tây giao dịch phổ biến 95.000 – 98.000 đ/kg (bình quân 95.500 đ/kg), loại B 75.000 – 78.000 đ/kg; Ri6 loại A đi ngang quanh 58.000 – 65.000 đ/kg. Tại Tây Nguyên, Lâm Đồng giữ Thái A 78.000 đ/kg, trong khi Đắk Lắk giảm 6.000 đ/kg xuống 86.000 đ/kg. Khu vực Miền Đông tiếp tục ngoài vụ thu hoạch thương phẩm.",
+  "chinaArrivalScore": -0.65,
+  "chinaArrivalSummary": "Tại chợ Gia Hưng (Chiết Giang) phiên 16/11, so với phiên 13/11: Monthong Việt Nam giảm từ 42,2 xuống 36,7 NDT/kg và Ri6 giảm từ 34,3 xuống 26,7 NDT/kg; lượng Monthong Việt về chợ 401,3 tấn/phiên (trước đó 664,3 tấn). Chợ Giang Nam (Quảng Châu) ghi nhận dòng sầu riêng nhập khẩu Thái/Việt bình quân 37,78 NDT/kg (27,78 – 47,78), so với 38,61 phiên 13/11.",
+  "thaiCompetitionScore": 0.49,
+  "thaiCompetitionSummary": "Monthong Thái Lan tại chợ Gia Hưng bình quân 66,7 NDT/kg, cao hơn hàng Việt 30 NDT/kg; lượng bán 20,5 tấn/phiên (phiên 13/11: 86,5 tấn).",
+  "marketHeadline": "Giá sỉ Monthong Việt tại chợ Gia Hưng (Trung Quốc) hạ về 36,7 NDT/kg; Thái A Miền Tây giữ 95.000 – 98.000 đ/kg, Ri6 đi ngang",
+  "executiveSummary": "Ghi nhận sáng thứ Ba ngày 17/11/2026, tỷ giá tham chiếu 1 CNY = 3.861 VNĐ. Tại chợ Gia Hưng (Chiết Giang), giá bình quân Monthong Việt Nam giảm từ 42,2 (phiên 13–14/11) xuống 36,7 NDT/kg (phiên 15–16/11) và Ri6 từ 34,3 xuống 26,7 NDT/kg, trong khi Monthong Thái Lan trái vụ giữ 66,7 NDT/kg với lượng hàng rất ít. Trong nước, sầu Thái loại A Miền Tây giao dịch phổ biến 95.000 – 98.000 đ/kg (bình quân 95.500 đ/kg), loại B 75.000 – 78.000 đ/kg; Ri6 loại A đi ngang quanh 58.000 – 65.000 đ/kg. Tại Tây Nguyên, Lâm Đồng giữ Thái A 78.000 đ/kg, trong khi Đắk Lắk giảm 6.000 đ/kg xuống 86.000 đ/kg. Khu vực Miền Đông tiếp tục ngoài vụ thu hoạch thương phẩm.",
   "chinaPrices": [
     {
       "marketCode": "jiaxing_zj",
@@ -16,12 +16,12 @@
       "originCountry": "VN",
       "variety": "monthong",
       "grade": "mixed",
-      "rawQuoteText": "榴莲（金枕）越南 均价 36,7 元/公斤 · 销量 401.300 公斤 (phiên 16/11)",
+      "rawQuoteText": "榴莲（金枕） 越南 均价 36,7 元/公斤 · 销量 401.300 公斤 (phiên 16/11)",
       "priceCnyPerKgMin": 36.7,
       "priceCnyPerKgAvg": 36.7,
       "priceCnyPerKgMax": 36.7,
       "change3dCnyPerKg": -5.5,
-      "qualityAndMovementNote": "Giá bình quân Monthong Việt Nam giảm từ 42,2 (phiên 13/11) xuống 36,7 NDT/kg; lượng bán 401 tấn/phiên. Chợ công bố giá bình quân, không tách loại A/B."
+      "qualityAndMovementNote": "Giá bình quân Monthong Việt Nam giảm từ 42,2 xuống 36,7 NDT/kg (so với phiên 13/11); lượng bán 401,3 tấn/phiên (trước đó 664,3 tấn). Chợ công bố giá bình quân, không tách loại A/B."
     },
     {
       "marketCode": "jiaxing_zj",
@@ -29,12 +29,12 @@
       "originCountry": "VN",
       "variety": "ri6",
       "grade": "mixed",
-      "rawQuoteText": "榴莲（干尧）越南 均价 26,7 元/公斤 · 销量 160.000 公斤 (phiên 16/11)",
+      "rawQuoteText": "榴莲（干尧） 越南 均价 26,7 元/公斤 · 销量 160.000 公斤 (phiên 16/11)",
       "priceCnyPerKgMin": 26.7,
       "priceCnyPerKgAvg": 26.7,
       "priceCnyPerKgMax": 26.7,
       "change3dCnyPerKg": -7.6,
-      "qualityAndMovementNote": "Giá bình quân Ri6 Việt Nam giảm từ 34,3 (phiên 13–14/11) xuống 26,7 NDT/kg; lượng bán tăng lên 160 tấn/phiên."
+      "qualityAndMovementNote": "Giá bình quân Ri6 Việt Nam giảm từ 34,3 xuống 26,7 NDT/kg (so với phiên 13/11); lượng bán 160 tấn/phiên (trước đó 86 tấn). Chợ công bố giá bình quân, không tách loại A/B."
     },
     {
       "marketCode": "jiaxing_zj",
@@ -42,12 +42,12 @@
       "originCountry": "TH",
       "variety": "monthong",
       "grade": "mixed",
-      "rawQuoteText": "榴莲（金枕）泰国 均价 66,7 元/公斤 · 销量 20.500 公斤 (phiên 16/11)",
+      "rawQuoteText": "榴莲（金枕） 泰国 均价 66,7 元/公斤 · 销量 20.500 公斤 (phiên 16/11)",
       "priceCnyPerKgMin": 66.7,
       "priceCnyPerKgAvg": 66.7,
       "priceCnyPerKgMax": 66.7,
       "change3dCnyPerKg": 1.7,
-      "qualityAndMovementNote": "Monthong Thái Lan trái vụ: giá cao 65–66,7 NDT/kg, lượng bán giảm mạnh từ 86,5 tấn (13/11) xuống 20,5 tấn (16/11)."
+      "qualityAndMovementNote": "Giá bình quân Monthong Thái Lan tăng từ 65 lên 66,7 NDT/kg (so với phiên 13/11); lượng bán 20,5 tấn/phiên (trước đó 86,5 tấn). Chợ công bố giá bình quân, không tách loại A/B."
     },
     {
       "marketCode": "jiangnan_gz",
@@ -60,7 +60,7 @@
       "priceCnyPerKgAvg": 37.78,
       "priceCnyPerKgMax": 47.78,
       "change3dCnyPerKg": -0.83,
-      "qualityAndMovementNote": "Chợ Giang Nam chỉ công bố một dòng gộp sầu riêng nhập khẩu Thái Lan/Việt Nam; bình quân 37,78 NDT/kg, giảm nhẹ từ 38,61 (phiên 13/11)."
+      "qualityAndMovementNote": "Chợ Giang Nam chỉ công bố một dòng gộp sầu riêng nhập khẩu Thái Lan/Việt Nam (không tách giống); bình quân 37,78 NDT/kg, so với 38,61 phiên 13/11."
     }
   ],
   "vnRegionalPrices": [
@@ -300,8 +300,8 @@
       "category": "china_wholesale",
       "url": "http://jxzgsgzs.com/price.html",
       "publishedDate": "2026-11-16",
-      "rawSnippet": "2026-11-16期 进口: 榴莲（金枕）越南 36.7 元/公斤 销量401300公斤; 榴莲（干尧）越南 26.7 元/公斤 销量160000公斤; 榴莲（金枕）泰国 66.7 元/公斤 销量20500公斤. (2026-11-13期: 金枕越南 42.2, 干尧越南 34.3, 金枕泰国 65.0)",
-      "summaryVi": "Chợ Gia Hưng phiên 16/11: Monthong Việt Nam bình quân 36,7 NDT/kg (giảm từ 42,2 phiên 13/11), Ri6 Việt Nam 26,7 NDT/kg (từ 34,3), Monthong Thái Lan 66,7 NDT/kg."
+      "rawSnippet": "2026-11-16期 进口: 榴莲（金枕）越南 36.7 元/公斤 销量401300公斤; 榴莲（干尧）越南 26.7 元/公斤 销量160000公斤; 榴莲（金枕）泰国 66.7 元/公斤 销量20500公斤. (2026-11-13期: 榴莲（金枕）越南 42.2, 榴莲（干尧）越南 34.3, 榴莲（金枕）泰国 65)",
+      "summaryVi": "Chợ Gia Hưng phiên 16/11: Monthong Việt Nam bình quân 36,7 NDT/kg, Ri6 Việt Nam 26,7 NDT/kg, Monthong Thái Lan 66,7 NDT/kg."
     },
     {
       "sourceName": "Chợ Đầu Mối Rau Quả Giang Nam – Quảng Châu — Giá hằng ngày (每日价格)",
@@ -311,7 +311,7 @@
       "url": "https://www.jnmarket.net/fruitsvegetables/dailyprice/fruit",
       "publishedDate": "2026-11-16",
       "rawSnippet": "2026-11-16 进口榴莲 泰国/越南 最低 27.78 / 平均 37.78 / 最高 47.78 (纸箱). 2026-11-13: 28.89 / 38.61 / 48.33.",
-      "summaryVi": "Chợ Giang Nam công bố dòng gộp sầu riêng nhập khẩu Thái Lan/Việt Nam phiên 16/11: 27,78 – 47,78 NDT/kg, bình quân 37,78 NDT/kg (giảm nhẹ so với 38,61 phiên 13/11)."
+      "summaryVi": "Chợ Giang Nam công bố dòng gộp sầu riêng nhập khẩu Thái Lan/Việt Nam phiên 16/11: 27,78 – 47,78 NDT/kg, bình quân 37,78 NDT/kg (phiên 13/11: 38,61)."
     },
     {
       "sourceName": "Bảng Giá Nông Sản — Bảng giá sầu riêng hôm nay 17/11/2026",

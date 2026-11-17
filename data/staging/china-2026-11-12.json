@@ -1,0 +1,149 @@
+{
+  "reportDate": "2026-11-12",
+  "fetchedAt": "2026-11-17T02:11:25.200Z",
+  "jiaxing": {
+    "session": {
+      "stageId": 3884,
+      "date": "2026-11-11",
+      "rows": [
+        {
+          "kind": "榴莲（干尧）",
+          "origin": "越南",
+          "avgCnyPerKg": 34.3,
+          "volumeKg": 40000
+        },
+        {
+          "kind": "榴莲（金枕）",
+          "origin": "泰国",
+          "avgCnyPerKg": 70,
+          "volumeKg": 42900
+        },
+        {
+          "kind": "榴莲（金枕）",
+          "origin": "越南",
+          "avgCnyPerKg": 44.4,
+          "volumeKg": 681900
+        }
+      ]
+    },
+    "base": {
+      "stageId": 3880,
+      "date": "2026-11-08",
+      "rows": [
+        {
+          "kind": "榴莲（干尧）",
+          "origin": "越南",
+          "avgCnyPerKg": 33.3,
+          "volumeKg": 80000
+        },
+        {
+          "kind": "榴莲（金枕）",
+          "origin": "泰国",
+          "avgCnyPerKg": 72.2,
+          "volumeKg": 40200
+        },
+        {
+          "kind": "榴莲（金枕）",
+          "origin": "越南",
+          "avgCnyPerKg": 41.1,
+          "volumeKg": 831200
+        }
+      ]
+    }
+  },
+  "jiangnan": {
+    "session": {
+      "date": "2026-11-11",
+      "min": 30,
+      "avg": 40,
+      "max": 50
+    },
+    "base": {
+      "date": "2026-11-08",
+      "min": 28.89,
+      "avg": 38.89,
+      "max": 48.89
+    }
+  },
+  "chinaPrices": [
+    {
+      "marketCode": "jiaxing_zj",
+      "marketName": "Chợ Trái Cây Gia Hưng – Chiết Giang (嘉兴水果市场)",
+      "originCountry": "VN",
+      "variety": "monthong",
+      "grade": "mixed",
+      "rawQuoteText": "榴莲（金枕） 越南 均价 44,4 元/公斤 · 销量 681.900 公斤 (phiên 11/11)",
+      "priceCnyPerKgMin": 44.4,
+      "priceCnyPerKgAvg": 44.4,
+      "priceCnyPerKgMax": 44.4,
+      "change3dCnyPerKg": 3.3,
+      "qualityAndMovementNote": "Giá bình quân Monthong Việt Nam tăng từ 41,1 lên 44,4 NDT/kg (so với phiên 08/11); lượng bán 681,9 tấn/phiên (trước đó 831,2 tấn). Chợ công bố giá bình quân, không tách loại A/B."
+    },
+    {
+      "marketCode": "jiaxing_zj",
+      "marketName": "Chợ Trái Cây Gia Hưng – Chiết Giang (嘉兴水果市场)",
+      "originCountry": "VN",
+      "variety": "ri6",
+      "grade": "mixed",
+      "rawQuoteText": "榴莲（干尧） 越南 均价 34,3 元/公斤 · 销量 40.000 公斤 (phiên 11/11)",
+      "priceCnyPerKgMin": 34.3,
+      "priceCnyPerKgAvg": 34.3,
+      "priceCnyPerKgMax": 34.3,
+      "change3dCnyPerKg": 1,
+      "qualityAndMovementNote": "Giá bình quân Ri6 Việt Nam tăng từ 33,3 lên 34,3 NDT/kg (so với phiên 08/11); lượng bán 40 tấn/phiên (trước đó 80 tấn). Chợ công bố giá bình quân, không tách loại A/B."
+    },
+    {
+      "marketCode": "jiaxing_zj",
+      "marketName": "Chợ Trái Cây Gia Hưng – Chiết Giang (嘉兴水果市场)",
+      "originCountry": "TH",
+      "variety": "monthong",
+      "grade": "mixed",
+      "rawQuoteText": "榴莲（金枕） 泰国 均价 70 元/公斤 · 销量 42.900 公斤 (phiên 11/11)",
+      "priceCnyPerKgMin": 70,
+      "priceCnyPerKgAvg": 70,
+      "priceCnyPerKgMax": 70,
+      "change3dCnyPerKg": -2.2,
+      "qualityAndMovementNote": "Giá bình quân Monthong Thái Lan giảm từ 72,2 xuống 70 NDT/kg (so với phiên 08/11); lượng bán 42,9 tấn/phiên (trước đó 40,2 tấn). Chợ công bố giá bình quân, không tách loại A/B."
+    },
+    {
+      "marketCode": "jiangnan_gz",
+      "marketName": "Chợ Đầu Mối Giang Nam – Quảng Châu (广州江南果菜批发市场)",
+      "originCountry": "VN",
+      "variety": "monthong",
+      "grade": "mixed",
+      "rawQuoteText": "进口榴莲 泰国/越南 30 – 50 元/公斤 (均价 40) (phiên 11/11)",
+      "priceCnyPerKgMin": 30,
+      "priceCnyPerKgAvg": 40,
+      "priceCnyPerKgMax": 50,
+      "change3dCnyPerKg": 1.11,
+      "qualityAndMovementNote": "Chợ Giang Nam chỉ công bố một dòng gộp sầu riêng nhập khẩu Thái Lan/Việt Nam (không tách giống); bình quân 40 NDT/kg, so với 38,89 phiên 08/11."
+    }
+  ],
+  "chinaArrivalScore": 0.4,
+  "chinaArrivalSummary": "Tại chợ Gia Hưng (Chiết Giang) phiên 11/11, so với phiên 08/11: Monthong Việt Nam tăng từ 41,1 lên 44,4 NDT/kg và Ri6 tăng từ 33,3 lên 34,3 NDT/kg; lượng Monthong Việt về chợ 681,9 tấn/phiên (trước đó 831,2 tấn). Chợ Giang Nam (Quảng Châu) ghi nhận dòng sầu riêng nhập khẩu Thái/Việt bình quân 40 NDT/kg (30 – 50), so với 38,89 phiên 08/11.",
+  "thaiCompetitionScore": 0.35,
+  "thaiCompetitionSummary": "Monthong Thái Lan tại chợ Gia Hưng bình quân 70 NDT/kg, cao hơn hàng Việt 25,6 NDT/kg; lượng bán 42,9 tấn/phiên (phiên 08/11: 40,2 tấn).",
+  "citations": [
+    {
+      "sourceName": "Chỉ số Giá Trái Cây Gia Hưng (嘉兴水果指数) — Bảng giá hàng nhập khẩu",
+      "country": "CN",
+      "tier": 1,
+      "category": "china_wholesale",
+      "url": "http://jxzgsgzs.com/price.html",
+      "publishedDate": "2026-11-11",
+      "rawSnippet": "2026-11-11期 进口: 榴莲（金枕）越南 44.4 元/公斤 销量681900公斤; 榴莲（干尧）越南 34.3 元/公斤 销量40000公斤; 榴莲（金枕）泰国 70 元/公斤 销量42900公斤. (2026-11-08期: 榴莲（金枕）越南 41.1, 榴莲（干尧）越南 33.3, 榴莲（金枕）泰国 72.2)",
+      "summaryVi": "Chợ Gia Hưng phiên 11/11: Monthong Việt Nam bình quân 44,4 NDT/kg, Ri6 Việt Nam 34,3 NDT/kg, Monthong Thái Lan 70 NDT/kg."
+    },
+    {
+      "sourceName": "Chợ Đầu Mối Rau Quả Giang Nam – Quảng Châu — Giá hằng ngày (每日价格)",
+      "country": "CN",
+      "tier": 1,
+      "category": "china_wholesale",
+      "url": "https://www.jnmarket.net/fruitsvegetables/dailyprice/fruit",
+      "publishedDate": "2026-11-11",
+      "rawSnippet": "2026-11-11 进口榴莲 泰国/越南 最低 30 / 平均 40 / 最高 50 (纸箱). 2026-11-08: 28.89 / 38.89 / 48.89.",
+      "summaryVi": "Chợ Giang Nam công bố dòng gộp sầu riêng nhập khẩu Thái Lan/Việt Nam phiên 11/11: 30 – 50 NDT/kg, bình quân 40 NDT/kg (phiên 08/11: 38,89)."
+    }
+  ],
+  "warnings": []
+}

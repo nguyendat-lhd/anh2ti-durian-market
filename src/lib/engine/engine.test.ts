@@ -122,6 +122,99 @@ describe("Durian Quantitative Pricing & Forecast Engine", () => {
     }
   });
 
+  describe("china signal calibration against real wholesale prices", () => {
+    const districts = [
+      {
+        districtCode: "tg_cai_lay",
+        districtName: "Cai Lậy",
+        regionWeight: 1,
+        isActiveHarvestMonth: true,
+        rainPast3dMm: 20,
+        rainNext5dMm: 20,
+        heavyRainDaysNext5d: 0,
+        avgHumidityPct: 78,
+      },
+    ];
+    const base = {
+      reportDate: "2026-11-17",
+      grade: "A" as const,
+      currentWarehouseAvgVnd: 95000,
+      cnyVndRate: 3860,
+      borderStatusScore: 0,
+      chinaArrivalScore: 0,
+      thaiCompetitionScore: 0,
+      localSupplyCondition: null,
+      districtWeather: districts,
+    };
+
+    it("treats a large but usual netback gap as neutral instead of a reason to forecast a rise", () => {
+      // Giá TQ thật (~44 NDT/kg) cho Hòa vốn ~122k trong khi kho ~95k: chênh 27k là bình thường
+      const usualGap = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 122000,
+        netbackNormalGapVnd: 27000,
+        china3dChangeCnyPerKg: 0,
+      });
+      const noGap = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 95000,
+        netbackNormalGapVnd: 0,
+        china3dChangeCnyPerKg: 0,
+      });
+      const legacyAbsolute = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 122000,
+        china3dChangeCnyPerKg: 0,
+      });
+
+      expect(usualGap[0].baseVnd).toBe(noGap[0].baseVnd);
+      expect(legacyAbsolute[0].baseVnd).toBeGreaterThan(usualGap[0].baseVnd);
+    });
+
+    it("ignores the level signal when there is no history yet (null normal gap)", () => {
+      const withoutHistory = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 122000,
+        netbackNormalGapVnd: null,
+        china3dChangeCnyPerKg: 0,
+      });
+      const neutral = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 95000,
+        netbackNormalGapVnd: 0,
+        china3dChangeCnyPerKg: 0,
+      });
+      expect(withoutHistory[0].baseVnd).toBe(neutral[0].baseVnd);
+    });
+
+    it("passes the 3-day China trend through as a percentage of the domestic price", () => {
+      // −1,1 NDT trên nền 44 NDT ≈ −2,5% → ≈ −2.375đ áp lực trên giá kho 95k (thay vì −4.246đ nếu quy đổi nguyên NDT)
+      const pct = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 95000,
+        netbackNormalGapVnd: 0,
+        china3dChangeCnyPerKg: -1.1,
+        chinaAvgCnyPerKg: 42.9,
+      });
+      const raw = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 95000,
+        netbackNormalGapVnd: 0,
+        china3dChangeCnyPerKg: -1.1,
+      });
+      const flat = calculateRegionalForecastBands({
+        ...base,
+        fairValueWarehouseVnd: 95000,
+        netbackNormalGapVnd: 0,
+        china3dChangeCnyPerKg: 0,
+      });
+
+      expect(pct[1].baseVnd).toBeLessThan(flat[1].baseVnd);
+      expect(pct[1].baseVnd).toBeGreaterThan(raw[1].baseVnd);
+      expect(pct[1].drivers[0].rawSignalNote).toContain("-2.5%");
+    });
+  });
+
   it("evaluates historical forecast bands against actual realized prices accurately", () => {
     expect(evaluateForecastAgainstActual(90000, 94000, 98000, null)).toEqual({
       status: "pending",
