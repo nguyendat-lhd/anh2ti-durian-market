@@ -43,15 +43,15 @@ Website bản tin giá sầu riêng Việt Nam (Next.js 16 + SQLite/Drizzle, dep
 
 ## Quy trình làm việc (Spec-Driven)
 
-1. Mỗi tính năng có spec ở `docs/specs/NNN-slug/spec.md` (tạo bằng `/spec`).
+1. Mỗi tính năng có `docs/specs/NNN-slug/spec.md` và `acceptance.feature` (Gherkin tiếng Việt), tạo bằng `/spec`.
 2. Trước khi code: viết `plan.md` (file nào, interface, schema) và `tasks.md` trong cùng thư mục, chờ người duyệt.
-3. Viết test từ tiêu chí chấp nhận trước, rồi mới code.
+3. Test trước: mỗi kịch bản trong `acceptance.feature` có step definitions chạy bằng `@amiceli/vitest-cucumber` (file `*.feature.test.ts`). Chạy cho thấy đỏ, rồi mới code cho xanh. Không sửa `.feature` để test qua — nếu kịch bản sai thì hỏi người duyệt.
 4. **Chỉ làm đúng phạm vi spec.** Thấy việc khác cần làm thì ghi vào phần "Câu hỏi mở" của spec, không tự làm.
 5. Xong thì gọi subagent `spec-reviewer`, sửa theo review, rồi commit. Mỗi spec một nhánh `spec/NNN-slug`.
 
 ## Định nghĩa "xong"
 
-- Mọi tiêu chí chấp nhận trong spec đều có test, và `npm test` qua.
+- Mọi kịch bản `@ACn` trong `acceptance.feature` đều chạy và qua trong `npm test` (không kịch bản nào bị skip).
 - `npm run build` và `npm run lint` qua.
 - Không sửa file ngoài phạm vi spec; không đổi schema ngoài những gì spec/plan ghi.
 - `tasks.md` được tick đủ.

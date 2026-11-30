@@ -12,11 +12,12 @@ Số hoặc đường dẫn spec (ví dụ `docs/specs/003-consolidate`). Nếu 
 
 ## Các bước
 
-1. Đọc `CLAUDE.md`, `docs/06-prd.md`, và `spec.md`, `plan.md`, `tasks.md` của spec.
+1. Đọc `CLAUDE.md`, `docs/06-prd.md`, và `spec.md`, `acceptance.feature`, `plan.md`, `tasks.md` của spec.
 2. Xem thay đổi: `git diff main...HEAD --stat` rồi đọc từng file thay đổi.
 3. Chạy `npm test`, `npm run lint`, `npm run build`. Ghi kết quả.
 4. Kiểm theo checklist:
-   - **Tiêu chí chấp nhận:** mỗi AC có ít nhất một test kiểm đúng nó (chỉ ra file:dòng). AC nào thiếu test là lỗi.
+   - **Gherkin:** mọi kịch bản `@ACn` trong `acceptance.feature` có step definitions và chạy trong `npm test` (không skip, không bước rỗng). `.feature` không bị sửa so với bản đã duyệt (`git diff` trên file này phải trống, trừ khi có ghi chú duyệt).
+   - **Step definitions kiểm thật:** bước "Thì" phải có assert đúng giá trị trong kịch bản, không chỉ chạy qua.
    - **Phạm vi:** có file/tính năng nào ngoài spec bị sửa? Có làm phần "Ngoài phạm vi"?
    - **Luật bất biến (CLAUDE.md):** LLM có quyết định giá không; con số nào thiếu câu gốc/URL; có câu khuyến nghị mua/bán; hàm nghiệp vụ có gọi DB/HTTP/LLM; ngưỡng có bị hardcode thay vì `config/policy.yaml`; có đụng dữ liệu cá nhân.
    - **Thuật ngữ:** tên trong code/DB khớp bảng ngôn ngữ nghiệp vụ.

@@ -14,10 +14,13 @@
 
 ## 3. Tiêu chí chấp nhận
 
-Mỗi tiêu chí phải kiểm được bằng test tự động (ghi rõ nếu chỉ kiểm tay được).
+Viết bằng **Gherkin** trong `acceptance.feature` cùng thư mục (mẫu: `docs/specs/_template.feature`). Đó là nguồn sự thật để test; mỗi kịch bản có tag `@ACn` và một test chạy bằng `@amiceli/vitest-cucumber`.
 
-- **AC1** — Cho <bối cảnh / dữ liệu đầu vào cụ thể>, khi <hành động>, thì <kết quả đo được, có số cụ thể nếu có>.
-- **AC2** — …
+Ở đây chỉ để bảng tóm tắt:
+
+| Nhóm | Kịch bản |
+| --- | --- |
+| <nhóm> | @AC1, @AC2 |
 
 ## 4. Trường hợp lỗi và biên
 
