@@ -1,3 +1,4 @@
+import { spawnSync } from "child_process";
 import fs from "fs";
 import os from "os";
 import path from "path";
@@ -122,5 +123,17 @@ describe("resetReports", () => {
     );
     await resetReports({ client, stagingDir, confirm: true });
     expect(await count("price_observations")).toBe(1);
+  });
+
+  it("CLI có --confirm: thoát mã 0 và xoá thật", async () => {
+    const run = spawnSync(
+      path.join(process.cwd(), "node_modules", ".bin", "tsx"),
+      [path.join(process.cwd(), "scripts", "reset-reports.ts"), "--confirm"],
+      { cwd: path.dirname(dataDir), encoding: "utf-8", env: { ...process.env, DATABASE_URL: "" } }
+    );
+    expect(run.status, run.stderr).toBe(0);
+    expect(run.stdout).toContain("daily_reports: 2 dòng");
+    expect(await count("daily_reports")).toBe(0);
+    expect(fs.readdirSync(stagingDir).sort()).toEqual([".gitkeep", "notes.md"]);
   });
 });

@@ -12,5 +12,6 @@ export default defineConfig([
       "react-hooks/set-state-in-effect": "warn",
     },
   },
+  // social/: thư mục nháp chưa track trong git, không phải code của app.
   globalIgnores([".next/**", "out/**", "build/**", "next-env.d.ts", "social/**", "data/**"]),
 ]);

@@ -12,5 +12,5 @@
 - [x] T9 `verify-db.ts` thêm dòng observation (AC17)
 - [x] T9b Viết lại `acceptance.feature` theo spec đã duyệt (AC1–AC17), step definitions `src/db/price-observations.feature.test.ts` (`@amiceli/vitest-cucumber@5`, hợp với vitest 3)
 - [x] T10 `npm test`, `npm run lint`, `npm run build` qua; commit code (lint cần `eslint.config.mjs` — commit chore riêng)
-- [ ] T11 Chạy `db:init` + `db:reset-reports -- --confirm` trên DB thật; build; kiểm `/`, `/lich-su`, `intel:verify`; commit dữ liệu riêng
-- [ ] T12 `spec-reviewer` → sửa → tick hết tasks, cập nhật trạng thái spec
+- [x] T11 Chạy `db:init` + `db:reset-reports -- --confirm` trên DB thật (xoá 494 dòng, 19 file); build; `next start` → `/` và `/lich-su` trả 200 với thông báo "Chưa có dữ liệu"; `intel:verify` báo DB rỗng, mã 1; commit dữ liệu riêng (e3d3ef3)
+- [x] T12 `spec-reviewer` (đạt sau khi sửa) → sửa ranh giới số trong `assertPriceInQuote`, trim `province`, kiểm ngày có thật, test max không nguyên, test CLI `--confirm`, bỏ test AC2 trên bản sao DB thật, `verify-db` dùng `count()`; 3 câu hỏi còn lại ghi vào spec (Q10–Q12)

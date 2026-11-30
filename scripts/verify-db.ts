@@ -1,4 +1,4 @@
-import { desc, eq } from "drizzle-orm";
+import { count, desc, eq } from "drizzle-orm";
 import { getDb } from "../src/db";
 import {
   chinaMarketPrices,
@@ -50,7 +50,7 @@ async function main() {
       .from(citations)
       .where(eq(citations.reportDate, latest.reportDate)),
     db
-      .select()
+      .select({ n: count() })
       .from(priceObservations)
       .where(eq(priceObservations.reportDate, latest.reportDate)),
   ]);
@@ -64,7 +64,7 @@ async function main() {
   console.log(`   • Thời tiết cấp huyện (18 huyện + 2 chợ TQ): ${wtRows.length} dòng`);
   console.log(`   • Dự báo nguồn cung địa phương (Optional): ${spRows.length} dòng`);
   console.log(`   • Dẫn chứng nguồn gốc (Citations): ${citRows.length} nguồn`);
-  console.log(`   • Quan sát giá (price_observations): ${obsRows.length} dòng`);
+  console.log(`   • Quan sát giá (price_observations): ${obsRows[0]?.n ?? 0} dòng`);
 }
 
 main().catch((err) => {

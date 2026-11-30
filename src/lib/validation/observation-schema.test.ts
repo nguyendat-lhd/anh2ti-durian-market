@@ -35,6 +35,11 @@ describe("PriceObservationInputSchema", () => {
     expect(PriceObservationInputSchema.parse(noProvince).province).toBeNull();
   });
 
+  it("province được trim; chuỗi trắng thành null", () => {
+    expect(PriceObservationInputSchema.parse({ ...valid, province: " Lâm Đồng " }).province).toBe("Lâm Đồng");
+    expect(PriceObservationInputSchema.parse({ ...valid, province: "   " }).province).toBeNull();
+  });
+
   describe("AC4 — từ chối", () => {
     it("quoteText rỗng", () => rejects({ quoteText: "" }));
     it("quoteText chỉ có khoảng trắng", () => rejects({ quoteText: "   \n " }));
@@ -52,6 +57,8 @@ describe("PriceObservationInputSchema", () => {
     it("priceBasis lạ", () => rejects({ priceBasis: "retail" }));
     it("method lạ (backfill)", () => rejects({ method: "backfill" }));
     it("reportDate sai dạng", () => rejects({ reportDate: "01/12/2026" }));
+    it("reportDate không có thật", () => rejects({ reportDate: "2026-02-31" }));
+    it("priceMaxVnd không nguyên", () => rejects({ priceMinVnd: 86000, priceMaxVnd: 86000.5 }));
     it("thiếu priceBasis", () => {
       const noBasis: Partial<PriceObservationInput> = { ...valid };
       delete noBasis.priceBasis;
@@ -82,5 +89,19 @@ describe("assertPriceInQuote — AC5", () => {
     const r = assertPriceInQuote({ ...obs, priceMinVnd: 94000, priceMaxVnd: 98000 });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.reason).toContain("94.000");
+  });
+
+  it("giá là chuỗi con của số khác thì không tính (95000 → 5000)", () => {
+    expect(assertPriceInQuote({ ...obs, priceMinVnd: 5000, priceMaxVnd: 98000 }).ok).toBe(false);
+    expect(assertPriceInQuote({ ...obs, priceMinVnd: 95000, priceMaxVnd: 8000 }).ok).toBe(false);
+  });
+
+  it("số đứng riêng sát chữ hoặc dấu vẫn khớp", () => {
+    expect(
+      assertPriceInQuote({ ...obs, quoteText: "Thái A 86.000đ, giảm 1.000", priceMinVnd: 1000, priceMaxVnd: 1000 })
+    ).toEqual({ ok: true });
+    expect(
+      assertPriceInQuote({ ...obs, quoteText: "(86.000)", priceMinVnd: 86000, priceMaxVnd: 86000 })
+    ).toEqual({ ok: true });
   });
 });

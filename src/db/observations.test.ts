@@ -94,37 +94,6 @@ describe("AC1 — bảng price_observations", () => {
   });
 });
 
-describe("AC2 — DB thật giữ nguyên 9 bảng cũ", () => {
-  it("chạy createTables trên bản sao data/durian.sqlite", async () => {
-    const copy = path.join(tmpDir, "copy.sqlite");
-    fs.copyFileSync(path.join(process.cwd(), "data", "durian.sqlite"), copy);
-    const { client } = openDb(copy);
-    const oldTables = [
-      "growing_districts", "cost_parameters", "daily_reports", "china_market_prices",
-      "regional_prices_vn", "local_supply_outlooks", "district_weather_daily",
-      "price_forecasts", "citations",
-    ];
-    const snapshot = async () =>
-      Promise.all(
-        oldTables.map(async (t) => ({
-          t,
-          n: await countRows(client, t),
-          cols: (await client.execute(`PRAGMA table_info(${t})`)).rows.map((r) => String(r.name)),
-        }))
-      );
-
-    const before = await snapshot();
-    await createTables(client);
-    const after = await snapshot();
-
-    expect(after).toEqual(before);
-    const tables = (
-      await client.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='price_observations'")
-    ).rows;
-    expect(tables).toHaveLength(1);
-  });
-});
-
 describe("ghi và đọc observation", () => {
   let client: Client;
   let db: Db;

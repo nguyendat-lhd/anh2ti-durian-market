@@ -1,6 +1,6 @@
 # Spec 001 — Bảng `price_observations` và xoá dữ liệu cũ để làm lại từ đầu
 
-- **Trạng thái:** Đã duyệt (30/11/2026)
+- **Trạng thái:** Xong (01/12/2026) — còn 3 câu hỏi mở bên dưới, không chặn spec này
 - **PRD liên quan:** `docs/06-prd.md` mục 3 (nguồn, họ nguồn), mục 8 (bảng mới `price_observations`), mục 9 (dòng 1); luật 2 trong `CLAUDE.md`.
 - **Phụ thuộc:** không. Các spec sau sẽ dùng bảng này: script ghi observation + `fetcher.ts` (002), agent đọc báo (003), `consolidate` (004), nhãn tin cậy trên web (005), `daily.ts` (006).
 
@@ -152,3 +152,10 @@ source_families:
 - [x] **Q9 — Thời tiết, tỷ giá, chợ Trung Quốc 12–17/11:** xoá hết, kể cả `china_market_prices` và `district_weather_daily` (như AC13). Dự báo bắt đầu lại với lịch sử rỗng.
 
 Không còn câu hỏi mở.
+
+Mở sau review (01/12/2026), cần người duyệt quyết:
+
+- [ ] **Q10 — Kiểm "số có trong câu gốc" ở đâu?** `insertObservations` hiện không gọi `assertPriceInQuote`; spec chỉ yêu cầu hàm kiểm. Đề xuất: gọi luôn trong `insertObservations` (một chỗ chặn duy nhất cho luật 2), làm ở spec 002/003 khi có nguồn ghi thật. Hoặc để bên trích (002/003) tự kiểm trước khi ghi.
+- [ ] **Q11 — Khoá lỗi ranh giới số trong `.feature`?** Đã sửa `assertPriceInQuote` để "5.000" không khớp bên trong "95.000" và thêm test thường. Có thêm 2 dòng (5000–98000, 95000–8000 → bị từ chối) vào Khung kịch bản AC5 của `acceptance.feature` không?
+- [ ] **Q12 — `VACUUM` sau khi reset?** `DELETE` không thu nhỏ file: `data/durian.sqlite` vẫn còn các trang trống chứa dữ liệu cũ (file 684 KB). Có thêm `VACUUM` vào cuối `reset-reports` (và chạy lại một lần) không?
+
