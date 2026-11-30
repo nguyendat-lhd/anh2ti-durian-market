@@ -14,7 +14,8 @@
     "intel:china": "NODE_EXTRA_CA_CERTS=scripts/certs/sectigo-dv-r36.pem tsx scripts/fetch-china-markets.ts",
     "intel:vn": "tsx scripts/fetch-vn-prices.ts",
     "intel:ingest": "tsx scripts/ingest-daily-report.ts",
-    "intel:verify": "tsx scripts/verify-db.ts"
+    "intel:verify": "tsx scripts/verify-db.ts",
+    "db:reset-reports": "tsx scripts/reset-reports.ts"
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
@@ -24,6 +25,7 @@
     "next": "16.2.9",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "yaml": "^2.9.1",
     "zod": "^3.25.0"
   },
   "devDependencies": {

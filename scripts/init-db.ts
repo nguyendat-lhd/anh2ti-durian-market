@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import type { Client } from "@libsql/client";
 import { getDb, getLibsqlClient } from "../src/db";
 import {
   DEFAULT_COST_PARAMETERS,
@@ -13,8 +14,12 @@ export async function initializeDatabaseSchemaAndSeed() {
     fs.mkdirSync(dataDir, { recursive: true });
   }
 
-  const client = getLibsqlClient();
+  await createTables(getLibsqlClient());
+  await seedReferenceTables();
+}
 
+/** Tạo mọi bảng và index nếu chưa có. Không đụng dữ liệu sẵn có. */
+export async function createTables(client: Client) {
   await client.executeMultiple(`
     CREATE TABLE IF NOT EXISTS growing_districts (
       code TEXT PRIMARY KEY,
@@ -158,8 +163,34 @@ export async function initializeDatabaseSchemaAndSeed() {
       summary_vi TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_citations_date ON citations(report_date);
-  `);
 
+    CREATE TABLE IF NOT EXISTS price_observations (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      report_date TEXT NOT NULL,
+      source TEXT NOT NULL,
+      source_family TEXT NOT NULL,
+      region TEXT NOT NULL,
+      province TEXT,
+      variety TEXT NOT NULL,
+      grade TEXT NOT NULL,
+      price_basis TEXT NOT NULL,
+      price_min_vnd INTEGER NOT NULL,
+      price_max_vnd INTEGER NOT NULL,
+      quote_text TEXT NOT NULL,
+      source_url TEXT NOT NULL,
+      method TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending',
+      reject_reason TEXT,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_observations_date ON price_observations(report_date);
+    CREATE UNIQUE INDEX IF NOT EXISTS uq_observations_cell ON price_observations(
+      report_date, source, region, COALESCE(province, ''), variety, grade, price_basis, method
+    );
+  `);
+}
+
+async function seedReferenceTables() {
   const db = getDb();
   const nowIso = new Date().toISOString();
 
@@ -217,7 +248,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   initializeDatabaseSchemaAndSeed()
     .then(() => {
       console.log(
-        "✅ Đã khởi tạo SQLite (9 bảng) và nạp danh mục 18 huyện trồng + 2 chợ TQ + cấu hình chi phí 3 vùng."
+        "✅ Đã khởi tạo SQLite (10 bảng) và nạp danh mục 18 huyện trồng + 2 chợ TQ + cấu hình chi phí 3 vùng."
       );
       process.exit(0);
     })

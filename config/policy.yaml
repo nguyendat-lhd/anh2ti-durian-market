@@ -1,0 +1,8 @@
+# Ngưỡng và tham số nghiệp vụ (CLAUDE.md luật 6). Spec 004 sẽ thêm ngưỡng cho consolidate.
+
+# Họ nguồn: các nguồn dùng chung một bộ số chỉ được tính là một phiếu.
+# Chỉ nguồn khai báo ở đây mới được ghi vào price_observations (PRD mục 3).
+source_families:
+  banggianongsan: [banggianongsan, giasaurieng_biz, thuongtruong]
+  doanhnghiephoinhap: [doanhnghiephoinhap]
+  nongnghiep_vn: [nongnghiep_vn]

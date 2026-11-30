@@ -7,6 +7,7 @@ import {
   districtWeatherDaily,
   localSupplyOutlooks,
   priceForecasts,
+  priceObservations,
   regionalPricesVn,
 } from "../src/db/schema";
 
@@ -23,7 +24,7 @@ async function main() {
   }
 
   const latest = reports[0];
-  const [cnRows, vnRows, fcRows, wtRows, spRows, citRows] = await Promise.all([
+  const [cnRows, vnRows, fcRows, wtRows, spRows, citRows, obsRows] = await Promise.all([
     db
       .select()
       .from(chinaMarketPrices)
@@ -48,6 +49,10 @@ async function main() {
       .select()
       .from(citations)
       .where(eq(citations.reportDate, latest.reportDate)),
+    db
+      .select()
+      .from(priceObservations)
+      .where(eq(priceObservations.reportDate, latest.reportDate)),
   ]);
 
   console.log(`📊 KIỂM TRA BẢN TIN MỚI NHẤT TRONG SQLITE (${latest.reportDate})`);
@@ -59,6 +64,7 @@ async function main() {
   console.log(`   • Thời tiết cấp huyện (18 huyện + 2 chợ TQ): ${wtRows.length} dòng`);
   console.log(`   • Dự báo nguồn cung địa phương (Optional): ${spRows.length} dòng`);
   console.log(`   • Dẫn chứng nguồn gốc (Citations): ${citRows.length} nguồn`);
+  console.log(`   • Quan sát giá (price_observations): ${obsRows.length} dòng`);
 }
 
 main().catch((err) => {

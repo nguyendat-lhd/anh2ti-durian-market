@@ -195,3 +195,30 @@ export const alertSubscriptions = sqliteTable("alert_subscriptions", {
 });
 
 
+
+/**
+ * 12. Quan sát giá: mỗi con số thu được từ một nguồn là một dòng, kèm câu gốc và URL.
+ * Bất biến sau khi ghi — chỉ `status` / `reject_reason` được đổi (src/db/observations.ts).
+ * Unique index biểu thức (COALESCE(province,'')) khai báo bằng SQL thô trong scripts/init-db.ts.
+ */
+export const priceObservations = sqliteTable("price_observations", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  reportDate: text("report_date").notNull(), // YYYY-MM-DD, giờ VN
+  source: text("source").notNull(),
+  sourceFamily: text("source_family").notNull(),
+  region: text("region").notNull(), // 'mien_tay' | 'mien_dong' | 'tay_nguyen'
+  province: text("province"),
+  variety: text("variety").notNull(), // 'monthong' | 'ri6'
+  grade: text("grade").notNull(), // 'A' | 'B' | 'C_kem'
+  priceBasis: text("price_basis").notNull(), // 'warehouse' | 'farmgate'
+  priceMinVnd: integer("price_min_vnd").notNull(),
+  priceMaxVnd: integer("price_max_vnd").notNull(),
+  quoteText: text("quote_text").notNull(),
+  sourceUrl: text("source_url").notNull(),
+  method: text("method").notNull(), // 'script' | 'agent' | 'agent_fallback'
+  status: text("status").notNull().default("pending"), // 'pending' | 'used' | 'rejected'
+  rejectReason: text("reject_reason"),
+  createdAt: text("created_at").notNull(),
+});
+
+export type PriceObservation = typeof priceObservations.$inferSelect;
