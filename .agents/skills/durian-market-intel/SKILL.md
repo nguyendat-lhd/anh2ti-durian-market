@@ -74,5 +74,5 @@ npm run intel:verify
 npm run build
 ```
 - Lệnh `intel:ingest` tự động giữ nguyên lịch sử các ngày cũ trong `data/durian.sqlite` (chỉ ghi đè nếu chạy lại trùng `reportDate`), nhờ đó trang `/lich-su`, các URL lưu trữ `/lich-su/YYYY-MM-DD` và bảng **Đối Chiếu Khung Dự Báo Cũ vs. Giá Thực Tế** tự động cập nhật khi các kỳ `+3`, `+5`, `+7` ngày đến hạn.
-- Sau khi kiểm tra nhanh trên `http://localhost:3005` và `http://localhost:3005/lich-su`, commit `data/durian.sqlite` + `data/staging/` rồi `git push` — Vercel đã nối với GitHub nên tự build. Hằng ngày việc này do workflow `.github/workflows/daily-durian-intel.yml` chạy tự động lúc 8:47 sáng (prompt: `.agents/ci/daily-prompt.md`).
+- Sau khi kiểm tra nhanh trên `http://localhost:3005` và `http://localhost:3005/lich-su`, commit `data/durian.sqlite` + `data/staging/` rồi `git push` — Vercel đã nối với GitHub nên tự build. Quy trình tay này sẽ được thay bằng hệ hub & spoke tự động (xem PRD Market Intelligence).
 - Lưu ý `intel:fundamentals` luôn lấy thời tiết tính từ **thời điểm chạy**, không theo ngày truyền vào — chạy bù ngày cũ sẽ ra thời tiết của hôm nay.
