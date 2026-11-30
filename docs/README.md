@@ -18,6 +18,8 @@ Bộ tài liệu này tổng hợp toàn bộ kết quả **nghiên cứu thị 
 | **03** | [03-data-sources-and-collection-strategy.md](./03-data-sources-and-collection-strategy.md) | **Chiến lược Thu thập Dữ liệu 5 Tầng:** Danh mục nguồn dữ liệu cụ thể, **lưới theo dõi thời tiết cấp huyện (18 huyện có sản lượng sầu riêng lớn nhất)**, **tham số dự báo sản lượng cung ứng địa phương (`Optional`)**, quy tắc chống thao túng giá và chuẩn lưu trữ bằng chứng (`Citation Schema`). |
 | **04** | [04-forecasting-methodology-and-architecture.md](./04-forecasting-methodology-and-architecture.md) | **Phương pháp Dự báo & Kiến trúc Triển khai:** Mô hình dự báo khung giá 3–7 ngày (tích hợp độ trễ TQ, cửa khẩu, đối thủ, thời tiết 18 huyện & độ khan hiếm nguồn cung địa phương), nguyên tắc trung lập không khuyến nghị mua/bán, và kiến trúc **Local Antigravity Skill + Vercel + SQLite**. |
 | **05** | [05-design-system-and-ui-spec.md](./05-design-system-and-ui-spec.md) | **Quy chuẩn UI & Design System (`anh2ti.com`):** Đồng bộ toàn bộ bảng màu thương hiệu (`#2B4A21`, `#DEAA21`, `#F2F4DE`, `#1C2915`, `#9F2038`), font `Roboto`, cấu trúc `Header`/`Footer`, `Filter Pills`, `Cards` và khung bố cục trang chủ từ mã nguồn `anh2ti-portal`. |
+| **06** | [06-prd.md](./06-prd.md) | **PRD gọn (bản dùng để code):** một workflow mỗi sáng 8:45 gồm 4 bước thu thập → tính → kiểm → đăng; 1 agent đọc báo kiêm dự phòng khi parser hỏng; quy tắc hợp nhất giá, nhãn tin cậy và xử lý lỗi thu thập. |
+| **07** | [07-prd-ban-mo-rong.md](./07-prd-ban-mo-rong.md) | **PRD mở rộng (tham khảo sau):** thiết kế đầy đủ theo DDD và hub & spoke, 9 agent và các worker, điểm tin cậy chi tiết, lộ trình nhiều giai đoạn. Chỉ dùng khi cần mở rộng. |
 
 ---
 
@@ -26,4 +28,4 @@ Bộ tài liệu này tổng hợp toàn bộ kết quả **nghiên cứu thị 
 - **Giống sầu riêng chủ lực:** **Monthong (Sầu Thái / Dona - `金枕`)** và **Ri6 (`干尧`)**, tách theo phẩm cấp **Loại A**, **Loại B** và **Hàng xô / Kem**.
 - **Tham số mở rộng (`Optional`):** Dự báo/ước tính sản lượng cung ứng tại từng địa phương để phản ánh tác động khan hiếm hoặc rộ hàng lên khung giá.
 - **Tần suất xuất bản:** **1 lần/ngày** (khung giờ sáng sau khi chợ đầu mối Trung Quốc mở cont và các kho lớn tại Việt Nam niêm yết giá thu mua).
-- **Hạ tầng khởi điểm:** Chạy tổng hợp kiểm duyệt bằng **Antigravity Skill dưới máy local**, lưu trữ vào **SQLite (`@libsql/client` + Drizzle ORM)** và xuất bản lên **Vercel** (sẵn sàng nâng cấp lên Cloud SQLite / Turso khi mở rộng).
+- **Hạ tầng khởi điểm:** (Đã thay bằng workflow tự động trên GitHub Actions, xem [06-prd.md](./06-prd.md).) Trước đây chạy tổng hợp kiểm duyệt bằng **Antigravity Skill dưới máy local**, lưu trữ vào **SQLite (`@libsql/client` + Drizzle ORM)** và xuất bản lên **Vercel** (sẵn sàng nâng cấp lên Cloud SQLite / Turso khi mở rộng).
