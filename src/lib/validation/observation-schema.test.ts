@@ -30,7 +30,8 @@ describe("PriceObservationInputSchema", () => {
 
   it("AC3 — province có thể null hoặc bỏ trống", () => {
     expect(PriceObservationInputSchema.parse({ ...valid, province: null }).province).toBeNull();
-    const { province: _p, ...noProvince } = valid;
+    const noProvince: Partial<PriceObservationInput> = { ...valid };
+    delete noProvince.province;
     expect(PriceObservationInputSchema.parse(noProvince).province).toBeNull();
   });
 
@@ -52,7 +53,8 @@ describe("PriceObservationInputSchema", () => {
     it("method lạ (backfill)", () => rejects({ method: "backfill" }));
     it("reportDate sai dạng", () => rejects({ reportDate: "01/12/2026" }));
     it("thiếu priceBasis", () => {
-      const { priceBasis: _b, ...noBasis } = valid;
+      const noBasis: Partial<PriceObservationInput> = { ...valid };
+      delete noBasis.priceBasis;
       expect(PriceObservationInputSchema.safeParse(noBasis).success).toBe(false);
     });
   });

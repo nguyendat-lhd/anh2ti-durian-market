@@ -18,6 +18,8 @@ Có một chỗ lưu **từng con số giá** thu được từ từng nguồn (
 
 ## 3. Tiêu chí chấp nhận
 
+Nguồn sự thật để test là `acceptance.feature` cùng thư mục (Gherkin tiếng Việt, viết lại 01/12/2026 cho khớp bản spec đã duyệt; step definitions ở `src/db/price-observations.feature.test.ts`). Phần dưới giữ nguyên văn bản đã duyệt để đối chiếu.
+
 ### Bảng và schema
 
 - **AC1** — Cho DB trống, khi chạy `npm run db:init`, thì DB có bảng `price_observations` với đúng các cột ở mục 5, có index trên `report_date` và ràng buộc unique ở mục 5. Chạy `db:init` lần 2 trên DB đã có observation thì không lỗi và số dòng trước = sau.
