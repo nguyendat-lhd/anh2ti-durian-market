@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giá sầu riêng hôm nay — Anh 2 Tí</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --bg:#fbfaf6; --card:#fff; --ink:#1f2a1c; --muted:#6b7363; --line:#e6e3d8; --accent:#5a7d1a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px; margin-bottom:16px; }
+  .summary { font-size: 1.05rem; line-height: 1.5; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  select { padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; font-size:.95rem; }
+  table { width:100%; border-collapse: collapse; font-size:.95rem; }
+  th, td { text-align:left; padding:8px 6px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:.85rem; }
+  td.num { text-align:right; font-variant-numeric: tabular-nums; white-space:nowrap; font-weight:600; }
+  a { color: var(--accent); }
+  .empty { color:var(--muted); padding: 12px 0; }
+  .tablewrap { overflow-x:auto; }
+  footer { color:var(--muted); font-size:.85rem; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Giá sầu riêng hôm nay</h1>
+  <p class="sub" id="updated">Đang tải…</p>
+
+  <div class="card summary" id="summary"></div>
+
+  <div class="card">
+    <h2 style="font-size:1.1rem;margin:0 0 12px">Diễn biến giá trung bình (đ/kg)</h2>
+    <canvas id="chart" height="110"></canvas>
+  </div>
+
+  <div class="card">
+    <div class="filters">
+      <select id="fRegion"><option value="">Tất cả khu vực</option></select>
+      <select id="fVariety"><option value="">Tất cả giống</option></select>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Giống</th><th>Loại</th><th>Khu vực</th><th>Tỉnh</th><th style="text-align:right">Giá (đ/kg)</th><th>Nguồn</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>Dữ liệu do AI agent tổng hợp tự động mỗi sáng từ báo và trang giá nông sản. Giá tham khảo tại vườn, có thể khác giá thực tế — kiểm tra nguồn trước khi giao dịch.</footer>
+</main>
+
+<script>
+const fmt = n => n.toLocaleString("vi-VN");
+const price = it => it.price_min === it.price_max ? fmt(it.price_min) : `${fmt(it.price_min)} – ${fmt(it.price_max)}`;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+async function load(path) {
+  const r = await fetch(path + "?t=" + Date.now());
+  return r.ok ? r.json() : null;
+}
+
+(async () => {
+  const [latest, history] = await Promise.all([load("/data/latest.json"), load("/data/history.json")]);
+
+  document.getElementById("updated").textContent = latest?.date
+    ? `Cập nhật ngày ${latest.date.split("-").reverse().join("/")}`
+    : "Chưa có dữ liệu";
+  document.getElementById("summary").textContent = latest?.summary || "";
+
+  // Bảng giá + bộ lọc
+  const items = latest?.items || [];
+  const fill = (id, vals) => [...new Set(vals)].filter(Boolean).sort()
+    .forEach(v => document.getElementById(id).insertAdjacentHTML("beforeend", `<option>${esc(v)}</option>`));
+  fill("fRegion", items.map(i => i.region));
+  fill("fVariety", items.map(i => i.variety));
+
+  function render() {
+    const r = document.getElementById("fRegion").value, v = document.getElementById("fVariety").value;
+    const rows = items.filter(i => (!r || i.region === r) && (!v || i.variety === v))
+      .sort((a, b) => a.variety.localeCompare(b.variety) || (a.grade||"").localeCompare(b.grade||""));
+    document.getElementById("rows").innerHTML = rows.length ? rows.map(i => `
+      <tr><td>${esc(i.variety)}</td><td>${esc(i.grade)}</td><td>${esc(i.region)}</td><td>${esc(i.province)}</td>
+      <td class="num">${price(i)}</td>
+      <td>${i.source_url ? `<a href="${esc(i.source_url)}" target="_blank" rel="noopener">${esc(i.source_name || "Nguồn")}</a>` : esc(i.source_name)}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="empty">Chưa có dữ liệu.</td></tr>`;
+  }
+  document.getElementById("fRegion").onchange = render;
+  document.getElementById("fVariety").onchange = render;
+  render();
+
+  // Biểu đồ: giá trung bình theo giống, mỗi ngày
+  const hist = history || [];
+  const varieties = [...new Set(hist.flatMap(d => d.items.map(i => i.variety)))];
+  const colors = ["#5a7d1a", "#c98a12", "#2f6f9f", "#a64b3a", "#7a5aa6"];
+  new Chart(document.getElementById("chart"), {
+    type: "line",
+    data: {
+      labels: hist.map(d => d.date.slice(5).split("-").reverse().join("/")),
+      datasets: varieties.map((v, k) => ({
+        label: v, borderColor: colors[k % colors.length], backgroundColor: colors[k % colors.length],
+        tension: .25, spanGaps: true, pointRadius: 2,
+        data: hist.map(d => {
+          const xs = d.items.filter(i => i.variety === v).map(i => (i.price_min + i.price_max) / 2);
+          return xs.length ? Math.round(xs.reduce((a, b) => a + b, 0) / xs.length) : null;
+        }),
+      })),
+    },
+    options: { plugins: { legend: { position: "bottom" } }, scales: { y: { ticks: { callback: v => fmt(v) } } } },
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+name: Daily durian prices
+
+on:
+  schedule:
+    - cron: "37 0 * * *" # 00:37 UTC = 7:37 sáng giờ VN (GitHub hay trễ vài phút, xong trước 8h)
+  workflow_dispatch: # nút "Run workflow" để chạy tay
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-durian
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run durian price agent
+        run: node scripts/fetch-prices.mjs
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+
+      - name: Commit & push
+        run: |
+          # Commit bằng tài khoản GitHub của bạn để Vercel chắc chắn chấp nhận deploy
+          git config user.name "${{ github.actor }}"
+          git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
+          git add public/data agent-logs
+          if git diff --cached --quiet; then
+            echo "Không có thay đổi"
+          else
+            git commit -m "data: giá sầu riêng $(TZ=Asia/Ho_Chi_Minh date +%F)"
+            git push
+          fi

@@ -1,0 +1,12 @@
+{
+  "name": "anh2ti-durian-market",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node scripts/fetch-prices.mjs",
+    "build": "echo 'static site - nothing to build'"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0"
+  }
+}
