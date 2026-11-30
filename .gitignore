@@ -51,3 +51,6 @@ data/private/
 
 
 agent-output.txt
+
+# claude code local settings
+.claude/settings.local.json
