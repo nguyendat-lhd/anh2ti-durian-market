@@ -76,6 +76,8 @@ Tính năng: Lưu từng con số giá kèm câu gốc và dọn dữ liệu b�
       | 95000 | 98000 | ok                                |
       | 95000 | 99000 | giá 99.000 không có trong câu gốc |
       | 94000 | 98000 | giá 94.000 không có trong câu gốc |
+      | 5000  | 98000 | giá 5.000 không có trong câu gốc  |
+      | 95000 | 8000  | giá 8.000 không có trong câu gốc  |
 
   # ---------- Họ nguồn ----------
 
@@ -217,6 +219,14 @@ Tính năng: Lưu từng con số giá kèm câu gốc và dọn dữ liệu b�
     Khi chạy resetReports có xác nhận
     Và chạy resetReports có xác nhận
     Thì lần chạy sau báo 0 dòng ở mọi bảng và 0 file staging
+
+  @AC15c
+  Kịch bản: Xoá xong thì nén file DB (VACUUM)
+    Cho một DB có dữ liệu ở 7 bảng bản tin, 2 dòng growing_districts và 1 dòng cost_parameters
+    Và thêm 2000 dòng citations
+    Khi chạy resetReports có xác nhận
+    Thì file DB nhỏ hơn trước khi xoá
+    Và DB không còn trang trống (freelist_count = 0)
 
   @AC16
   Kịch bản: Trang chủ và lịch sử không lỗi khi DB rỗng

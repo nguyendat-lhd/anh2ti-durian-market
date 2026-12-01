@@ -14,3 +14,5 @@
 - [x] T10 `npm test`, `npm run lint`, `npm run build` qua; commit code (lint cần `eslint.config.mjs` — commit chore riêng)
 - [x] T11 Chạy `db:init` + `db:reset-reports -- --confirm` trên DB thật (xoá 494 dòng, 19 file); build; `next start` → `/` và `/lich-su` trả 200 với thông báo "Chưa có dữ liệu"; `intel:verify` báo DB rỗng, mã 1; commit dữ liệu riêng (e3d3ef3)
 - [x] T12 `spec-reviewer` (đạt sau khi sửa) → sửa ranh giới số trong `assertPriceInQuote`, trim `province`, kiểm ngày có thật, test max không nguyên, test CLI `--confirm`, bỏ test AC2 trên bản sao DB thật, `verify-db` dùng `count()`; 3 câu hỏi còn lại ghi vào spec (Q10–Q12)
+- [x] T13 Trả lời Q10–Q12: Q10 ghi sang spec 002; thêm 2 dòng ranh giới số vào AC5 (Q11); thêm AC15c + `VACUUM` trong `reset-reports` (Q12), test đỏ → xanh
+- [ ] T14 Chạy `db:reset-reports -- --confirm` trên DB thật để VACUUM; commit dữ liệu riêng

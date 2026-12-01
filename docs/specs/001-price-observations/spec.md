@@ -57,6 +57,7 @@ Nguồn sự thật để test là `acceptance.feature` cùng thư mục (Gherki
 - **AC13** — Cho DB hiện tại (dữ liệu 12–17/11), khi chạy `npm run db:reset-reports -- --confirm`, thì các bảng `daily_reports`, `china_market_prices`, `regional_prices_vn`, `local_supply_outlooks`, `district_weather_daily`, `price_forecasts`, `citations` còn 0 dòng; `growing_districts` (20 dòng) và `cost_parameters` (3 dòng) giữ nguyên số dòng và nội dung.
 - **AC14** — Chạy `npm run db:reset-reports` **không** có `--confirm` thì script chỉ in số dòng sẽ xoá của từng bảng, thoát mã 1, DB không đổi.
 - **AC15** — Khi chạy `db:reset-reports -- --confirm`, thì các file `data/staging/report-*.json`, `china-*.json`, `fundamentals-*.json`, `vn-prices-*.json` bị xoá; thư mục `data/staging/` vẫn còn (có `.gitkeep`). Script không đụng `data/private/` và `data/community-private.sqlite*`.
+- **AC15c** (thêm 01/12/2026 theo Q12) — Khi chạy `db:reset-reports -- --confirm`, sau khi xoá thì chạy `VACUUM`: file DB nhỏ hơn trước khi xoá và `PRAGMA freelist_count` = 0 (không còn trang trống chứa dữ liệu cũ).
 - **AC16** — Sau khi reset, `npm run build` qua; trang `/` hiện "Chưa có dữ liệu bản tin" (nhánh `!data` đã có trong `src/app/page.tsx`); trang `/lich-su` render không lỗi với DB rỗng. (Test: gọi `getLatestMarketDashboardData()` và `getMarketHistoryData()` trên DB rỗng không ném lỗi; trang kiểm tay.)
 - **AC17** — Sau khi reset, `npm run intel:verify` in "Chưa có bản tin nào" và thoát mã 1 (giữ hành vi hiện tại); khi có bản tin thì in thêm dòng "Quan sát giá (price_observations): N dòng" cho ngày mới nhất.
 
@@ -155,7 +156,10 @@ Không còn câu hỏi mở.
 
 Mở sau review (01/12/2026), cần người duyệt quyết:
 
-- [ ] **Q10 — Kiểm "số có trong câu gốc" ở đâu?** `insertObservations` hiện không gọi `assertPriceInQuote`; spec chỉ yêu cầu hàm kiểm. Đề xuất: gọi luôn trong `insertObservations` (một chỗ chặn duy nhất cho luật 2), làm ở spec 002/003 khi có nguồn ghi thật. Hoặc để bên trích (002/003) tự kiểm trước khi ghi.
-- [ ] **Q11 — Khoá lỗi ranh giới số trong `.feature`?** Đã sửa `assertPriceInQuote` để "5.000" không khớp bên trong "95.000" và thêm test thường. Có thêm 2 dòng (5000–98000, 95000–8000 → bị từ chối) vào Khung kịch bản AC5 của `acceptance.feature` không?
-- [ ] **Q12 — `VACUUM` sau khi reset?** `DELETE` không thu nhỏ file: `data/durian.sqlite` vẫn còn các trang trống chứa dữ liệu cũ (file 684 KB). Có thêm `VACUUM` vào cuối `reset-reports` (và chạy lại một lần) không?
+- [x] **Q10 — Kiểm "số có trong câu gốc" ở đâu?** `insertObservations` hiện không gọi `assertPriceInQuote`; spec chỉ yêu cầu hàm kiểm. Đề xuất: gọi luôn trong `insertObservations` (một chỗ chặn duy nhất cho luật 2), làm ở spec 002/003 khi có nguồn ghi thật. Hoặc để bên trích (002/003) tự kiểm trước khi ghi.
+  - **Trả lời (01/12/2026):** đồng ý đề xuất. `insertObservations` sẽ gọi `assertPriceInQuote` và từ chối dòng sai. Phần này làm ở spec 002, không sửa trong spec 001.
+- [x] **Q11 — Khoá lỗi ranh giới số trong `.feature`?** Đã sửa `assertPriceInQuote` để "5.000" không khớp bên trong "95.000" và thêm test thường. Có thêm 2 dòng (5000–98000, 95000–8000 → bị từ chối) vào Khung kịch bản AC5 của `acceptance.feature` không?
+  - **Trả lời (01/12/2026):** có. Đã thêm 2 dòng vào AC5; test qua.
+- [x] **Q12 — `VACUUM` sau khi reset?** `DELETE` không thu nhỏ file: `data/durian.sqlite` vẫn còn các trang trống chứa dữ liệu cũ (file 684 KB). Có thêm `VACUUM` vào cuối `reset-reports` (và chạy lại một lần) không?
+  - **Trả lời (01/12/2026):** có. Thêm `VACUUM` sau bước xoá khi có `--confirm` (AC15c), rồi chạy lại một lần trên DB thật.
 

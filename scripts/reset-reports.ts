@@ -4,7 +4,7 @@
  * Không đụng data/private/ và data/community-private.sqlite*.
  *
  *   npm run db:reset-reports               # chỉ in số dòng sẽ xoá, thoát mã 1
- *   npm run db:reset-reports -- --confirm  # xoá thật
+ *   npm run db:reset-reports -- --confirm  # xoá thật, rồi VACUUM để nén file DB
  */
 import fs from "fs";
 import path from "path";
@@ -55,6 +55,8 @@ export async function resetReports(opts: {
     REPORT_TABLES.map((table) => `DELETE FROM ${table}`),
     "write"
   );
+  // DELETE không thu nhỏ file và để lại dữ liệu cũ trong trang trống; VACUUM chép lại DB cho gọn (Q12).
+  await client.execute("VACUUM");
 
   fs.mkdirSync(stagingDir, { recursive: true });
   for (const f of stagingFiles) fs.unlinkSync(path.join(stagingDir, f));

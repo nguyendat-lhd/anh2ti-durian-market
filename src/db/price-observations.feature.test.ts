@@ -714,6 +714,36 @@ describeFeature(feature, ({ Scenario, ScenarioOutline }) => {
     });
   });
 
+  Scenario("Xoá xong thì nén file DB (VACUUM)", ({ Given, When, Then, And }) => {
+    let env: Env;
+    let sizeBefore: number;
+    const dbFile = () => path.join(env.dataDir, "durian.sqlite");
+    Given(FIXTURE_STEP, async () => {
+      env = await fixtureEnv();
+    });
+    And("thêm 2000 dòng citations", async () => {
+      const filler = "x".repeat(200);
+      await env.client.batch(
+        Array.from({ length: 2000 }, (_, i) => ({
+          sql: "INSERT INTO citations (report_date,source_name,country,tier,category,url,published_date,raw_snippet,summary_vi) VALUES ('2026-11-12',?,'VN',2,'vn_warehouse','https://a.vn','2026-11-12',?,?)",
+          args: [`s${i}`, filler, filler],
+        })),
+        "write"
+      );
+      sizeBefore = fs.statSync(dbFile()).size;
+    });
+    When("chạy resetReports có xác nhận", async () => {
+      await resetReports({ client: env.client, stagingDir: env.stagingDir, confirm: true });
+    });
+    Then("file DB nhỏ hơn trước khi xoá", () => {
+      expect(fs.statSync(dbFile()).size).toBeLessThan(sizeBefore);
+    });
+    And("DB không còn trang trống (freelist_count = 0)", async () => {
+      const r = await env.client.execute("PRAGMA freelist_count");
+      expect(Number(Object.values(r.rows[0])[0])).toBe(0);
+    });
+  });
+
   Scenario("Trang chủ và lịch sử không lỗi khi DB rỗng", ({ Given, When, Then, And }) => {
     let results: { dashboard: unknown; history: unknown; dates: unknown };
     Given('một DB đã có bảng "price_observations"', async () => {
